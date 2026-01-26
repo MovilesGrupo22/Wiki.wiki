@@ -24,7 +24,7 @@ She disposes of waste carefully and correctly because she has internalized the i
 
 The user is a postgraduate student in Internal Medicine who spends most of her time between the university campus and a hospital environment. She is educated, environmentally conscious, and accustomed to structured and rule-based systems. Her background in healthcare influences her disciplined behavior and awareness of proper procedures. She is digitally active and regularly uses mobile applications, such as social media platforms, indicating familiarity with technology and openness to app-based solutions that support everyday decision-making.
 
-## Interview 2 - 
+## Interview 2 - Jorge Solórzano Díaz
 
 1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
 

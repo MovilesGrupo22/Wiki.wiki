@@ -60,6 +60,14 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 | Let me summarize what I heard: ... Did I get that right? Anything important I missed? | Validate understanding and capture missing insights |
 
 
+| Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?) |
+| --- | --- | --- | --- | --- |
+| Oversized delivery becomes waste | She orders prepared food in Bogotá (delivery), gets a bigger portion than expected, stores leftovers, and ends up throwing them away days later. | She packs leftovers quickly, puts them in the fridge, then forgets; when she remembers, she doubts freshness (smell/appearance) and discards it. | Convenience + portion size lead to leftovers; a busy routine increases forgetting; fear of getting sick outweighs the benefit of eating it later. | A university student living in Bogotá; the delivery restaurant/app. |
+| Late-night takeout leftovers are ignored | After getting home in Bogotá, she buys a combo meal, doesn’t finish it, and the leftovers sit unused until they are wasted. | She eats fast and stops early due to fatigue; leftovers are stored but reheating feels like extra work; texture/taste after reheating is not appealing. | End-of-day exhaustion + low motivation for chores + “it won’t taste the same” reduces reuse, leading to waste. | A university student living in Bogotá; a neighborhood restaurant providing large portions. |
+| Forgetting leftovers in the fridge | She keeps leftovers intending to eat them the next day, but they remain in the fridge until they feel “too old,” so she throws them away. | She plans “I’ll eat this tomorrow,” then a rushed day and new food choices take over; leftovers become “invisible” behind other items. | Competing priorities + lack of reminder/visibility + uncertainty about safe storage time makes discarding the easiest option. | A university student living in Bogotá; household context (shared fridge space / routine). |
+| Hesitation to “rescue” surplus food | She likes the idea of buying surplus food from nearby restaurants/cafés in Bogotá, but hesitates and may avoid it. | She looks for trust signals (clear info, sealed packaging, time window, reviews) and worries about arriving and the food being gone or waiting too long. | Safety/hygiene uncertainty + fear of wasting time (tight schedule) + social discomfort/stigma reduce adoption unless it feels normal and reliable. | A university student living in Bogotá; participating restaurants/cafés; other customers. |
+
+
 ## Interview 4 -
 
 1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.

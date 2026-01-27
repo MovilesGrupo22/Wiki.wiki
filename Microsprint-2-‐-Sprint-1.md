@@ -2,7 +2,7 @@
 
 * Recycable and reusable material at the university
 * Los Andes Parking App
-*
+* Food waste in Bogota
 *
 
 # Insights per interview

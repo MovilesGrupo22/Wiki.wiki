@@ -44,6 +44,22 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 
 4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
 
+| #  | Question                                                                                                                     | Purpose                                                                                      | Type     |
+| -- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------- |
+| 1  | “To start, can you tell me a bit about your typical week in Bogotá and how that affects when/where you eat?”                 | Build rapport and understand routine/context that influences food purchasing                 | Open     |
+| 2  | “Where do you usually buy prepared food (restaurants, cafés, bakeries, delivery apps), and why those options?”               | Identify current channels and decision factors (convenience, price, time)                    | Open     |
+| 3  | “Think about the last time you bought prepared food in Bogotá—what did you buy, from where, and what was going on that day?” | Capture a concrete recent example to avoid assumptions and get real behavior                 | Open     |
+| 4  | “How often do you end up with leftovers from prepared food you buy?”                                                         | Measure frequency of leftover situations                                                     | Closed   |
+| 5  | “What typically happens to those leftovers (eat later, share, store, throw away)?”                                           | Understand current behavior after purchase and common outcomes                               | Open     |
+| 6  | “Can you walk me through the last time you threw away food you bought in Bogotá—what led up to it?”                          | Identify the full sequence of events and triggers that cause waste                           | Open     |
+| 7  | “What are the main reasons leftovers don’t get eaten (time, taste, storage, safety concerns, forgetting, portion size)?”     | Elicit and prioritize key barriers behind waste                                              | Open     |
+| 8  | “You mentioned [their top reason]. Can you give me a specific example of when that happened?”                                | Deepen into the biggest barrier with evidence and details                                    | Probing  |
+| 9  | “How do you feel about buying ‘surplus’ food from nearby restaurants/cafés in Bogotá (still safe, just not sold)?”           | Explore initial attitude and emotional reaction to the concept                               | Open     |
+| 10 | “What concerns would you have, if any?”                                                                                      | Identify trust barriers (safety, hygiene, quality, reliability, stigma)                      | Open     |
+| 11 | “What would need to be true for you to feel comfortable doing it?”                                                           | Convert concerns into actionable requirements (info, packaging, pickup rules, trust signals) | Probing  |
+| 12 | “Let me summarize what I heard: ... Did I get that right? Anything important I missed?”                               | Validate understanding and capture missing insights                                          | Checking |
+
+
 ## Interview 4 -
 
 1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.

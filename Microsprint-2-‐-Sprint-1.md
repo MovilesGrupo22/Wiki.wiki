@@ -51,7 +51,7 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 | Think about the last time you bought prepared food in Bogotá. What did you buy, from where, and what was going on that day? | Capture a concrete recent example to avoid assumptions and get real behavior |
 | How often do you end up with leftovers from prepared food you buy? | Measure frequency of leftover situations |
 | What typically happens to those leftovers (eat later, share, store, throw away)? | Understand current behavior after purchase and common outcomes |
-| Can you walk me through the last time you threw away food you bought in Bogotá—what led up to it? | Identify the full sequence of events and triggers that cause waste |
+| Can you walk me through the last time you threw away food you bought in Bogotá, what led up to it? | Identify the full sequence of events and triggers that cause waste |
 | What are the main reasons leftovers don’t get eaten (time, taste, storage, safety concerns, forgetting, portion size)? | Elicit and prioritize key barriers behind waste |
 | You mentioned that... Can you give me a specific example of when that happened? | Deepen into the biggest barrier with evidence and details |
 | How do you feel about buying surplus food from nearby restaurants/cafés in Bogotá (still safe, just not sold)? | Explore initial attitude and emotional reaction to the concept |

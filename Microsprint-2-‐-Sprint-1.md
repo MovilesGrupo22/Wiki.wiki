@@ -34,7 +34,7 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 
 4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
 
-## Interview 3 -
+## Interview 3 - David Mora Ramirez
 
 1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
 

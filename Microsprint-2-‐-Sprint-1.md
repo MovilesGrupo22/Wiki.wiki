@@ -59,7 +59,7 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 | What would need to be true for you to feel comfortable doing it? | Convert concerns into actionable requirements (info, packaging, pickup rules, trust signals) |
 | Let me summarize what I heard: ... Did I get that right? Anything important I missed? | Validate understanding and capture missing insights |
 
-##Identified Situations (What /How /Why /Who)
+## Identified Situations (What /How /Why /Who)
 
 | Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?) |
 | --- | --- | --- | --- | --- |

@@ -5,6 +5,9 @@
 * Food waste in Bogota
 * University Gastronomic Offer
 
+
+#Structure:
+
 # Insights per interview
 
 ## Interview 1 - Juan Miguel Manrique Cruz

@@ -43,18 +43,19 @@ He acts this way because he wants to minimize risk and avoid negative experience
 The main person involved is a male university student who eats on campus every day. He appears to be budget-conscious, practical, and risk-averse. His friends play an important role, as they influence his decisions through word-of-mouth recommendations. Small local restaurant owners near the university are also involved indirectly, as they struggle with visibility. Finally, the university administration is part of the situation, since it does not actively promote the gastronomic offer available to students.
 
 
-Question | Purpose-- | --
-To start, how often do you eat or buy food on campus? | Understand frequency of food consumption on campus and establish basic user context
-What types of food do you usually look for at the university (breakfast, lunch, snacks, drinks)? | Identify main consumption moments and food needs
-How do you usually find places to eat on campus? | Understand discovery channels and reliance on social recommendations
-Do you feel there is enough variety in the food options available? Why or why not? | Explore perception of diversity and detect dissatisfaction points
-Have you ever discovered a new food place by chance rather than by recommendation or advertising? | Assess openness to exploration and barriers to trying new places
-Do you think it is easy to know all the food places available at the university? | Identify visibility and information gaps in the current ecosystem
-What information would you like to have about food places (menu, prices, location, schedules)? | Define critical information needs for decision-making
-How do food places usually promote themselves to you? | Understand current promotion channels and their effectiveness
-Would you use a digital platform or app to explore food options on campus? Why or why not? | Validate interest in a digital solution and perceived value
-What features would make such a platform useful for you? | Identify key functional requirements and usability expectations
-In your opinion, how could the university improve the visibility and diversity of its gastronomic offer? | Gather user-driven ideas and insights for institutional improvement
+| Question | Purpose |
+| --- | --- |
+|To start, how often do you eat or buy food on campus? | Understand frequency of food consumption on campus and establish basic user context|
+|What types of food do you usually look for at the university (breakfast, lunch, snacks, drinks)? | Identify main consumption moments and food needs|
+|How do you usually find places to eat on campus? | Understand discovery channels and reliance on social recommendations|
+|Do you feel there is enough variety in the food options available? Why or why not? | Explore perception of diversity and detect dissatisfaction points|
+|Have you ever discovered a new food place by chance rather than by recommendation or advertising? | Assess openness to exploration and barriers to trying new places|
+|Do you think it is easy to know all the food places available at the university? | Identify visibility and information gaps in the current ecosystem|
+|What information would you like to have about food places (menu, prices, location, schedules)? | Define critical information needs for decision-making|
+|How do food places usually promote themselves to you? | Understand current promotion channels and their effectiveness|
+|Would you use a digital platform or app to explore food options on campus? Why or why not? | Validate interest in a digital solution and perceived value|
+|What features would make such a platform useful for you? | Identify key functional requirements and usability expectations|
+|In your opinion, how could the university improve the visibility and diversity of its gastronomic offer? | Gather user-driven ideas and insights for institutional improvement|
 
 
 ## Interview 3 - David Mora Ramirez

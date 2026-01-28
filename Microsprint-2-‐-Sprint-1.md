@@ -69,7 +69,7 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 | Hesitation to rescue surplus food | She likes the idea of buying surplus food from nearby restaurants in Bogotá, but hesitates and may avoid it. | She looks for trust signals (clear info, sealed packaging, time window, reviews) and worries about arriving and the food being gone or waiting too long. | Safety, hygiene uncertainty, fear of wasting time (tight schedule) and social stigma reduce adoption unless it feels normal and reliable. | A university student living in Bogotá; participating restaurants or cafés; other customers. |
 
 
-## Interview 4 -
+## Interview 4 - Nicolás Pérez Ramos
 
 1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
 

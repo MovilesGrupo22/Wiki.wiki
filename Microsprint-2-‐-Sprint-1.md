@@ -29,13 +29,21 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 
 ## Interview 2 - Jorge Solórzano Díaz
 
-1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
+1. What is somebody doing in a particular situation (or in a photograph)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
 
-2. How is she behaving and how is she doing the observed actions/behaviors? Think also on complementary questions such as: Is she suffering? Is she on pain? Is the situation affecting her positively or negatively? When answering the questions use as many descriptive phrases as you need.
+He is a university student who regularly eats on campus and is constantly making decisions about where to buy his meals, especially lunch and snacks. He moves through a busy university environment filled with many food places, but without a clear or centralized way to discover them. Most of the time, he depends on recommendations from friends instead of exploring new places on his own. He carefully evaluates prices and menus, trying to avoid spending money on food that might not meet his expectations.
 
-3. Why is she doing that (in such a particular way)? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
+2. How is he behaving and how is he doing the observed actions or behaviors?Think also on complementary questions such as: Is he suffering? Is he on pain? Is the situation affecting him positively or negatively? When answering the questions use as many descriptive phrases as you need.
+
+He behaves in a cautious, practical, and somewhat reserved way. He is not very adventurous when choosing food and prefers safe, familiar options. He avoids trying new restaurants unless they come recommended by someone he trusts. While he is not suffering or in physical pain, the situation affects him slightly negatively. He feels uncertain and sometimes frustrated due to high prices and the lack of reliable information. This makes him hesitant, but he remains calm and rational, focusing on affordability, convenience, and efficiency.
+
+3. Why is he doing that in such a particular way? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
+
+He acts this way because he wants to minimize risk and avoid negative experiences, such as bad food or wasted money. As a student, he is likely managing a limited budget, which makes prices a very important factor in his decisions. His reluctance to explore unfamiliar places suggests previous disappointing experiences or fear of making the wrong choice. Additionally, the university does not actively help students discover food options, which increases his dependence on friends’ recommendations. A digital platform appeals to him because it would reduce uncertainty and give him more confidence and control.
 
 4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
+
+The main person involved is a male university student who eats on campus every day. He appears to be budget-conscious, practical, and risk-averse. His friends play an important role, as they influence his decisions through word-of-mouth recommendations. Small local restaurant owners near the university are also involved indirectly, as they struggle with visibility. Finally, the university administration is part of the situation, since it does not actively promote the gastronomic offer available to students.
 
 ## Interview 3 - David Mora Ramirez
 

@@ -79,7 +79,24 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 
 4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
 
-## Interview 5 -
+## Interview 5 - Sergio Pérez R
+
+|Question | Purpose|
+| --- | --- |
+| What is your role at Los Andes? (student, professor, staff, visitor) | Identify the type of user involved in the situation |
+| How often do you come to the university by car? | Understand how frequently the person faces the problem |
+| At what times do you usually arrive at the university? | Identify context and rush hours |
+| Can you describe what happens from the moment you arrive near the parking lot? | Capture the situation step-by-step |
+| What do you usually see when you arrive? | Identify observable context and environment |
+| What do you do when the parking lot looks full? | Understand actions and decisions |
+| How long do you usually wait in line? | Quantify waiting time and pain | 
+| How do you feel while waiting in the line? | Identify emotional state during the situation |
+| What do people around you usually do while waiting? | Observe social behavior in the context |
+| Have you seen people get desperate, angry, or leave? | Understand collective reactions | 
+| Have you ever arrived earlier or later because of this? | Identify behavior changes caused by the problem |
+| Have you ever left and parked somewhere else? | Discover alternative flows in the process |
+| What would you like to know before arriving? | Extract needs without suggesting a solution |
+| Is there any story or bad experience you remember related to parking? | Obtain rich qualitative evidence |
 
 1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
 

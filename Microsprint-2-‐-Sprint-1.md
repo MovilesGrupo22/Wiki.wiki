@@ -102,7 +102,7 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
 
 | Question | Purpose |
-| --- | --- | --- | 
+| --- | --- | 
 | Can you briefly describe your weekly routine and how you usually handle meals? | Understand context, constraints, and role in the food routine | 
 | Where do you usually buy food in Bogotá, and how often? | Map sources and frequency to spot waste drivers | 
 | Walk me through your most recent grocery trip step by step—from deciding what to buy to getting everything stored at home. | Capture a real process for a journey map | 

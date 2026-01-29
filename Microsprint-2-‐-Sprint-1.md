@@ -137,13 +137,11 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 | What would you like to know before arriving? | Extract needs without suggesting a solution |
 | Is there any story or bad experience you remember related to parking? | Obtain rich qualitative evidence |
 
-1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
+## Identified Situations (What /How /Why /Who)
 
-2. How is she behaving and how is she doing the observed actions/behaviors? Think also on complementary questions such as: Is she suffering? Is she on pain? Is the situation affecting her positively or negatively? When answering the questions use as many descriptive phrases as you need.
-
-3. Why is she doing that (in such a particular way)? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
-
-4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
+| Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?) |
+| --- | --- | --- | --- | --- |
+| 1 | The user arrives at the university parking lot and finds a long line of cars waiting to enter. | He stays inside the car, slowly moving forward, constantly looking at the entrance and checking how fast the line moves. He sounds impatient and slightly stressed. | The parking lot operates on a first-come, first-served basis, and there is no information about availability. He feels uncertainty because he does not know if waiting will be worth it. | University student who frequently arrives by car during peak hours and depends on parking availability. |
 
 ## Interview 6 -
 

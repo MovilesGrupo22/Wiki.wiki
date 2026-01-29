@@ -26,45 +26,40 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 
 ## Interview 2 - Jorge Solórzano Díaz
 
-1. What is somebody doing in a particular situation (or in a photograph)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
+The university gastronomic environment offers a wide variety of options for students, ranging from full meals to snacks and coffee. However, despite this abundance, there is no centralized or accessible way for students to easily discover and compare these food places. This lack of visibility limits students’ ability to explore new alternatives, reduces diversity in their food choices, and restricts the growth of smaller establishments with potential. For this reason, this topic was selected as the focus of the interviews, with the aim of understanding how students currently discover food options, the challenges they face when making decisions, and how the absence of a unified information source affects their daily eating experience.
 
-2. How is he behaving and how is he doing the observed actions or behaviors?Think also on complementary questions such as: Is he suffering? Is he on pain? Is the situation affecting him positively or negatively? When answering the questions use as many descriptive phrases as you need.
-
-
-3. Why is he doing that in such a particular way? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
-
-
-4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
-
-
-
-| Question | Purpose |
-| --- | --- |
-|To start, how often do you eat or buy food on campus? | Understand frequency of food consumption on campus and establish basic user context|
-|What types of food do you usually look for at the university (breakfast, lunch, snacks, drinks)? | Identify main consumption moments and food needs|
-|How do you usually find places to eat on campus? | Understand discovery channels and reliance on social recommendations|
-|Do you feel there is enough variety in the food options available? Why or why not? | Explore perception of diversity and detect dissatisfaction points|
-|Have you ever discovered a new food place by chance rather than by recommendation or advertising? | Assess openness to exploration and barriers to trying new places|
-|Do you think it is easy to know all the food places available at the university? | Identify visibility and information gaps in the current ecosystem|
-|What information would you like to have about food places (menu, prices, location, schedules)? | Define critical information needs for decision-making|
-|How do food places usually promote themselves to you? | Understand current promotion channels and their effectiveness|
-|Would you use a digital platform or app to explore food options on campus? Why or why not? | Validate interest in a digital solution and perceived value|
-|What features would make such a platform useful for you? | Identify key functional requirements and usability expectations|
-|In your opinion, how could the university improve the visibility and diversity of its gastronomic offer? | Gather user-driven ideas and insights for institutional improvement|
+|Question | Purpose|
+|-- | --|
+|To start, how often do you eat or buy food on campus? | Understand how frequently the user depends on campus food options and determine whether food consumption is part of a daily routine or an occasional activity.|
+|What types of food do you usually look for at the university (breakfast, lunch, snacks, drinks)? | Identify the main consumption moments during the day and determine which meals are most relevant to the user’s needs and priorities.|
+|How do you usually find places to eat on campus? | Explore the user’s discovery process and measure the level of dependence on social recommendations versus independent exploration.|
+|Do you feel there is enough variety in the food options available? Why or why not? | Assess the user’s perception of variety and uncover whether dissatisfaction is related to quantity, price, quality, or accessibility of options.|
+|Have you ever discovered a new food place by chance rather than by recommendation or advertising? | Evaluate the user’s willingness to explore new options and identify psychological or practical barriers to spontaneous discovery.|
+|Do you think it is easy to know all the food places available at the university? | Identify gaps in visibility, information access, and overall awareness of the gastronomic ecosystem on and around campus.|
+|What information would you like to have about food places (menu, prices, location, schedules)? | Define the most critical information needed by the user to make confident and efficient food decisions.|
+|How do food places usually promote themselves to you? | Understand current promotion channels, their reach, and how effective they are from the student’s perspective.|
+|Would you use a digital platform or app to explore food options on campus? Why or why not? | Validate user interest in a digital solution and identify the perceived benefits or concerns related to adoption.|
+|What features would make such a platform useful for you? | Identify key functional requirements, content accuracy needs, and usability expectations for a potential digital platform.|
+|In your opinion, how could the university improve the visibility and diversity of its gastronomic offer? | Gather user-driven insights and ideas to inform institutional actions and systemic improvements in food visibility and access.|
 
  * [Full Interview](https://uniandes-my.sharepoint.com/:v:/g/personal/j_solorzanod_uniandes_edu_co/IQATjVxdYCPXQYp_PqhUDNkmATD0qBjQmZ8yjxi9rcu2Wuk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=CNIw9v)
 
  * [Summarized Interview]()
 
+| Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?) |
+| --- | --- | --- | --- | --- |
+| Choosing food based mainly on price | The student decides where to eat on or near campus by prioritizing the cheapest option over taste or location. | He mentally compares prices, ignores places that seem expensive, and is willing to walk farther or wait longer if it saves money. | Limited budget as a student and past experiences with overpriced food make cost the most decisive factor. | A university student; campus and nearby food vendors. |
+| Avoiding certain campus food places | The student stops going to specific restaurants after having a bad experience with food quality or freshness. | He associates the place with old-tasting food and potential health risks, leading to loss of trust and avoidance. | Fear of getting sick and feeling that the food is not worth the price discourages repeat visits. | A university student; on-campus or nearby restaurants. |
+| Relying heavily on friends’ recommendations | The student chooses food places almost exclusively based on what friends suggest. | He asks classmates or follows their opinions without independently checking menus or reviews. | Trust in friends is higher than trust in unknown places; trying new places feels risky and costly. | A university student; friends and classmates. |
+| Not discovering food places by chance | The student rarely enters a restaurant spontaneously without prior information or recommendation. | He avoids walking into unknown places and prefers familiar or socially validated options. | Fear of wasting money on bad food and lack of reliable information prevent exploration. | A university student; food vendors around campus. |
+| Feeling overwhelmed by too many options but little clarity | The student perceives many food places exist, but feels it is hard to know which ones are good or affordable. | Information about menus and prices is scattered or unavailable, making comparison difficult. | Lack of centralized, clear information creates uncertainty and decision fatigue. | A university student; university food ecosystem. |
+| Preferring off-campus food over on-campus options | The student often considers eating outside the campus because it feels cheaper and better in quality. | He compares prices and portions and concludes that external restaurants offer better value. | Perceived mismatch between price and quality in on-campus options drives this behavior. | A university student; on-campus cafeterias; nearby restaurants. |
+| Interest in a food-discovery app | The student is open to using a digital platform to explore food options around the university. | He imagines checking menus and prices on an app instead of asking friends or walking around. | Many small restaurants are not on Google; centralized, updated information would reduce risk and effort. | A university student; app developers; local food businesses. |
+| Expecting accurate and updated information | The student would only trust a platform if menus and prices are accurate and frequently updated. | He quickly dismisses tools that show outdated or incorrect information. | Previous negative experiences make reliability essential for adoption. | A university student; platform managers; restaurants updating content. |
+| Feeling unsupported by the university | The student feels the university does little to promote or organize information about food options. | There is no official communication channel or guide about where to eat. | Lack of institutional involvement shifts the burden of discovery to students. | A university student; university administration; food vendors. |
+
 ## Interview 3 - David Mora Ramirez
 
-1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
-
-2. How is she behaving and how is she doing the observed actions/behaviors? Think also on complementary questions such as: Is she suffering? Is she on pain? Is the situation affecting her positively or negatively? When answering the questions use as many descriptive phrases as you need.
-
-3. Why is she doing that (in such a particular way)? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
-
-4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
 
 | Question | Purpose |
 | --- | --- |

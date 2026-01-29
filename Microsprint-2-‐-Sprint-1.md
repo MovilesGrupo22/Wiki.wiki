@@ -100,21 +100,21 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 3. Why is she doing that (in such a particular way)? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
 
 4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
-# | Question | Purpose
--- | -- | --
-1 | Can you briefly describe your weekly routine and how you usually handle meals? | Understand context, constraints, and role in the food routine
-2 | Where do you usually buy food in Bogotá, and how often? | Map sources and frequency to spot waste drivers
-3 | Walk me through your most recent grocery trip step by step—from deciding what to buy to getting everything stored at home. | Capture a real process for a journey map
-4 | What foods do you most often end up wasting, if any? | Identify the main waste categories
-5 | Tell me about the last time you threw away food. What happened? | Anchor in a concrete story 
-6 | At what point did it become “waste”? | Pinpoint the moment and stage where waste occurs
-7 | What were the main reasons it happened? | Surface root causes and triggers
-8 | How do you decide what and how much to buy when you shop? | Understand planning and decision-making that leads to waste or prevention
-9 | What do you currently do to avoid wasting food? | Identify existing strategies/workarounds
-10 | What makes it hard to follow those strategies consistently? | Discover barriers and pain points
-11 | What do you usually do with leftovers or near-expiry food? | Understand end-of-life pathways and opportunities
-12 | If you could change one thing to reduce food waste for someone like you, what would it be? | Generate user-driven needs
-13 | What would make you actually use a solution to reduce food waste? | Define adoption criteria and constraints
+| Question | Purpose |
+| -- | -- | -- | 
+| Can you briefly describe your weekly routine and how you usually handle meals? | Understand context, constraints, and role in the food routine | 
+| Where do you usually buy food in Bogotá, and how often? | Map sources and frequency to spot waste drivers | 
+| Walk me through your most recent grocery trip step by step—from deciding what to buy to getting everything stored at home. | Capture a real process for a journey map | 
+| What foods do you most often end up wasting, if any? | Identify the main waste categories | 
+| Tell me about the last time you threw away food. What happened? | Anchor in a concrete story | 
+| At what point did it become “waste”? | Pinpoint the moment and stage where waste occurs | 
+| What were the main reasons it happened? | Surface root causes and triggers | 
+| How do you decide what and how much to buy when you shop? | Understand planning and decision-making that leads to waste or prevention | 
+| What do you currently do to avoid wasting food? | Identify existing strategies/workarounds | 
+| What makes it hard to follow those strategies consistently? | Discover barriers and pain points | 
+| What do you usually do with leftovers or near-expiry food? | Understand end-of-life pathways and opportunities | 
+| If you could change one thing to reduce food waste for someone like you, what would it be? | Generate user-driven needs | 
+| What would make you actually use a solution to reduce food waste? | Define adoption criteria and constraints | 
 
 
 ## Interview 5 - Los Andes Parking Lot- Sergio Pérez R

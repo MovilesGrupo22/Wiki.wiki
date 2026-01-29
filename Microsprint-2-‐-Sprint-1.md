@@ -70,6 +70,9 @@ The main person involved is a male university student who eats on campus every d
 
 | Question | Purpose |
 | --- | --- |
+| Hi Nathalia, thanks for taking the time. I’m David. | Introduce yourself and start building rapport |
+| The purpose of this interview is to understand your experience buying prepared food in Bogotá and what happens with leftovers, so we can identify opportunities to reduce food waste. | State the purpose of the interview and set expectations |
+| Is it okay if I record this interview audio? | Ask for permission to record and ensure consent/comfort |
 | To start, can you tell me a bit about your typical week in Bogotá and how that affects when or where you eat? | Build rapport and understand routine and context that influences food purchasing |
 | Where do you usually buy prepared food (restaurants, cafés, bakeries, delivery apps), and why those options? | Identify current channels and decision factors (convenience, price, time) |
 | Think about the last time you bought prepared food in Bogotá. What did you buy, from where, and what was going on that day? | Capture a concrete recent example to avoid assumptions and get real behavior |

@@ -8,21 +8,27 @@
 # Insights per interview
 
 ## Interview 1 - Juan Miguel Manrique Cruz
-1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
 
-The user is disposing of waste on campus on a daily basis, usually after meals such as lunch or coffee breaks. She actively looks for nearby waste bins and separates her waste according to the type of material, such as recyclable items, ordinary paper, plastic, or food containers. The action is routine, frequent, and integrated into her everyday activities both at the university campus and at the hospital facilities. The presence of clearly labeled bins allows her to quickly identify where each type of waste should be placed, making the disposal process straightforward and efficient.
+Universities generate a significant amount of waste on a daily basis, especially due to food consumption, beverages, and disposable materials used on campus and in affiliated institutions such as hospitals. Although recycling infrastructure exists, user behavior is strongly influenced by clarity of signage, accessibility of bins, time pressure, and the prevalence of disposable products offered by cafeterias. While some users are environmentally conscious and motivated to dispose of waste correctly, external barriers and lack of incentives limit more sustainable behaviors such as reuse. Understanding how users experience waste disposal in their daily routines is essential to identify opportunities where mobile technology can support better decision-making and promote sustainable practices on campus.
 
-2. How is she behaving and how is she doing the observed actions/behaviors? Think also on complementary questions such as: Is she suffering? Is she on pain? Is the situation affecting her positively or negatively? When answering the questions use as many descriptive phrases as you need.
+|Question | Purpose|
+|-- | --|
+|Can you describe a recent situation in which you had to dispose of waste while being on campus? | Identify a real and concrete waste disposal scenario to ground the analysis in lived experience.|
+|What options did you consider at that moment (trash bin, recycling bin, keeping the item, reusing it, etc.)? | Understand the decision-making process and available alternatives perceived by the user.|
+|How easy or difficult was it to decide where or how to dispose of the item? Why?| Assess usability of current infrastructure and detect sources of friction or clarity.|
+|What usually makes this process easier or harder for you while on campus? | Identify facilitating factors and pain points affecting sustainable behavior.|
+|What factors prevent you from recycling or reusing items more frequently on campus? | Reveal structural and contextual barriers beyond individual motivation.|
+|What would motivate you to change your current behavior regarding waste disposal? | Explore incentives and triggers that could encourage behavioral change.|
+|Can you tell me a bit about your role at the university (student, staff, faculty)?| Define the user profile and contextual constraints related to daily routines.|
+|How do food places usually promote themselves to you? | Understand current promotion channels, their reach, and how effective they are from the student’s perspective.|
+|Do you usually use mobile apps to help you make everyday decisions? | Evaluate openness to app-based solutions and digital habits.|
 
-She behaves in a calm, confident, and purposeful manner while disposing of waste. She does not appear stressed or confused, as the process feels familiar and well-structured. The situation affects her positively: she perceives waste disposal as easy and organized due to the strict rules especially in the hospital environment. She is attentive to visual cues, such as icons and labels on the bins, and values clear instructions. There is no sign of discomfort or frustration; instead, she experiences a sense of control and clarity when performing the task.
-
-3. Why is she doing that (in such a particular way)? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
-
-She disposes of waste carefully and correctly because she has internalized the importance of proper waste management, reinforced by the strict regulations of the hospital and the availability of well-designed infrastructure on campus. She is motivated by environmental awareness and by a sense of responsibility shaped by her academic and professional context. However, she also assumes that individual effort is sometimes limited by external factors, such as the widespread use of disposable containers in cafeterias. Incentives, such as reward systems linked to recycling machines, appear to positively influence her motivation, suggesting that external reinforcement can strengthen already positive behaviors.
-
-4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
-
-The user is a postgraduate student in Internal Medicine who spends most of her time between the university campus and a hospital environment. She is educated, environmentally conscious, and accustomed to structured and rule-based systems. Her background in healthcare influences her disciplined behavior and awareness of proper procedures. She is digitally active and regularly uses mobile applications, such as social media platforms, indicating familiarity with technology and openness to app-based solutions that support everyday decision-making.
+Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?)
+-- | -- | -- | -- | --
+Daily waste disposal after meals | The user disposes of food packaging and drink containers after lunch or coffee breaks on campus or at the hospital. | She looks for nearby bins, reads labels, and separates waste calmly and efficiently. | Clear infrastructure and strict waste management rules make proper disposal the expected behavior. | A postgraduate medical student; university and hospital waste system.
+Classifying waste using signage | The user identifies whether waste is recyclable or ordinary based on bin labels and icons. | She relies on visual cues such as colors and images to decide quickly. | Clear signage reduces uncertainty and increases confidence in correct disposal. | Environmentally aware student; campus facilities.
+Using disposable cafeteria products | The user consumes food and drinks served in disposable plastic or cardboard containers. | She passively accepts disposable packaging even when reusable options are preferred. | Cafeterias prioritize convenience and disposables, limiting sustainable alternatives. | Student; campus cafeterias; food vendors.
+Responding to recycling incentives | The user participates in recycling activities when rewards are offered. | She collects plastic or bottle caps and uses recycling machines that provide benefits. | Incentives reinforce positive behavior and make sustainability more engaging. | Student; university recycling programs; incentive systems.
 
 ## Interview 2 - Jorge Solórzano Díaz
 

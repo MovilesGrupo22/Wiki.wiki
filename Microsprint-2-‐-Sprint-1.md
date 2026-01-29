@@ -79,7 +79,9 @@ The university gastronomic environment offers a wide variety of options for stud
 | What would need to be true for you to feel comfortable doing it? | Convert concerns into actionable requirements (info, packaging, pickup rules, trust signals) |
 | Let me summarize what I heard: ... Did I get that right? Anything important I missed? | Validate understanding and capture missing insights |
 
-## Identified Situations (What /How /Why /Who)
+ * [Full Interview](https://youtu.be/mW-xGp02WwU)
+
+ * [Summarized Interview](https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d)
 
 | Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?) |
 | --- | --- | --- | --- | --- |
@@ -87,10 +89,6 @@ The university gastronomic environment offers a wide variety of options for stud
 | Late-night takeout leftovers are ignored | After getting home in Bogotá, she buys a combo meal, doesn’t finish it, and the leftovers sit unused until they are wasted. | She eats fast and stops early due to fatigue; leftovers are stored but reheating feels like extra work; texture and taste after reheating is not appealing. | End-of-day exhaustion, low motivation for chores and the idea of: “it won’t taste the same” reduces reuse, leading to waste. | A university student living in Bogotá; a neighborhood restaurant providing large portions. |
 | Forgetting leftovers in the fridge | She keeps leftovers intending to eat them the next day, but they remain in the fridge until they feel too old, so she throws them away. | She plans to eat that tomorrow, then a rushed day and new food choices take over; leftovers become invisible behind other items. | Competing priorities, lack of reminder and uncertainty about safe storage time makes discarding the easiest option. | A university student living in Bogotá; household context (shared fridge space or routine). |
 | Hesitation to rescue surplus food | She likes the idea of buying surplus food from nearby restaurants in Bogotá, but hesitates and may avoid it. | She looks for trust signals (clear info, sealed packaging, time window, reviews) and worries about arriving and the food being gone or waiting too long. | Safety, hygiene uncertainty, fear of wasting time (tight schedule) and social stigma reduce adoption unless it feels normal and reliable. | A university student living in Bogotá; participating restaurants or cafés; other customers. |
-
- * [Full Interview](https://youtu.be/mW-xGp02WwU)
-
- * [Summarized Interview](https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d)
 
 ## Interview 4 - Nicolás Pérez Ramos
 
@@ -121,8 +119,6 @@ The university gastronomic environment offers a wide variety of options for stud
 
 ## Interview 5 - Los Andes Parking Lot- Sergio Pérez R
 
-# Interview Structure
-
 |Question | Purpose|
 | --- | --- |
 | What is your role at Los Andes? (student, professor, staff, visitor) | Identify the type of user involved in the situation |
@@ -143,8 +139,6 @@ The university gastronomic environment offers a wide variety of options for stud
  * [Full Interview](https://github.com/user-attachments/files/24945313/Samuel.Interview.mp3)
 
  * [Summarized Interview](https://github.com/user-attachments/files/24945388/Summarized-Samuel-Interview-.mp3)
-
-## Identified Situations (What /How /Why /Who)
 
 | Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?) |
 | --- | --- | --- | --- | --- |

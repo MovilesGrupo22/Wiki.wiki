@@ -12,7 +12,7 @@ David Mora: https://youtu.be/mW-xGp02WwU
 ## Summary Interviews
 
 
-https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d
+[David Mora - Summary Interview] (https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d)
 
 
 

@@ -83,7 +83,7 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 
  * [Full Interview](https://youtu.be/mW-xGp02WwU)
 
- * [Summarized Interview] (https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d)
+ * [Summarized Interview](https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d)
 
 | Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?) |
 | --- | --- | --- | --- | --- |

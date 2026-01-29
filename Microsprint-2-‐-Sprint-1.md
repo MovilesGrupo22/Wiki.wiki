@@ -60,6 +60,8 @@ The university gastronomic environment offers a wide variety of options for stud
 
 ## Interview 3 - David Mora Ramirez
 
+Food waste in Bogotá is a major urban problem driven by the way prepared food is produced, sold, and consumed. Many food businesses overproduce to meet uncertain demand, which results in unsold surplus and edible food being discarded. On the consumer side, large portions, busy routines, and concerns about freshness and safety lead to leftovers being forgotten or thrown away. This topic was selected as the focus of the interviews to understand when and why waste happens in everyday purchasing and eating habits, what barriers prevent people from using leftovers, and what conditions (trust, information, convenience) would enable solutions such as made-to-order models or “rescue food” systems that connect nearby consumers with businesses offering surplus food.
+
 
 | Question | Purpose |
 | --- | --- |

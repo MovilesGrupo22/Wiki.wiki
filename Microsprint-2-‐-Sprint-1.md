@@ -52,6 +52,9 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 |What features would make such a platform useful for you? | Identify key functional requirements and usability expectations|
 |In your opinion, how could the university improve the visibility and diversity of its gastronomic offer? | Gather user-driven ideas and insights for institutional improvement|
 
+ * [Full Interview](https://uniandes-my.sharepoint.com/:v:/g/personal/j_solorzanod_uniandes_edu_co/IQATjVxdYCPXQYp_PqhUDNkmATD0qBjQmZ8yjxi9rcu2Wuk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=CNIw9v)
+
+ * [Summarized Interview]()
 
 ## Interview 3 - David Mora Ramirez
 
@@ -90,6 +93,9 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 | Forgetting leftovers in the fridge | She keeps leftovers intending to eat them the next day, but they remain in the fridge until they feel too old, so she throws them away. | She plans to eat that tomorrow, then a rushed day and new food choices take over; leftovers become invisible behind other items. | Competing priorities, lack of reminder and uncertainty about safe storage time makes discarding the easiest option. | A university student living in Bogotá; household context (shared fridge space or routine). |
 | Hesitation to rescue surplus food | She likes the idea of buying surplus food from nearby restaurants in Bogotá, but hesitates and may avoid it. | She looks for trust signals (clear info, sealed packaging, time window, reviews) and worries about arriving and the food being gone or waiting too long. | Safety, hygiene uncertainty, fear of wasting time (tight schedule) and social stigma reduce adoption unless it feels normal and reliable. | A university student living in Bogotá; participating restaurants or cafés; other customers. |
 
+ * [Full Interview](https://youtu.be/mW-xGp02WwU)
+
+ * [Summarized Interview](https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d)
 
 ## Interview 4 - Nicolás Pérez Ramos
 
@@ -139,11 +145,9 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 | What would you like to know before arriving? | Extract needs without suggesting a solution |
 | Is there any story or bad experience you remember related to parking? | Obtain rich qualitative evidence |
 
-## Full Interview
-[Samuel Interview.mp3](https://github.com/user-attachments/files/24945313/Samuel.Interview.mp3)
+ * [Full Interview](https://github.com/user-attachments/files/24945313/Samuel.Interview.mp3)
 
-## Summarized Samuel Interview
-[Summarized-Samuel-Interview-.mp3](https://github.com/user-attachments/files/24945388/Summarized-Samuel-Interview-.mp3)
+ * [Summarized Interview](https://github.com/user-attachments/files/24945388/Summarized-Samuel-Interview-.mp3)
 
 ## Identified Situations (What /How /Why /Who)
 
@@ -163,15 +167,5 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 3. Why is she doing that (in such a particular way)? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
 
 4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
-
-# Full interviews
-
-- [David Mora](https://youtu.be/mW-xGp02WwU)
-- [Jorge Solorzano]()
-
-## Summary Interviews
-
-* [David Mora](https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d)
-* [Jorge Solorzano]()
 
 # Journey Maps

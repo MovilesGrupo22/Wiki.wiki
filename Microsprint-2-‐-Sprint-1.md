@@ -5,17 +5,6 @@
 * Food waste in Bogota
 * University Gastronomic Offer
 
-## Full interviews
-
-- [David Mora](https://youtu.be/mW-xGp02WwU)
-- [Jorge Solorzano]()
-
-## Summary Interviews
-
-* [David Mora](https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d)
-* [Jorge Solorzano]()
-
-
 # Insights per interview
 
 ## Interview 1 - Juan Miguel Manrique Cruz
@@ -153,5 +142,15 @@ The main person involved is a male university student who eats on campus every d
 3. Why is she doing that (in such a particular way)? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
 
 4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
+
+# Full interviews
+
+- [David Mora](https://youtu.be/mW-xGp02WwU)
+- [Jorge Solorzano]()
+
+## Summary Interviews
+
+* [David Mora](https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d)
+* [Jorge Solorzano]()
 
 # Journey Maps

@@ -1,1 +1,1 @@
-MS1
+Kotlin: Thunderbird - https://github.com/thunderbird/thunderbird-android

@@ -120,6 +120,8 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 
 ## Interview 5 - Los Andes Parking Lot- Sergio Pérez R
 
+# Interview Structure
+
 |Question | Purpose|
 | --- | --- |
 | What is your role at Los Andes? (student, professor, staff, visitor) | Identify the type of user involved in the situation |
@@ -136,6 +138,12 @@ The user is a postgraduate student in Internal Medicine who spends most of her t
 | Have you ever left and parked somewhere else? | Discover alternative flows in the process |
 | What would you like to know before arriving? | Extract needs without suggesting a solution |
 | Is there any story or bad experience you remember related to parking? | Obtain rich qualitative evidence |
+
+## Full Interview
+[Samuel Interview.mp3](https://github.com/user-attachments/files/24945313/Samuel.Interview.mp3)
+
+## Summarized Samuel Interview
+[Summarized-Samuel-Interview-.mp3](https://github.com/user-attachments/files/24945388/Summarized-Samuel-Interview-.mp3)
 
 ## Identified Situations (What /How /Why /Who)
 

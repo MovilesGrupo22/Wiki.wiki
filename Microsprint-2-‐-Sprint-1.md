@@ -9,6 +9,7 @@
 
 - [David Mora](https://youtu.be/mW-xGp02WwU)
 - [Jorge Solorzano]()
+
 ## Summary Interviews
 
 * [David Mora](https://github.com/user-attachments/assets/8b0dbde0-edaf-4fc4-b145-f3cde6806a2d)

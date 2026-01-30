@@ -124,6 +124,7 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 | If you could change one thing to reduce food waste for someone like you, what would it be? | Generate user-driven needs | 
 | What would make you actually use a solution to reduce food waste? | Define adoption criteria and constraints | 
 
+* [Full interview](https://youtu.be/Ul4Xe4qE5qw)
 
 |Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?)|
 | --- | --- | --- | --- | --- |

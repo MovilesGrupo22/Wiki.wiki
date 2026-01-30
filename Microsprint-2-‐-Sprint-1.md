@@ -180,3 +180,8 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
 
 # Journey Maps
+
+## Flutter Group
+![alt](https://ibb.co/bpbDqVh)
+## Kotlin Group
+![alt](https://ibb.co/Q7Lcy13q)

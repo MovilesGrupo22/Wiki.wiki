@@ -182,6 +182,6 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 # Journey Maps
 
 ## Flutter Group
-![alt](https://ibb.co/bpbDqVh)
+![alt](https://i.ibb.co/CxPDNyd/Customer-Journey-Mapping-Whiteboard.png)
 ## Kotlin Group
-![alt](https://ibb.co/Q7Lcy13q)
+![alt](https://i.ibb.co/vCpB0K6r/Whats-App-Image-2026-01-29-at-10-59-20-PM.jpg)

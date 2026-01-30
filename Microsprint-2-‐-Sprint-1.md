@@ -104,6 +104,8 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 
 ## Interview 4 - Nicolás Pérez Ramos
 
+Food waste is a major everyday problem with real environmental, economic, and social costs. Large amounts of edible food are discarded across the entire chain—from purchasing and storage to cooking, leftovers, and disposal—often not because people don’t care, but because routines are busy, planning is imperfect, and food spoils faster than expected. In cities like Bogotá, where students and young adults often juggle tight schedules and limited storage space, small decisions—buying too much because of promotions, forgetting items in the fridge, or choosing convenience over cooking—can quickly turn into waste. Understanding when and why these moments happen is essential to design practical solutions that fit real life and help people waste less without adding extra effort.
+
 | Question | Purpose |
 | --- | --- | 
 | Can you briefly describe your weekly routine and how you usually handle meals? | Understand context, constraints, and role in the food routine | 

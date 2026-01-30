@@ -205,3 +205,10 @@ This brainstorming explored search and filtering as the primary mechanism for in
 This brainstorming focused on enhancing convenience through spatial awareness and navigation support. The process began by mapping the student’s physical context, including campus layout, walking distances, and safety considerations. Ideas were generated around how a map could support fast decisions without overwhelming the user. The resulting solutions include a campus map with price-coded pins, walking time estimates, live open/closed status, zone selectors, and a “near me” toggle. These features aim to reduce friction between decision and action, helping students move confidently from choosing where to eat to actually getting there.
 
 ![alt](https://i.ibb.co/kjfkZsL/3.png)
+
+#  Solution prototype
+
+* [Group Video]()
+* [Prototype Link]()
+
+## Prototype view

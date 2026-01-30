@@ -54,7 +54,7 @@ The university gastronomic environment offers a wide variety of options for stud
 
  * [Full Interview](https://uniandes-my.sharepoint.com/:v:/g/personal/j_solorzanod_uniandes_edu_co/IQATjVxdYCPXQYp_PqhUDNkmATD0qBjQmZ8yjxi9rcu2Wuk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=CNIw9v)
 
- * [Summarized Interview]()
+ * [Summarized Interview](https://uniandes-my.sharepoint.com/:v:/g/personal/j_solorzanod_uniandes_edu_co/IQABoycHmq9dTJ-Mo-vkY2rhAWDGSrRIlgKmAMG7bCo2PFs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=CcjlFv)
 
 | Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?) |
 | --- | --- | --- | --- | --- |
@@ -104,14 +104,6 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 
 ## Interview 4 - Nicolás Pérez Ramos
 
-1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
-
-2. How is she behaving and how is she doing the observed actions/behaviors? Think also on complementary questions such as: Is she suffering? Is she on pain? Is the situation affecting her positively or negatively? When answering the questions use as many descriptive phrases as you need.
-
-3. Why is she doing that (in such a particular way)? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
-
-4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
-
 | Question | Purpose |
 | --- | --- | 
 | Can you briefly describe your weekly routine and how you usually handle meals? | Understand context, constraints, and role in the food routine | 
@@ -139,7 +131,9 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 |5) Leftovers are not trusted after 1–2 days | Cooked leftovers stay in containers and sometimes end up wasted. | She stores leftovers, but after a day she doubts freshness and avoids eating them; then they sit longer and are discarded. | Uncertainty about safe storage time + aversion to “old food” when living alone. | Student; household storage habits/containers. |
 |6) No clear donation/redistribution pathway | Potentially edible near-expiry food is not donated or shared and is wasted instead. | She doesn’t know where to donate, what is allowed, or how to do it safely/logistically. | Lack of awareness + trust/safety concerns + friction (time/effort) block redistribution. | Student; potential NGOs/food banks (not connected); community networks (missing link). |
 
-## Interview 5 - Los Andes Parking Lot- Sergio Pérez R
+## Interview 5 - Sergio Pérez R
+
+Parking availability at Los Andes University represents a recurring challenge for students and other potential users. Due to the limited number of parking spaces, users are often required to wait in long lines, spending a significant amount of time without knowing whether a space will become available. One of the main issues lies in the lack of real-time information regarding parking occupancy, queue length, and estimated waiting times. This uncertainty leads to inefficiency, frustration, and poor decision-making. Addressing this problem through a digital solution that provides live parking status, usage statistics, or reservation options could significantly improve the overall parking experience and reduce congestion and waiting times.
 
 |Question | Purpose|
 | --- | --- |

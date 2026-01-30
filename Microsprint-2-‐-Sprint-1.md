@@ -23,6 +23,10 @@ Universities generate a significant amount of waste on a daily basis, especially
 |How do food places usually promote themselves to you? | Understand current promotion channels, their reach, and how effective they are from the student’s perspective.|
 |Do you usually use mobile apps to help you make everyday decisions? | Evaluate openness to app-based solutions and digital habits.|
 
+ * [Full Interview](https://uniandes-my.sharepoint.com/:v:/g/personal/j_manriquec_uniandes_edu_co/IQA5nioPd1rvSpIGUEGuM6mSASJpgByTzgypSEaJCpvQ9w0?e=iGnsck)
+
+ * [Summarized Interview](https://uniandes-my.sharepoint.com/:v:/g/personal/j_manriquec_uniandes_edu_co/IQA5nioPd1rvSpIGUEGuM6mSASJpgByTzgypSEaJCpvQ9w0?e=iGnsck)
+
 Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?)
 -- | -- | -- | -- | --
 Daily waste disposal after meals | The user disposes of food packaging and drink containers after lunch or coffee breaks on campus or at the hospital. | She looks for nearby bins, reads labels, and separates waste calmly and efficiently. | Clear infrastructure and strict waste management rules make proper disposal the expected behavior. | A postgraduate medical student; university and hospital waste system.

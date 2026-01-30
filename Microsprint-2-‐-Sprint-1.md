@@ -125,6 +125,19 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 | What would make you actually use a solution to reduce food waste? | Define adoption criteria and constraints | 
 
 
+|Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?)|
+| --- | --- | --- | --- | --- |
+|1) Discount-driven overbuying | The student buys more fresh food than she can consume in a week. | She goes to the supermarket with a loose plan, sees promotions (2x1/discounts), and adds extra items “because it’s a good deal.” | Promotions + fear of missing savings override realistic portion planning for a single-person household. | Student; supermarket promotions/pricing; (indirectly) suppliers. |
+|2) Food gets forgotten in the fridge | Fresh items (fruit/vegetables) are left unused until they spoil. | Groceries are stored, then the student gets busy; items get hidden in a small fridge and are not seen or prioritized. | Limited visibility + changing routine leads to “out of sight, out of mind.” | Student; small fridge/storage setup. |
+|3) Plans change during a busy academic week | Groceries bought for home meals are not used because the student eats out or orders delivery. | Unexpected assignments, stress, and social plans lead to eating outside; home ingredients remain untouched. | Time/energy constraints + convenience shift decisions away from cooking. | Student; friends/social plans; delivery apps/restaurants.
+|4) Safety concerns lead to disposal | The student throws away food once she suspects spoilage (e.g., moldy fruit, old leftovers). | She notices smell/appearance changes and discards immediately rather than risk getting sick; cleans containers. | Risk avoidance + uncertainty about food safety makes disposal the safest choice. | Student; (indirectly) public health norms/food safety perceptions. |
+|5) Leftovers are not trusted after 1–2 days | Cooked leftovers stay in containers and sometimes end up wasted. | She stores leftovers, but after a day she doubts freshness and avoids eating them; then they sit longer and are discarded. | Uncertainty about safe storage time + aversion to “old food” when living alone. | Student; household storage habits/containers. |
+|6) No clear donation/redistribution pathway | Potentially edible near-expiry food is not donated or shared and is wasted instead. | She doesn’t know where to donate, what is allowed, or how to do it safely/logistically. | Lack of awareness + trust/safety concerns + friction (time/effort) block redistribution. | Student; potential NGOs/food banks (not connected); community networks (missing link). |
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
 ## Interview 5 - Los Andes Parking Lot- Sergio Pérez R
 
 |Question | Purpose|

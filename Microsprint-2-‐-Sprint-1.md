@@ -134,10 +134,6 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 |5) Leftovers are not trusted after 1–2 days | Cooked leftovers stay in containers and sometimes end up wasted. | She stores leftovers, but after a day she doubts freshness and avoids eating them; then they sit longer and are discarded. | Uncertainty about safe storage time + aversion to “old food” when living alone. | Student; household storage habits/containers. |
 |6) No clear donation/redistribution pathway | Potentially edible near-expiry food is not donated or shared and is wasted instead. | She doesn’t know where to donate, what is allowed, or how to do it safely/logistically. | Lack of awareness + trust/safety concerns + friction (time/effort) block redistribution. | Student; potential NGOs/food banks (not connected); community networks (missing link). |
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-
 ## Interview 5 - Los Andes Parking Lot- Sergio Pérez R
 
 |Question | Purpose|

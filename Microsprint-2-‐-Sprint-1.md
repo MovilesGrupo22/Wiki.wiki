@@ -187,3 +187,12 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 ![alt](https://i.ibb.co/vCpB0K6r/Whats-App-Image-2026-01-29-at-10-59-20-PM.jpg)
 
 # Brainstorming
+
+## Homepage as Discovery Hub
+![alt](https://i.ibb.co/kjfkZsL/3.png)
+
+## Search & Filters as the Core Tool
+![alt](https://i.ibb.co/PzMzWRTQ/2.png)
+
+## Map & Navigation as Convenience Layer
+![alt](https://i.ibb.co/kjfkZsL/3.png)

@@ -121,6 +121,7 @@ Food waste in Bogotá is a major urban problem driven by the way prepared food i
 | What would make you actually use a solution to reduce food waste? | Define adoption criteria and constraints | 
 
 * [Full interview](https://youtu.be/Ul4Xe4qE5qw)
+* [Summarized interview](https://youtu.be/b21oGMkg5Xw)
 
 |Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?)|
 | --- | --- | --- | --- | --- |

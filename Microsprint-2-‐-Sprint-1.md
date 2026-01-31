@@ -166,15 +166,33 @@ Parking availability at Los Andes University represents a recurring challenge fo
 |3|The user mentions that sometimes, after waiting several minutes, he discovers that there are no parking spots left. | He feels that the waiting time was wasted and expresses annoyance and resignation. | There is no way to know in advance if parking spaces are available, which causes uncertainty and inefficient decisions. | A student who values his time and feels affected when the process fails after waiting.|
 |4|Because of previous bad experiences, the user has changed his behavior and now tries to arrive much earlier than needed. | He plans his schedule around the parking problem, leaving home earlier and feeling pressured by this situation. | The recurring parking issue forces him to modify his routine to reduce the risk of not finding a spot. | A student adapting his daily routine due to a persistent parking availability problem.|
 
-## Interview 6 -
+## Interview 6 Daniel Mancilla-
 
-1. What is somebody doing in a particular situation (or in a photography)? To answer the question, you should use descriptive phrases, with a lot of adjectives and common expressions.
+Universities are environments where large amounts of waste are produced every day due to academic activities, food consumption, and the frequent use of disposable products. Although many campuses provide recycling options, students’ disposal behaviors are often influenced by factors such as the visibility of bins, clarity of instructions, social norms, and time constraints between classes. While some individuals show strong environmental awareness and make an effort to separate or reuse materials, others may feel uncertain or unmotivated due to lack of guidance or convenience. Exploring how members of the university community experience waste disposal in their daily routines can reveal important insights into behavioral patterns, barriers, and opportunities for improvement. This understanding can help identify strategies and tools that encourage more sustainable habits and support a culture of environmental responsibility on campus.
 
-2. How is she behaving and how is she doing the observed actions/behaviors? Think also on complementary questions such as: Is she suffering? Is she on pain? Is the situation affecting her positively or negatively? When answering the questions use as many descriptive phrases as you need.
+Question | Purpose
+---- | ----
+How did you figure out which bin or option was the correct one for disposal? | Understand how users interpret available information when making disposal decisions |
+Did you hesitate at any point before throwing the item away? What made you unsure? | Identify moments of doubt and sources of confusion in the disposal process |
+How clear are the recycling signs and labels on campus in your opinion? | Evaluate clarity and effectiveness of recycling communication |
+How often do you actively try to reduce waste while on campus? | Measure frequency of sustainable behaviors and environmental awareness |
+Do your classmates or friends influence how you dispose of waste? In what way? | Explore the role of social influence on disposal habits |
+Are there moments when you feel it’s not worth the effort to separate waste? Why? | Identify barriers or frustrations that discourage recycling behavior |
+What changes on campus would encourage you to recycle or reuse more often? | Gather suggestions and opportunities for improvement |
+How would you describe your daily routine on campus, and how does waste disposal fit into it? | Understand how disposal decisions fit into users’ routines and constraints |
+Do you use digital tools or apps that help you make sustainable choices? Would you be open to using one? | Assess openness to technology-based sustainability solutions |
 
-3. Why is she doing that (in such a particular way)? Answering this question requires a lot of guessing; make assumptions based on the person emotions and potential motivations. The goal here is to provide a meaning to the situation you are observing. This question could reveal the assumptions that must be validated with the users, and it is possible that you discover unexpected insights or facts regarding a specific situation.
+* [Full interview](https://youtu.be/Aeatu-rcTZQ)
+* [Summarized interview](https://youtu.be/pfJg4TlaQqM)
 
-4. Who is involved in the situation? This question its useful to understand the user(s) taking part in the context you are analyzing. Specifically, it makes you think about people’s personality, profile, background, etc.
+| Situation | What (What happens?) | How (How does it happen?) | Why (Why does it happen?) | Who (Who is involved?) |
+| --- | --- | --- | --- | --- |
+| Confusion when choosing a recycling bin | A student finishes a drink and wants to dispose of the cup but is unsure which bin to use. | The student quickly reads the labels, compares symbols or colors, hesitates, and sometimes chooses the general waste bin to avoid making a mistake. | Unclear signage, similar-looking bins, and fear of disposing incorrectly create confusion. | A university student on campus; campus maintenance staff responsible for waste management. |
+| Recycling is ignored due to time pressure | A student is rushing between classes and throws waste in the nearest bin without checking if it is recyclable. | The student prioritizes saving time, avoids walking to another bin, and makes a fast decision. | Tight schedules and convenience outweigh environmental intentions. | A university student moving between classes; campus infrastructure availability. |
+| Influence of peers on waste disposal | A student notices friends throwing everything into one bin and follows the same behavior. | The student mirrors group actions to avoid standing out or delaying the group. | Social norms and peer behavior influence individual disposal habits. | A group of university students sharing common spaces. |
+| Lack of motivation to separate waste | A student considers separating recyclables but decides it is not worth the effort. | The student evaluates the effort required and chooses the easiest option. | The perception that recycling has little impact or offers no immediate reward reduces motivation. | A university student; campus sustainability initiatives. |
+| Openness to digital support for recycling | A student shows interest in using an app that indicates bin locations and recycling instructions. | The student uses their phone to search for guidance or is willing to try a tool that simplifies decisions. | The desire for clarity, convenience, and quicker decision-making encourages openness to technology. | A university student familiar with digital tools; potential app developers or sustainability programs. |
+
 
 # Journey Maps
 

@@ -211,7 +211,7 @@ This brainstorming focused on enhancing convenience through spatial awareness an
 ## Prototype view
 
 <details>
-  <summary>📸 <b>Click here to see all prototype views (screenshots)</b></summary>
+  <summary><b>Click here to see all prototype views (screenshots)</b></summary>
   <br>
   <table style="width: 100%;">
     <tr>

@@ -205,7 +205,7 @@ This brainstorming focused on enhancing convenience through spatial awareness an
 
 #  Solution prototype
 
-* [Group Video]()
+* [Group Video](https://youtu.be/aTrZK0NdIW4)
 * [Prototype Link](https://mower-blink-73965952.figma.site/)
 
 ## Prototype view

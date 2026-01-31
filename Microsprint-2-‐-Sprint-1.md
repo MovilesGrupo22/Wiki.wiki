@@ -209,3 +209,25 @@ This brainstorming focused on enhancing convenience through spatial awareness an
 * [Prototype Link](https://mower-blink-73965952.figma.site/)
 
 ## Prototype view
+
+<details>
+  <summary>📸 <b>Click here to see all prototype views (screenshots)</b></summary>
+  <br>
+  <table style="width: 100%;">
+    <tr>
+      <td width="33%"><img src="https://i.ibb.co/Mxtbcwmw/Captura-de-pantalla-2026-01-30-201049.png" alt="Captura 1"></td>
+      <td width="33%"><img src="https://i.ibb.co/bgDsB1d6/Captura-de-pantalla-2026-01-30-201056.png" alt="Captura 2"></td>
+      <td width="33%"><img src="https://i.ibb.co/gFXfHc6b/Captura-de-pantalla-2026-01-30-201104.png" alt="Captura 3"></td>
+    </tr>
+    <tr>
+      <td><img src="https://i.ibb.co/5hYSYb4n/Captura-de-pantalla-2026-01-30-201112.png" alt="Captura 4"></td>
+      <td><img src="https://i.ibb.co/Rpjh0jyx/Captura-de-pantalla-2026-01-30-201122.png" alt="Captura 5"></td>
+      <td><img src="https://i.ibb.co/cKYdFBGD/Captura-de-pantalla-2026-01-30-201135.png" alt="Captura 6"></td>
+    </tr>
+    <tr>
+      <td><img src="https://i.ibb.co/ksCNTQ2S/Captura-de-pantalla-2026-01-30-201149.png" alt="Captura 7"></td>
+      <td><img src="https://i.ibb.co/Xx8XnXw6/Captura-de-pantalla-2026-01-30-201211.png" alt="Captura 8"></td>
+      <td><img src="https://i.ibb.co/ZRCb862d/Captura-de-pantalla-2026-01-30-201218.png" alt="Captura 9"></td>
+    </tr>
+  </table>
+</details>

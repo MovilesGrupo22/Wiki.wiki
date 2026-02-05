@@ -6,33 +6,33 @@
 
 ## Empathy Map 1
 
-![Empathy Map - student](https://i.ibb.co/Y4xGS9Rt/1.png)
+![Empathy Map - student](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/1.png?raw=true)
 
-If it cannot be seen properly, click [here](https://ibb.co/35nHbXr0)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/1.png)
 
 ## Empathy Map 2
 
-![Empathy Map - teacher](https://i.ibb.co/vCvkb4pD/2.png)
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/2.png?raw=true)
 
-If it cannot be seen properly, click [here](https://ibb.co/SD7B2wbJ)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/2.png)
 
 ## Empathy Map 3
 
-![Empathy Map - teacher](https://i.ibb.co/zTfCYbBf/3.png)
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/3.png?raw=true)
 
-If it cannot be seen properly, click [here](https://ibb.co/YFjJM81j)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/3.png)
 
 ## Empathy Map 4
 
-![Empathy Map - teacher](https://i.ibb.co/PvFL1d27/4.png)
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/4.png?raw=true)
 
-If it cannot be seen properly, click [here](https://ibb.co/G4n6CqZK)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/4.png)
 
 ## Empathy Map 5
 
-![Empathy Map - teacher](https://i.ibb.co/ymK2Skvc/5.png)
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/5.png?raw=true)
 
-If it cannot be seen properly, click [here](https://ibb.co/DPmdpMcH)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/5.png)
 
 # Personas
 

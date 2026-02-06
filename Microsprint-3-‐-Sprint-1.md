@@ -38,7 +38,7 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 ## Persona 1
 
-![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/6.png)
+![Persona Map](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/6.png)
 If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/6.png)
 
 

@@ -1,4 +1,4 @@
-# Brainstorming Process
+![alt](url)# Brainstorming Process
 
 # Decision Process
 
@@ -43,8 +43,9 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 
 ## Persona 2
+![Persona Map](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Persona2.drawio.png)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/6.png)
 
-<img width="1651" height="1636" alt="Persona2 drawio" src="https://github.com/user-attachments/assets/5d3aecc4-7049-42a6-a11b-3abd11f510dc" />
 
 
 ## Persona 3

@@ -38,6 +38,7 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 ## Persona 1
 
+(https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/6.png?raw=true)
 If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/6.png)
 
 

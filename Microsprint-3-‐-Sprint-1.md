@@ -1,4 +1,4 @@
-![alt](url)# Brainstorming Process
+# Brainstorming Process
 
 # Decision Process
 

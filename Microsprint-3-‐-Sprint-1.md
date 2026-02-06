@@ -44,7 +44,7 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 ## Persona 2
 ![Persona Map](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Persona2.drawio.png)
-If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/6.png)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Persona2.drawio.png)
 
 
 

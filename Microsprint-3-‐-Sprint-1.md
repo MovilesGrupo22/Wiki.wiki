@@ -6,9 +6,9 @@
 
 ## Empathy Map 1
 
-![Empathy Map - student](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/1.png?raw=true)
+![Empathy Map - student](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/1_empathy_map.png?raw=true)
 
-If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/1.png)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/1_empathy_map.png)
 
 ## Empathy Map 2
 

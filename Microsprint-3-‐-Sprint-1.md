@@ -44,6 +44,9 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 ## Persona 2
 
+<img width="1651" height="1636" alt="Persona2 drawio" src="https://github.com/user-attachments/assets/5d3aecc4-7049-42a6-a11b-3abd11f510dc" />
+
+
 ## Persona 3
 
 # Description of the Solution

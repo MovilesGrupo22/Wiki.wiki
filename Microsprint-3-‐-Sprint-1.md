@@ -14,7 +14,7 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 ## Empathy Map 2
 
-![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/2.png?raw=true)
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/2.png)
 
 If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/2.png)
 

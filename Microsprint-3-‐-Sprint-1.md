@@ -20,19 +20,19 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 ## Empathy Map 3
 
-![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/3.png?raw=true)
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/3.png)
 
 If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/3.png)
 
 ## Empathy Map 4
 
-![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/4.png?raw=true)
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/4.png)
 
 If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/4.png)
 
 ## Empathy Map 5
 
-![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/5.png?raw=true)
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/5.png)
 
 If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/5.png)
 

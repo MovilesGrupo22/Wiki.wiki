@@ -1,5 +1,7 @@
 # Brainstorming Process
+Brainstorming Process
 
+During the brainstorming stage, we conducted a collaborative session focused on exploring multiple solution ideas for improving how students discover and choose food options within the university environment. We applied the “Yes, and…” technique to encourage open participation, build upon each other’s ideas, and avoid early judgment or mental blocks. This approach allowed the team to generate a wide range of concepts by expanding existing ideas rather than limiting creativity. Once the ideation phase was completed, the proposed ideas were organized and grouped into thematic sections that represent different approaches to addressing the identified problem, helping us structure and compare potential solution directions.
 # Decision Process
 
 # Empathy Maps

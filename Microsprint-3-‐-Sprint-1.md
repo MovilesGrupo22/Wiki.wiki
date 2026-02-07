@@ -49,7 +49,7 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 
 ## Persona 3
-![Persona Map] (https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/8.png)
+![Persona Map](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/8.png)
 If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/8.png)
 
 # Description of the Solution

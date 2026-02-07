@@ -53,3 +53,19 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/8.png)
 
 # Description of the Solution
+Our selected problem is that students and professors on campus have many food options but no single, reliable place to discover and compare them quickly. Information is currently fragmented (word of mouth, posters, chats, social media), which causes wasted time, repeated choices, uncertainty, and low visibility for smaller food spots.
+
+To solve this, we propose a mobile app prototype that centralizes food-place information and supports fast decision-making. In general, the solution works in three layers:
+
+- Discovery layer:
+Users can see all available food places in one interface (list + map), including smaller kiosks that are usually overlooked.
+
+- Decision layer:
+Users can search, filter, and compare options by practical criteria such as price range, category, zone, opening status, and quick ratings. This reduces decision friction, especially during short breaks between classes.
+
+- Confidence layer:
+Each place includes clear “open now” information, basic menu/price references, and lightweight student feedback. This increases trust and lowers the risk of walking to closed, full, or sold-out locations.
+
+
+
+This general solution directly addresses the main pain points identified in interviews and persona work: lack of centralized information, unpredictable availability, time pressure, and limited visibility of small establishments. It is also feasible as a semester project because it can start as a simple prototype and be expanded iteratively

@@ -11,16 +11,16 @@
 ## Jorge Solórzano Díaz - PAS
 ### PAS 1
 ### PAS 2
-## David Mora Ramirez
+## David Mora Ramirez - PAS
 ### PAS 1
 ### PAS 2
-## Nicolás Pérez Ramos
+## Nicolás Pérez Ramos - PAS
 ### PAS 1
 ### PAS 2
-## Sergio Pérez R
+## Sergio Pérez R - PAS
 ### PAS 1
 ### PAS 2
-## Daniel Mancilla
+## Daniel Mancilla - PAS
 ### PAS 1
 ### PAS 2
 # Context Canva

@@ -29,7 +29,7 @@ I’ve gone to restaurants without knowing the prices, only to realize they were
 Have an app that displays price ranges, daily menus, and availability in real time, allowing me to compare options and choose the best value-for-money place.
 
 ## Jorge Solórzano Díaz - PAS
-### PAS 1 – Professor Persona (Reliability & time between classes)*
+### PAS 1 – Professor Persona (Reliability & time between classes)
 
 **P:**
 Between classes and meetings, I need a reliable lunch option that is open, not overcrowded, and fast, so I can eat without risking being late.

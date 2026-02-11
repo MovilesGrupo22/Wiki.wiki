@@ -101,6 +101,7 @@ I need a quick decision flow that lets me filter by time, budget, and location a
 -What are the most viewed food place pages in the app?
 
 -What are the most visited food places according to app interactions?
+
 -How long does a student take to decide where to eat using the app?
 ## Type 3:
 -When deciding where to eat, do students prefer a map-based view or a filtered list of food places?

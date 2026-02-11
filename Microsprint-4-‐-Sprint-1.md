@@ -89,8 +89,26 @@ I usually go to the same familiar place or pick the first option I see, even if 
 **S:**
 I need a quick decision flow that lets me filter by time, budget, and location and gives me a short ranked list of options in seconds.
 ## Sergio Pérez R - PAS
-### PAS 1
-### PAS 2
+### PAS 1 - Restaurant Owner (Visibility Problem)
+**P:**
+Students don’t know my restaurant exists, even though my prices are affordable and my food is good.
+**A:**
+I depend on people walking by and seeing my place.
+I post occasionally on Instagram.
+I rely on Google Maps reviews, but students don’t really leave reviews there.
+**S:**
+A mobile app where students search for nearby restaurants, see menus, prices, and real student reviews.
+My restaurant appears as an option when they are deciding where to eat, increasing my visibility exactly at lunch time.
+### PAS 2 - Restaurant Owner (Information & Promotion Problem)
+**P:**
+Students ask every day about prices, menus, and promotions, and I have to answer the same questions repeatedly.
+**A:**
+I print menus and put them outside.
+I answer questions one by one when students enter.
+**S:**
+The app allows me to upload my menu, prices, and daily promotions.
+Students can check this information before arriving, reducing repetitive questions and attracting more customers with visible offers.
+
 ## Daniel Mancilla - PAS
 ### PAS 1
 ### PAS 2

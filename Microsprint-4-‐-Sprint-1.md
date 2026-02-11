@@ -51,7 +51,7 @@ I often end up in noisy or crowded student areas because I don’t know which pl
 Have an app that allows me to compare nearby food places based on environment, seating availability, and crowd level, helping me choose a place that fits my needs.
 ## David Mora Ramirez - PAS
 
-### PAS 1 - Food vendor Persona (kiosk owner)
+### PAS 1 - Food vendor Persona (business owner)
 
 **P:** My food spot is good, but many students do not know I exist because I am not in the most visible area and I do not have strong digital exposure.
 

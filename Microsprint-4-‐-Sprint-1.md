@@ -6,11 +6,49 @@
 
 # Problems-Alternative-Solutions
 ## Juan Miguel Manrique - PAS
-### PAS 1
-### PAS 2
+### PAS 1 - Student Persona (Food discovery & time pressure)
+
+**P:**
+I need a quick way to discover reliable food places on or near campus, because I have limited time between classes and choosing where to eat often takes too long.
+
+**A:**
+The last time I had a short lunch break, I walked around campus checking different places, but some were too crowded, others were closed, and I ended up eating at the same place as always without really wanting to.
+
+**S:**
+Have an app that shows all nearby food options in one place, with clear information about prices, opening hours, and popularity, so I can make a fast and informed decision.
+
+### PAS 2 – Student Persona (Budget & uncertainty)
+
+**P:**
+As a student with a limited budget, I need to know prices and daily deals before choosing where to eat, so I don’t waste money on expensive or disappointing options.
+
+**A:**
+I’ve gone to restaurants without knowing the prices, only to realize they were more expensive than expected or that the daily menu was already sold out, which caused frustration and wasted time.
+
+**S:**
+Have an app that displays price ranges, daily menus, and availability in real time, allowing me to compare options and choose the best value-for-money place.
+
 ## Jorge Solórzano Díaz - PAS
-### PAS 1
-### PAS 2
+### PAS 1 – Professor Persona (Reliability & time between classes)*
+
+**P:**
+Between classes and meetings, I need a reliable lunch option that is open, not overcrowded, and fast, so I can eat without risking being late.
+
+**A:**
+Several times I’ve walked to a restaurant on campus only to find it closed, full, or with long waiting times, forcing me to rush or skip lunch altogether.
+
+**S:**
+Have an app that clearly shows which places are currently open, how busy they are, and estimated waiting times, so I can choose a dependable option quickly.
+### PAS 2 – Professor Persona (Comfort & predictability)
+
+**P:**
+When I have lunch on campus, I need a calm and comfortable place suitable for a short meeting or grading work, not just food availability.
+
+**A:**
+I often end up in noisy or crowded student areas because I don’t know which places are quieter or better suited for working during lunch.
+
+**S:**
+Have an app that allows me to compare nearby food places based on environment, seating availability, and crowd level, helping me choose a place that fits my needs.
 ## David Mora Ramirez - PAS
 ### PAS 1
 ### PAS 2

@@ -53,8 +53,26 @@ Have an app that allows me to compare nearby food places based on environment, s
 ### PAS 1
 ### PAS 2
 ## Nicolás Pérez Ramos - PAS
-### PAS 1
-### PAS 2
+### PAS 1 - Student Person (Fragmented information)
+
+**P:**
+I have many food options on and around campus, but the information is scattered across chats, posters, and social media. I waste time every day trying to figure out what is actually available.
+
+**A:**
+I ask friends, check random WhatsApp/Instagram posts, or walk around to see what I can find.
+
+**S:**
+I need one app where I can see all food places in one format (type, price range, hours, location, and open-now status) so I can decide faster and with more confidence.
+### PAS 2 - Professor Persona (Time pressure between classes)
+
+**P:**
+My breaks between classes are short, and I cannot spend 15–20 minutes searching for lunch. This uncertainty makes me stressed and sometimes late to class.
+
+**A:**
+I usually go to the same familiar place or pick the first option I see, even if it is not the best one.
+
+**S:**
+I need a quick decision flow that lets me filter by time, budget, and location and gives me a short ranked list of options in seconds.
 ## Sergio Pérez R - PAS
 ### PAS 1
 ### PAS 2

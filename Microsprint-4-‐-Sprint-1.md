@@ -51,8 +51,7 @@ I often end up in noisy or crowded student areas because I don’t know which pl
 Have an app that allows me to compare nearby food places based on environment, seating availability, and crowd level, helping me choose a place that fits my needs.
 ## David Mora Ramirez - PAS
 
-### PAS 1
-Food vendor Persona
+### PAS 1 - Food vendor Persona (kiosk owner)
 
 **P:** My food spot is good, but many students do not know I exist because I am not in the most visible area and I do not have strong digital exposure.
 
@@ -60,8 +59,7 @@ Food vendor Persona
 
 **S:** I need to appear in a centralized campus food app with map visibility, tags, and fair discovery features so students can find and compare my place.
 
-### PAS 2
-Student Persona
+### PAS 2 - Student Persona (time-constrained)
 
 **P:** I walk to a food place and sometimes find it closed, full, or sold out. I lose time, get frustrated, and end up making rushed decisions.
 

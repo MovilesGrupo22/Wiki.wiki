@@ -6,49 +6,50 @@
 
 # Problems-Alternative-Solutions
 ## Juan Miguel Manrique - PAS
-### PAS 1 - Student Persona (Food discovery & time pressure)
+### PAS 1 – Student Persona (Decision Fatigue & Repetition)
 
-**P:**
-I need a quick way to discover reliable food places on or near campus, because I have limited time between classes and choosing where to eat often takes too long.
+*P:*
+Even though there are many food options on campus, I keep repeating the same places because I don’t have enough clarity to confidently try new ones.
 
-**A:**
-The last time I had a short lunch break, I walked around campus checking different places, but some were too crowded, others were closed, and I ended up eating at the same place as always without really wanting to.
+*A:*
+Most of the time I default to familiar restaurants because I don’t know what other places actually offer or whether they match my taste. I avoid experimenting because I don’t want to regret my choice during a short lunch break.
 
-**S:**
-Have an app that shows all nearby food options in one place, with clear information about prices, opening hours, and popularity, so I can make a fast and informed decision.
+*S:*
+I need an app that highlights personalized recommendations based on my preferences and past choices, helping me safely explore new options without feeling like I’m taking a risk.
 
-### PAS 2 – Student Persona (Budget & uncertainty)
+### PAS 2 – Student Persona (Lack of Comparison Clarity)
 
-**P:**
-As a student with a limited budget, I need to know prices and daily deals before choosing where to eat, so I don’t waste money on expensive or disappointing options.
+*P:*
+When I’m deciding between two similar restaurants, I don’t have a clear way to compare them quickly based on what actually matters to me.
 
-**A:**
-I’ve gone to restaurants without knowing the prices, only to realize they were more expensive than expected or that the daily menu was already sold out, which caused frustration and wasted time.
+*A:*
+I switch between menus, social media posts, or memory, trying to remember prices or portion sizes, which makes the decision confusing and inefficient.
 
-**S:**
-Have an app that displays price ranges, daily menus, and availability in real time, allowing me to compare options and choose the best value-for-money place.
+*S:*
+I need a feature that lets me compare two food places side by side based on price range, menu highlights, and ratings, so I can clearly see the differences and choose confidently.
 
 ## Jorge Solórzano Díaz - PAS
-### PAS 1 – Professor Persona (Reliability & time between classes)
+### PAS 1 – Professor Persona (Professional Image & Meeting Context)
 
-**P:**
-Between classes and meetings, I need a reliable lunch option that is open, not overcrowded, and fast, so I can eat without risking being late.
+*P:*
+When I invite a colleague or student to lunch, I need a place that reflects professionalism and allows for meaningful conversation.
 
-**A:**
-Several times I’ve walked to a restaurant on campus only to find it closed, full, or with long waiting times, forcing me to rush or skip lunch altogether.
+*A:*
+Sometimes I end up choosing a place that is too noisy or informal because I don’t have enough information about the environment beforehand.
 
-**S:**
-Have an app that clearly shows which places are currently open, how busy they are, and estimated waiting times, so I can choose a dependable option quickly.
-### PAS 2 – Professor Persona (Comfort & predictability)
+*S:*
+I need an app that categorizes food places by atmosphere (quiet, casual, meeting-friendly) so I can select a location that aligns with the purpose of the meeting.
 
-**P:**
-When I have lunch on campus, I need a calm and comfortable place suitable for a short meeting or grading work, not just food availability.
+### PAS 2 – Professor Persona (Routine Efficiency & Predictability)
 
-**A:**
-I often end up in noisy or crowded student areas because I don’t know which places are quieter or better suited for working during lunch.
+*P:*
+During busy academic days, I need my lunch routine to be predictable and efficient without unnecessary surprises.
 
-**S:**
-Have an app that allows me to compare nearby food places based on environment, seating availability, and crowd level, helping me choose a place that fits my needs.
+*A:*
+When menus change unexpectedly or daily specials are unclear, I waste time asking staff or reconsidering my choice, which disrupts my schedule.
+
+*S:*
+I need an app that provides updated menus and clear daily specials in advance, allowing me to plan my lunch before leaving my office.
 ## David Mora Ramirez - PAS
 
 ### PAS 1 - Food vendor Persona (business owner)

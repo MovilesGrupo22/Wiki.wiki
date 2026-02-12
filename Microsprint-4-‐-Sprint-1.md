@@ -1,7 +1,15 @@
 # Context
 ## Problem Description
+
+Students and professors on campus struggle to efficiently discover, compare, and choose food options due to fragmented and inconsistent information about menus, prices, opening hours, and availability. This lack of centralized and reliable information creates uncertainty during decision-making.
+
+As a result, users waste valuable time walking between locations, rely heavily on word-of-mouth recommendations, and repeatedly choose familiar places instead of exploring the full gastronomic offer available around campus. This situation limits variety, affects user satisfaction, and reduces visibility for small or less-known food establishments.
+
 ## Solution Description
 
+The proposed solution is a mobile platform that centralizes and standardizes information about food establishments on and around campus. The app would allow users to quickly discover, compare, and select dining options based on relevant criteria such as price, menu availability, location, opening hours, environment, and personal preferences.
+
+By reducing uncertainty and improving access to reliable information, the platform aims to streamline decision-making, enhance the overall dining experience, and increase visibility for local businesses within the university community.
 # Analytic Persona
 
 # Problems-Alternative-Solutions

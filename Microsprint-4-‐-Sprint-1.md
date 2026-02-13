@@ -179,5 +179,18 @@ This question identifies a gap between interest and real user action. It may rev
 
 *Justification:*
 This is Type 4 because the insight can be valuable not only for improving the app but also for third parties such as food vendors and university administration. Vendors can adjust pricing, promotions, or service speed. The university can detect structural issues in the campus food ecosystem.
+
 ## Type 5 Mixed types:
+- How does access to real-time “Open Now” and crowd-level data impact the average time users spend deciding where to eat?
+
+This question analyzes whether providing live availability and crowd data reduces decision time and improves user confidence.
+
+*Justification:*
+It helps validate both system performance and real user impact combining the following types:
+
+* **Telemetry (Type 1):** measuring decision time inside the app.
+* **Feature analysis (Type 3):** evaluating the impact of the “Open Now” and crowd-level features.
+* **User experience (Type 2):** assessing whether the feature actually improves the lunch decision process.
+
+
 # VD Map

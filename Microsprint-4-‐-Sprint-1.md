@@ -139,14 +139,20 @@ This question identifies which food places attract the highest level of user att
 *Justification:*
 This is Type 2 because it analyzes user behavior within the system to improve the direct user experience. The results help optimize content placement, ranking logic, and interface design to ensure that relevant food options are easily discoverable and aligned with student interests.
 
--What are the most visited food places according to app interactions?*
+- What are the most visited food places according to app interactions?*
 
 This question measures which establishments generate the highest number of interactions (clicks, detail views, favorites, navigation requests). It allows comparison between digital engagement and real world preferences.
 
 *Justification:*
 This is Type 2 because it evaluates behavioral patterns inside the platform to improve usability and decision support. The results can guide recommendation algorithms, highlight popular options more effectively, and improve personalization strategies within the app.
 
--How long does a student take to decide where to eat using the app?
+- How long does a student take to decide where to eat using the app?*
+
+This question measures the average decision time from the moment a user opens the app until selecting a food place. It reflects the efficiency of the decision-making process and the clarity of the interface.
+
+*Justification:*
+This is Type 2 because it directly evaluates interaction efficiency and cognitive load within the app. If decision time is excessive, it may indicate poor filtering, unclear information hierarchy, or decision fatigue. The insight supports interface simplification and flow optimization.
+
 ## Type 3 Feature analysis:
 - When deciding where to eat, do students prefer a map-based view or a filtered list of food places?
 

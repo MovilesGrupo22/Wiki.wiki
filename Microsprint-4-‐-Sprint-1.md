@@ -130,15 +130,33 @@ Students can check this information before arriving, reducing repetitive questio
 ### PAS 2
 # Context Canva
 # Business Questions
-## Type 1:
-## Type 2:
+## Type 1 App's telemetry:
+## Type 2 Direct user experience improvement:
 -What are the most viewed food place pages in the app?
 
 -What are the most visited food places according to app interactions?
 
 -How long does a student take to decide where to eat using the app?
-## Type 3:
--When deciding where to eat, do students prefer a map-based view or a filtered list of food places?
-## Type 4:
-## Type 5:
+## Type 3 Feature analysis:
+- When deciding where to eat, do students prefer a map-based view or a filtered list of food places?
+
+- How often is the “Compare Two Places” feature used before a final restaurant selection?
+
+This question measures how frequently users actively compare two options before deciding where to eat. If the feature shows low adoption, it may indicate that users do not understand its value, cannot find it easily, or prefer simpler decision flows.
+
+*Justification:*
+This is feature analysis because it evaluates the adoption rate of a specific feature (Compare). The results help decide whether the feature should be improved, redesigned, promoted more clearly, or potentially simplified.
+
+- What percentage of users who view a restaurant page end up saving it to Favorites?*
+
+This question measures the conversion rate between viewing details and saving a place. It helps determine whether the “Favorites” feature provides real value or if users do not see a reason to use it.
+
+## Type 4 Benefits from data:
+- Which food places receive the highest number of searches but the lowest number of actual visits?*
+
+This question identifies a gap between interest and real user action. It may reveal pricing problems, long waiting times, misleading expectations, or trust issues.
+
+*Justification:*
+This is Type 4 because the insight can be valuable not only for improving the app but also for third parties such as food vendors and university administration. Vendors can adjust pricing, promotions, or service speed. The university can detect structural issues in the campus food ecosystem.
+## Type 5 Mixed types:
 # VD Map

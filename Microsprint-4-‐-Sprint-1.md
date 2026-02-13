@@ -12,7 +12,7 @@ The proposed solution is a mobile platform that centralizes and standardizes inf
 By reducing uncertainty and improving access to reliable information, the platform aims to streamline decision-making, enhance the overall dining experience, and increase visibility for local businesses within the university community.
 # Analytic Persona
 ![Persona Map-Copia de Page-1 (1)](https://github.com/user-attachments/assets/c1c24663-a027-40e8-8245-5c006bcbfc5f)
-
+If it cannot be seen properly, click [here](https://github.com/user-attachments/assets/c1c24663-a027-40e8-8245-5c006bcbfc5f)
 # Problems-Alternative-Solutions
 ## Juan Miguel Manrique - PAS
 ### PAS 1 – Student Persona (Decision Fatigue & Repetition)
@@ -131,6 +131,7 @@ Students can check this information before arriving, reducing repetitive questio
 ### PAS 2
 # Context Canva
 ![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
 # Business Questions
 ## Type 1 App's telemetry:
 

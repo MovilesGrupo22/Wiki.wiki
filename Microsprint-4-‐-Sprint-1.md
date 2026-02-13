@@ -132,7 +132,7 @@ Students can check this information before arriving, reducing repetitive questio
 # Business Questions
 ## Type 1 App's telemetry:
 ## Type 2 Direct user experience improvement:
-What are the most viewed food place pages in the app?*
+- What are the most viewed food place pages in the app?*
 
 This question identifies which food places attract the highest level of user attention inside the app. High page views may indicate strong curiosity, better visibility, or effective positioning in the interface. Conversely, low visibility may reveal discoverability problems.
 

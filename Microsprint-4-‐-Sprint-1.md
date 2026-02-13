@@ -148,7 +148,7 @@ This is Type 2 because it evaluates behavioral patterns inside the platform to i
 
 - How long does a student take to decide where to eat using the app?*
 
-This question measures the average decision time from the moment a user opens the app until selecting a food place. It reflects the efficiency of the decision-making process and the clarity of the interface.
+This question measures the average decision time from the moment a user opens the app until selecting a food place. It reflects the efficiency of the decision making process and the clarity of the interface.
 
 *Justification:*
 This is Type 2 because it directly evaluates interaction efficiency and cognitive load within the app. If decision time is excessive, it may indicate poor filtering, unclear information hierarchy, or decision fatigue. The insight supports interface simplification and flow optimization.

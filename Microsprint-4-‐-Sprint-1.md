@@ -131,6 +131,9 @@ Students can check this information before arriving, reducing repetitive questio
 # Context Canva
 # Business Questions
 ## Type 1 App's telemetry:
+
+-How many new users download the application per month, and what is the monthly growth rate?
+This question focuses on app telemetry and measurable performance metrics. It helps evaluate user acquisition and overall growth of the application over time. By analyzing monthly downloads and growth rate, we can determine whether the app is successfully attracting students near the university and assess the effectiveness of marketing or promotional strategies.
 ## Type 2 Direct user experience improvement:
 - What are the most viewed food place pages in the app?*
 
@@ -145,6 +148,10 @@ This question measures which establishments generate the highest number of inter
 
 *Justification:*
 This is Type 2 because it evaluates behavioral patterns inside the platform to improve usability and decision support. The results can guide recommendation algorithms, highlight popular options more effectively, and improve personalization strategies within the app.
+
+- Which filters (price, type of food, distance, rating) are most frequently used by students when searching for a restaurant?
+
+This question focuses on user interaction to improve the app’s experience. Understanding which filters students use most allows us to optimize the interface by prioritizing relevant options and simplifying the search process. This insight helps make restaurant selection faster, more intuitive, and aligned with student preferences.
 
 - How long does a student take to decide where to eat using the app?*
 

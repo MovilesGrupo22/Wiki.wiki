@@ -135,14 +135,14 @@ Students can check this information before arriving, reducing repetitive questio
 -How many new users download the application per month, and what is the monthly growth rate?
 This question focuses on app telemetry and measurable performance metrics. It helps evaluate user acquisition and overall growth of the application over time. By analyzing monthly downloads and growth rate, we can determine whether the app is successfully attracting students near the university and assess the effectiveness of marketing or promotional strategies.
 ## Type 2 Direct user experience improvement:
-- What are the most viewed food place pages in the app?*
+- What are the most viewed food place pages in the app?
 
 This question identifies which food places attract the highest level of user attention inside the app. High page views may indicate strong curiosity, better visibility, or effective positioning in the interface. Conversely, low visibility may reveal discoverability problems.
 
 *Justification:*
 This is Type 2 because it analyzes user behavior within the system to improve the direct user experience. The results help optimize content placement, ranking logic, and interface design to ensure that relevant food options are easily discoverable and aligned with student interests.
 
-- What are the most visited food places according to app interactions?*
+- What are the most visited food places according to app interactions?
 
 This question measures which establishments generate the highest number of interactions (clicks, detail views, favorites, navigation requests). It allows comparison between digital engagement and real world preferences.
 
@@ -153,7 +153,7 @@ This is Type 2 because it evaluates behavioral patterns inside the platform to i
 
 This question focuses on user interaction to improve the app’s experience. Understanding which filters students use most allows us to optimize the interface by prioritizing relevant options and simplifying the search process. This insight helps make restaurant selection faster, more intuitive, and aligned with student preferences.
 
-- How long does a student take to decide where to eat using the app?*
+- How long does a student take to decide where to eat using the app?
 
 This question measures the average decision time from the moment a user opens the app until selecting a food place. It reflects the efficiency of the decision making process and the clarity of the interface.
 

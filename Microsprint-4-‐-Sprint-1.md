@@ -154,12 +154,12 @@ This is Type 2 because it evaluates behavioral patterns inside the platform to i
 
 This question focuses on user interaction to improve the app’s experience. Understanding which filters students use most allows us to optimize the interface by prioritizing relevant options and simplifying the search process. This insight helps make restaurant selection faster, more intuitive, and aligned with student preferences.
 
-- How long does a student take to decide where to eat using the app?
+- Which sections of the app (Home, Map, Search, Favorites) generate the highest user interaction?
 
-This question measures the average decision time from the moment a user opens the app until selecting a food place. It reflects the efficiency of the decision making process and the clarity of the interface.
+This question identifies which areas of the application concentrate the most user activity. High interaction in specific sections may indicate intuitive navigation and perceived usefulness, while low interaction may reveal discoverability or usability issues.
 
 *Justification:*
-This is Type 2 because it directly evaluates interaction efficiency and cognitive load within the app. If decision time is excessive, it may indicate poor filtering, unclear information hierarchy, or decision fatigue. The insight supports interface simplification and flow optimization.
+This is Type 2 because it analyzes user behavior within the system to improve the direct user experience. By understanding which sections attract the most engagement, we can reorganize navigation, prioritize high-value features, and redesign underperforming sections to create a more intuitive experience.
 
 ## Type 3 Feature analysis:
 - When deciding where to eat, do students prefer a map-based view or a filtered list of food places?*

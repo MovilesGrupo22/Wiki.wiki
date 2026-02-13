@@ -154,7 +154,12 @@ This question measures the average decision time from the moment a user opens th
 This is Type 2 because it directly evaluates interaction efficiency and cognitive load within the app. If decision time is excessive, it may indicate poor filtering, unclear information hierarchy, or decision fatigue. The insight supports interface simplification and flow optimization.
 
 ## Type 3 Feature analysis:
-- When deciding where to eat, do students prefer a map-based view or a filtered list of food places?
+- When deciding where to eat, do students prefer a map-based view or a filtered list of food places?*
+
+This question compares two alternative navigation features: Map View vs. Filtered List, to determine which interface supports decision-making more effectively.
+
+*Justification:*
+This is Type 3 because it evaluates user preference between two specific product features. The results help determine whether one feature should be prioritized, improved, redesigned, or potentially simplified. It directly informs feature level decisions in product development.
 
 - How often is the “Compare Two Places” feature used before a final restaurant selection?
 

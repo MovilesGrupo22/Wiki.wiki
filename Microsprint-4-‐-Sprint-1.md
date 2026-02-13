@@ -130,6 +130,7 @@ Students can check this information before arriving, reducing repetitive questio
 ### PAS 1
 ### PAS 2
 # Context Canva
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
 # Business Questions
 ## Type 1 App's telemetry:
 

@@ -10,6 +10,7 @@ As a result, users waste valuable time walking between locations, rely heavily o
 The proposed solution is a mobile platform that centralizes and standardizes information about food establishments on and around campus. The app would allow users to quickly discover, compare, and select dining options based on relevant criteria such as price, menu availability, location, opening hours, environment, and personal preferences.
 
 By reducing uncertainty and improving access to reliable information, the platform aims to streamline decision-making, enhance the overall dining experience, and increase visibility for local businesses within the university community.
+
 # Analytic Persona
 This persona profile represents Laura Méndez, a 27-year-old campus restaurant owner in Bogotá, Colombia. It outlines her goals of increasing customer flow and improving profit margins while reducing waste. The diagram highlights her needs for real-time visibility, simple management tools, and predictable demand, as well as her main pain points such as low digital visibility, fragmented marketing channels, and demand uncertainty. It also describes her technical environment, showing that she relies primarily on a smartphone and prefers practical, easy-to-use digital tools.
 ![Persona Map-Copia de Page-1 (1)](https://github.com/user-attachments/assets/c1c24663-a027-40e8-8245-5c006bcbfc5f)

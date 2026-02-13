@@ -133,6 +133,7 @@ Students can check this information before arriving, reducing repetitive questio
 ## Type 1 App's telemetry:
 
 - How many new users download the application per month?
+
 This question focuses on app telemetry and measurable performance metrics. It helps evaluate user acquisition and overall growth of the application over time. By analyzing monthly downloads, we can determine whether the app is successfully attracting students near the university and assess the effectiveness of marketing or promotional strategies.
 ## Type 2 Direct user experience improvement:
 - What are the most viewed food place pages in the app?

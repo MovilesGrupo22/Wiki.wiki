@@ -181,7 +181,7 @@ This is feature analysis because it evaluates the adoption rate of a specific fe
 This question measures the conversion rate between viewing details and saving a place. It helps determine whether the “Favorites” feature provides real value or if users do not see a reason to use it.
 
 ## Type 4 Benefits from data:
-- Which food places receive the highest number of searches but the lowest number of actual visits?*
+- Which food places receive the highest number of searches but the lowest number of actual visits?
 
 This question identifies a gap between interest and real user action. It may reveal pricing problems, long waiting times, misleading expectations, or trust issues.
 

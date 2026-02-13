@@ -162,7 +162,7 @@ This question identifies which areas of the application concentrate the most use
 This is Type 2 because it analyzes user behavior within the system to improve the direct user experience. By understanding which sections attract the most engagement, we can reorganize navigation, prioritize high-value features, and redesign underperforming sections to create a more intuitive experience.
 
 ## Type 3 Feature analysis:
-- When deciding where to eat, do students prefer a map-based view or a filtered list of food places?*
+- When deciding where to eat, do students prefer a map-based view or a filtered list of food places?
 
 This question compares two alternative navigation features: Map View vs. Filtered List, to determine which interface supports decision-making more effectively.
 
@@ -176,7 +176,7 @@ This question measures how frequently users actively compare two options before 
 *Justification:*
 This is feature analysis because it evaluates the adoption rate of a specific feature (Compare). The results help decide whether the feature should be improved, redesigned, promoted more clearly, or potentially simplified.
 
-- What percentage of users who view a restaurant page end up saving it to Favorites?*
+- What percentage of users who view a restaurant page end up saving it to Favorites?
 
 This question measures the conversion rate between viewing details and saving a place. It helps determine whether the “Favorites” feature provides real value or if users do not see a reason to use it.
 

@@ -216,5 +216,6 @@ It helps validate both system performance and real user impact combining the fol
 * **Feature analysis (Type 3):** evaluating the impact of the “Open Now” and crowd-level features.
 * **User experience (Type 2):** assessing whether the feature actually improves the lunch decision process.
 
-
 # VD Map
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/VD%20MAP.png?raw=true)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/VD%20MAP.png?raw=true)

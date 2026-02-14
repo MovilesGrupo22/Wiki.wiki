@@ -130,19 +130,33 @@ Students can check this information before arriving, reducing repetitive questio
 
 ## Daniel Mancilla - PAS
 ### PAS 1 Student Persona (Social influence & group decisions)
+
 **P:**
+
 When I eat with friends, choosing a restaurant becomes complicated because everyone has different preferences, budgets, and opinions. We often argue or waste time trying to agree.
+
 **A:**
+
 We send messages in group chats, suggest random places, or end up going to the same option just to avoid more discussion.
+
 **S:**
+
 I need a way to quickly find food options that work for a group, showing places that fit shared preferences and are acceptable for most people.
+
 ### PAS 2
+
 **P:**
+
 I have specific dietary needs (vegetarian, allergies, or healthy options), but it’s hard to know which restaurants near campus actually accommodate them.
+
 **A:**
+
 I have specific dietary needs (vegetarian, allergies, or healthy options), but it’s hard to know which restaurants near campus actually accommodate them.
+
 **S:**
+
 I need clear dietary labels and trustworthy indicators so I can choose food options confidently without having to ask every time.
+
 # Context Canva
 
 ![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)

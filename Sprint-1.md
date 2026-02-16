@@ -8,10 +8,17 @@
 # Sprint 1 - Deliverable
 
 ## Selected Problem
+Students and professors on campus struggle to efficiently discover, compare, and choose food options due to fragmented and inconsistent information about menus, prices, opening hours, and availability. This lack of centralized and reliable information creates uncertainty during decision-making.
+
+As a result, users waste valuable time walking between locations, rely heavily on word-of-mouth recommendations, and repeatedly choose familiar places instead of exploring the full gastronomic offer available around campus. This situation limits variety, affects user satisfaction, and reduces visibility for small or less-known food establishments.
 
 ## Proposed Solution
+The proposed solution is a mobile platform that centralizes and standardizes information about food establishments on and around campus. The app would allow users to quickly discover, compare, and select dining options based on relevant criteria such as price, menu availability, location, opening hours, environment, and personal preferences.
+
+By reducing uncertainty and improving access to reliable information, the platform aims to streamline decision-making, enhance the overall dining experience, and increase visibility for local businesses within the university community.
 
 ## Revenue Model
+
 
 ## Value Proposal
 
@@ -20,16 +27,139 @@
 ## Problems-Alternative-Solutions
 
 ### Juan Miguel Manrique - PAS
+#### PAS 1 – Student Persona (Decision Fatigue & Repetition)
+
+**P:**
+Even though there are many food options on campus, I keep repeating the same places because I don’t have enough clarity to confidently try new ones.
+
+**A:**
+Most of the time I default to familiar restaurants because I don’t know what other places actually offer or whether they match my taste. I avoid experimenting because I don’t want to regret my choice during a short lunch break.
+
+**S:**
+I need an app that highlights personalized recommendations based on my preferences and past choices, helping me safely explore new options without feeling like I’m taking a risk.
+
+#### PAS 2 – Student Persona (Lack of Comparison Clarity)
+
+**P:**
+When I’m deciding between two similar restaurants, I don’t have a clear way to compare them quickly based on what actually matters to me.
+
+**A:**
+I switch between menus, social media posts, or memory, trying to remember prices or portion sizes, which makes the decision confusing and inefficient.
+
+**S:**
+I need a feature that lets me compare two food places side by side based on price range, menu highlights, and ratings, so I can clearly see the differences and choose confidently.
 
 ### Jorge Solórzano Díaz - PAS
+#### PAS 1 – Professor Persona (Professional Image & Meeting Context)
 
+**P:**
+When I invite a colleague or student to lunch, I need a place that reflects professionalism and allows for meaningful conversation.
+
+**A:**
+Sometimes I end up choosing a place that is too noisy or informal because I don’t have enough information about the environment beforehand.
+
+**S:**
+I need an app that categorizes food places by atmosphere (quiet, casual, meeting-friendly) so I can select a location that aligns with the purpose of the meeting.
+
+#### PAS 2 – Professor Persona (Routine Efficiency & Predictability)
+
+**P:**
+During busy academic days, I need my lunch routine to be predictable and efficient without unnecessary surprises.
+
+**A:**
+When menus change unexpectedly or daily specials are unclear, I waste time asking staff or reconsidering my choice, which disrupts my schedule.
+
+**S:**
+I need an app that provides updated menus and clear daily specials in advance, allowing me to plan my lunch before leaving my office.
 ### David Mora Ramirez - PAS
 
-### Nicolás Pérez Ramos - PAS
+#### PAS 1 - Food vendor Persona (business owner)
 
+**P:** My food spot is good, but many students do not know I exist because I am not in the most visible area and I do not have strong digital exposure.
+
+**A:** I depend on people passing by, occasional word-of-mouth, and simple signage near my kiosk.
+
+**S:** I need to appear in a centralized campus food app with map visibility, tags, and fair discovery features so students can find and compare my place.
+
+#### PAS 2 - Student Persona (time-constrained)
+
+**P:** I walk to a food place and sometimes find it closed, full, or sold out. I lose time, get frustrated, and end up making rushed decisions.
+
+**A:** I guess based on memory, try my luck, or switch to a backup option that is often more expensive or less healthy.
+
+**S:** I need reliable “open now” information, clear schedules, and quick availability signals before I walk, so I can choose better and avoid wasted trips.
+
+### Nicolás Pérez Ramos - PAS
+#### PAS 1 - Student Person (Fragmented information)
+
+**P:**
+I have many food options on and around campus, but the information is scattered across chats, posters, and social media. I waste time every day trying to figure out what is actually available.
+
+**A:**
+I ask friends, check random WhatsApp/Instagram posts, or walk around to see what I can find.
+
+**S:**
+I need one app where I can see all food places in one format (type, price range, hours, location, and open-now status) so I can decide faster and with more confidence.
+#### PAS 2 - Professor Persona (Time pressure between classes)
+
+**P:**
+My breaks between classes are short, and I cannot spend 15–20 minutes searching for lunch. This uncertainty makes me stressed and sometimes late to class.
+
+**A:**
+I usually go to the same familiar place or pick the first option I see, even if it is not the best one.
+
+**S:**
+I need a quick decision flow that lets me filter by time, budget, and location and gives me a short ranked list of options in seconds.
 ### Sergio Pérez R - PAS
+#### PAS 1 - Restaurant Owner (Visibility Problem)
+
+**P:**
+Students don’t know my restaurant exists, even though my prices are affordable and my food is good.
+
+**A:**
+I depend on people walking by and seeing my place.
+I post occasionally on Instagram.
+I rely on Google Maps reviews, but students don’t really leave reviews there.
+
+**S:**
+A mobile app where students search for nearby restaurants, see menus, prices, and real student reviews.
+My restaurant appears as an option when they are deciding where to eat, increasing my visibility exactly at lunch time.
+
+#### PAS 2 - Restaurant Owner (Information & Promotion Problem)
+
+**P:**
+Students ask every day about prices, menus, and promotions, and I have to answer the same questions repeatedly.
+
+**A:**
+I print menus and put them outside.
+I answer questions one by one when students enter.
+
+**S:**
+The app allows me to upload my menu, prices, and daily promotions.
+Students can check this information before arriving, reducing repetitive questions and attracting more customers with visible offers.
 
 ### Daniel Mancilla - PAS
+#### PAS 1 Student Persona (Social influence & group decisions)
+
+**P:**
+When I eat with friends, choosing a restaurant becomes complicated because everyone has different preferences, budgets, and opinions. We often argue or waste time trying to agree.
+
+**A:**
+We send messages in group chats, suggest random places, or end up going to the same option just to avoid more discussion.
+
+**S:**
+I need a way to quickly find food options that work for a group, showing places that fit shared preferences and are acceptable for most people.
+
+#### PAS 2
+
+**P:**
+I have specific dietary needs (vegetarian, allergies, or healthy options), but it’s hard to know which restaurants near campus actually accommodate them.
+
+**A:**
+I have specific dietary needs (vegetarian, allergies, or healthy options), but it’s hard to know which restaurants near campus actually accommodate them.
+
+**S:**
+I need clear dietary labels and trustworthy indicators so I can choose food options confidently without having to ask every time.
 
 ## Personas
 
@@ -55,13 +185,83 @@
 
 ### Type 1 App's telemetry:
 
+- How many new users download the application per month?
+
+This question focuses on measurable system-level metrics related to application performance and growth. Tracking monthly downloads allows us to monitor user acquisition trends and evaluate whether the platform is expanding within the university community.
+
+**Justification:**
+This is Type 1 because it measures core telemetry data generated by the system (downloads and installations). It does not analyze user behavior inside the app or feature usage, but rather overall performance and growth metrics that reflect adoption and market penetration.
+
 ### Type 2 Direct user experience improvement:
+- What are the most viewed food place pages in the app?
+
+This question identifies which food places attract the highest level of user attention inside the app. High page views may indicate strong curiosity, better visibility, or effective positioning in the interface. Conversely, low visibility may reveal discoverability problems.
+
+**Justification:**
+This is Type 2 because it analyzes user behavior within the system to improve the direct user experience. The results help optimize content placement, ranking logic, and interface design to ensure that relevant food options are easily discoverable and aligned with student interests.
+
+- What are the most visited food places according to app interactions?
+
+This question measures which establishments generate the highest number of interactions (clicks, detail views, favorites, navigation requests). It allows comparison between digital engagement and real world preferences.
+
+**Justification:**
+This is Type 2 because it evaluates behavioral patterns inside the platform to improve usability and decision support. The results can guide recommendation algorithms, highlight popular options more effectively, and improve personalization strategies within the app.
+
+- Which filters (price, type of food, rating) are most frequently used by students when searching for a restaurant?
+
+This question focuses on understanding which search filters students rely on most during restaurant discovery. Identifying the most frequently used filters allows us to prioritize interface elements, simplify navigation, and highlight the criteria that truly matter to users, making the search process faster and more intuitive.
+
+**Justification:**
+This is Type 2 because it analyzes user interaction patterns within the app to directly improve the user experience. The results help optimize interface design, reduce friction in decision-making, and align the search system with student preferences.
+
+- Which sections of the app (Home, Map, Search, Favorites) generate the highest user interaction?
+
+This question identifies which areas of the application concentrate the most user activity. High interaction in specific sections may indicate intuitive navigation and perceived usefulness, while low interaction may reveal discoverability or usability issues.
+
+**Justification:**
+This is Type 2 because it analyzes user behavior within the system to improve the direct user experience. By understanding which sections attract the most engagement, we can reorganize navigation, prioritize high-value features, and redesign underperforming sections to create a more intuitive experience.
 
 ### Type 3 Feature analysis:
+- When deciding where to eat, do students prefer a map-based view or a filtered list of food places?
+
+This question compares two alternative navigation features: Map View vs. Filtered List, to determine which interface supports decision-making more effectively.
+
+**Justification:**
+This is Type 3 because it evaluates user preference between two specific product features. The results help determine whether one feature should be prioritized, improved, redesigned, or potentially simplified. It directly informs feature level decisions in product development.
+
+- How often is the “Compare Two Places” feature used before a final restaurant selection?
+
+This question measures how frequently users actively compare two options before deciding where to eat. If the feature shows low adoption, it may indicate that users do not understand its value, cannot find it easily, or prefer simpler decision flows.
+
+**Justification:**
+This is feature analysis because it evaluates the adoption rate of a specific feature (Compare). The results help decide whether the feature should be improved, redesigned, promoted more clearly, or potentially simplified.
+
+- What percentage of users who view a restaurant page end up saving it to Favorites?
+
+This question measures the conversion rate between viewing restaurant details and saving the place to Favorites. It evaluates whether the Favorites feature provides meaningful value to users or if it is underutilized.
+
+**Justification:**
+This is Type 3 because it evaluates the effectiveness and adoption of a specific feature (“Favorites”). The results inform product-level decisions such as improving visibility, redesigning the feature, simplifying the saving process, or rethinking its role within the decision journey.
 
 ### Type 4 Benefits from data:
+- Which food places receive the highest number of searches but the lowest number of actual visits?
+
+This question identifies a gap between interest and real user action. It may reveal pricing problems, long waiting times, misleading expectations, or trust issues.
+
+**Justification:**
+This is Type 4 because the insight can be valuable not only for improving the app but also for third parties such as food vendors and university administration. Vendors can adjust pricing, promotions, or service speed. The university can detect structural issues in the campus food ecosystem.
 
 ### Type 5 Mixed types:
+- How does access to real-time “Open Now” and crowd-level data impact the average time users spend deciding where to eat?
+
+This question analyzes whether providing live availability and crowd data reduces decision time and improves user confidence.
+
+**Justification:**
+It helps validate both system performance and real user impact combining the following types:
+
+* **Telemetry (Type 1):** measuring decision time inside the app.
+* **Feature analysis (Type 3):** evaluating the impact of the “Open Now” and crowd-level features.
+* **User experience (Type 2):** assessing whether the feature actually improves the lunch decision process.
 
 ## VD Map
 

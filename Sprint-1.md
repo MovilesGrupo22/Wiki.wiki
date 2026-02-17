@@ -267,4 +267,10 @@ It helps validate both system performance and real user impact combining the fol
 
 ## FS - Functional Scenarios
 
+FS1**: Search and Select a Food Place
+
+- User Action: The student opens the app, types a food type (example “coffee”) in the search bar, and selects one of the results.
+
+- System Response: The system displays a list of matching food places, showing key information (name, rating, price range, and location). When the user taps one option, the app opens the food place detail screen.
+
 ## QS - Quality Scenarios

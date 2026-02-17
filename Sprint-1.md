@@ -265,4 +265,6 @@ It helps validate both system performance and real user impact combining the fol
 
 ## VD Map
 
+## FS - Functional Scenarios
+
 ## QS - Quality Scenarios

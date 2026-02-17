@@ -274,4 +274,10 @@ It helps validate both system performance and real user impact combining the fol
 
 - *System Response:* The system displays a list of matching food places, showing key information (name, rating, price range, and location). When the user taps one option, the app opens the food place detail screen.
 
+**FS2:** Apply Filters to Find Food Options
+
+- *User Action:* The student opens the search section and applies filters such as price range, food type, and rating to refine the results.
+
+- *System Response:* The system updates the list of food places in real time according to the selected filters and displays only the options that match the criteria.
+
 ## QS - Quality Scenarios

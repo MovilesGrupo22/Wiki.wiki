@@ -266,7 +266,7 @@ It helps validate both system performance and real user impact combining the fol
 ## VD Map
 
 ## FS - Functional Scenarios
-
+### David Mora
 **FS1:** Search and Select a Food Place
 
 - *User Action:* The student opens the app, types a food type (example “coffee”) in the search bar, and selects one of the results.

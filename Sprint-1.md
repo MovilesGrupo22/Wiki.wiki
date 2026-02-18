@@ -263,6 +263,20 @@ It helps validate both system performance and real user impact combining the fol
 * **Feature analysis (Type 3):** evaluating the impact of the “Open Now” and crowd-level features.
 * **User experience (Type 2):** assessing whether the feature actually improves the lunch decision process.
 
+
+- How does the frequency of review interactions influence restaurant selection and overall user retention in the app?
+
+**Justification:**
+It helps validate both user behavior impact and business growth by combining the following types:
+
+* **Telemetry** (Type 1): measuring review clicks, time spent reading reviews, restaurant selections, and retention metrics.
+
+* **Feature analysis** (Type 3): evaluating the impact of the review section and its visibility within the app.
+
+* **User experience** (Type 2): assessing whether review interactions actually improve decision-making and increase engagement.
+
+* **Business value** (Type 4): identifying whether reviews contribute to higher retention and long-term app usage.
+
 ## VD Map
 
 ## FS - Functional Scenarios

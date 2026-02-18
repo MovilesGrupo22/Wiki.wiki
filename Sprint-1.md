@@ -281,3 +281,11 @@ It helps validate both system performance and real user impact combining the fol
 - *System Response:* The system updates the list of food places in real time according to the selected filters and displays only the options that match the criteria.
 
 ## QS - Quality Scenarios
+
+### David Mora
+**QS1:** Fast Food Search
+
+- Quality Attribute: Performance
+- App Status and Context: The app is running normally with multiple users searching simultaneously during peak lunch hours.
+- Change in Context:A student submits a search query for a type of food.
+- System Reaction: The system processes the query and returns results within 2 seconds, maintaining smooth UI interaction without freezing or blocking.

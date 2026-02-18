@@ -270,7 +270,7 @@ It helps validate both system performance and real user impact combining the fol
 ### David Mora
 **FS1:** Search and Select a Food Place
 
-- *User Action:* The student opens the app, types a food type (example “coffee”) in the search bar, and selects one of the results.
+- *User Action:* The student opens the app, types a food type (example: “coffee”) in the search bar, and selects one of the results.
 
 - *System Response:* The system displays a list of matching food places, showing key information (name, rating, price range, and location). When the user taps one option, the app opens the food place detail screen.
 
@@ -285,7 +285,14 @@ It helps validate both system performance and real user impact combining the fol
 ### David Mora
 **QS1:** Fast Food Search
 
-- Quality Attribute: Performance
-- App Status and Context: The app is running normally with multiple users searching simultaneously during peak lunch hours.
-- Change in Context:A student submits a search query for a type of food.
-- System Reaction: The system processes the query and returns results within 2 seconds, maintaining smooth UI interaction without freezing or blocking.
+- *Quality Attribute:* Performance
+- *App Status and Context:* The app is running normally with multiple users searching simultaneously during peak lunch hours.
+- *Change in Context:* A student submits a search query for a type of food.
+- *System Reaction:* The system processes the query and returns results within 2 seconds, maintaining smooth UI interaction without freezing or blocking.
+
+**QS2:** Clear Feedback After User Action
+
+- *Quality Attribute:* Usability
+- *App Status and Context:* The app is running normally and the user is interacting with a food place (example:applying a filter).
+- *Change in Context:* The user performs an action that changes the state of the interface.
+- *System Reaction:* The system provides immediate visual feedback (example: button highlight, confirmation message, or updated list) within 1 second, ensuring the user understands that the action was successfully completed.

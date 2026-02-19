@@ -251,6 +251,15 @@ This question identifies a gap between interest and real user action. It may rev
 **Justification:**
 This is Type 4 because the insight can be valuable not only for improving the app but also for third parties such as food vendors and university administration. Vendors can adjust pricing, promotions, or service speed. The university can detect structural issues in the campus food ecosystem.
 
+- What are the peak demand time slots for each type of food (e.g., fast food, healthy options, coffee, full meals) across the week?
+
+This question identifies consumption patterns by food category and time of day. It allows us to understand when specific types of food are most in demand and how those patterns vary during the week (e.g., mornings, lunch rush, late afternoons).
+
+**Justification:**
+This is Type 4 because the insight generated benefits third parties beyond the app itself: Food vendors can adjust inventory, staffing, and promotions based on peak demand periods, new vendors can identify underserved time slots or food categories with high demand but low supply, and university administration can optimize space allocation, vendor contracts, and food diversity planning.
+
+The value of this data goes beyond improving the app interface; it provides actionable business intelligence for the campus food ecosystem.
+
 ### Type 5 Mixed types:
 - How does access to real-time “Open Now” and crowd-level data impact the average time users spend deciding where to eat?
 

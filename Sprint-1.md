@@ -19,10 +19,12 @@ By reducing uncertainty and improving access to reliable information, the platfo
 
 ## Revenue Model
 
-
 ## Value Proposal
 
 ## Context Canvas
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
 
 ## Problems-Alternative-Solutions
 
@@ -164,22 +166,48 @@ I need clear dietary labels and trustworthy indicators so I can choose food opti
 ## Personas
 
 ### Prospective Persona 1
+![Persona Map](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/6.png)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/6.png)
 
 ### Prospective Persona 2
+![Persona Map](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Persona2.drawio.png)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Persona2.drawio.png)
 
 ### Prospective Persona 3
+![Persona Map](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/8.png)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/8.png)
 
 ### Analytics Persona
+This persona profile represents Laura Méndez, a 27-year-old campus restaurant owner in Bogotá, Colombia. It outlines her goals of increasing customer flow and improving profit margins while reducing waste. The diagram highlights her needs for real-time visibility, simple management tools, and predictable demand, as well as her main pain points such as low digital visibility, fragmented marketing channels, and demand uncertainty. It also describes her technical environment, showing that she relies primarily on a smartphone and prefers practical, easy-to-use digital tools.
+![Persona Map-Copia de Page-1 (1)](https://github.com/user-attachments/assets/c1c24663-a027-40e8-8245-5c006bcbfc5f)
+If it cannot be seen properly, click [here](https://github.com/user-attachments/assets/c1c24663-a027-40e8-8245-5c006bcbfc5f)
 
 ## Empathy Maps
 
 ### Empathy Map 1
+![Empathy Map - student](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/1.png)
+
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/1.png)
 
 ### Empathy Map 2
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/2.png)
+
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/2.png)
 
 ### Empathy Map 3
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/3.png)
+
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/3.png)
 
 ### Empathy Map 4
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/4.png)
+
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/4.png)
+
+### Empathy Map 5
+![Empathy Map - teacher](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/5.png)
+
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/5.png)
 
 ## Business Questions
 

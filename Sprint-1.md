@@ -21,11 +21,6 @@ By reducing uncertainty and improving access to reliable information, the platfo
 
 ## Value Proposal
 
-## Context Canvas
-
-![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
-If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
-
 ## Problems-Alternative-Solutions
 
 ### Juan Miguel Manrique - PAS
@@ -141,7 +136,7 @@ The app allows me to upload my menu, prices, and daily promotions.
 Students can check this information before arriving, reducing repetitive questions and attracting more customers with visible offers.
 
 ### Daniel Mancilla - PAS
-#### PAS 1 Student Persona (Social influence & group decisions)
+#### PAS 1 - Student Persona (Social influence & group decisions)
 
 **P:**
 When I eat with friends, choosing a restaurant becomes complicated because everyone has different preferences, budgets, and opinions. We often argue or waste time trying to agree.
@@ -152,7 +147,7 @@ We send messages in group chats, suggest random places, or end up going to the s
 **S:**
 I need a way to quickly find food options that work for a group, showing places that fit shared preferences and are acceptable for most people.
 
-#### PAS 2
+#### PAS 2 - - Student Persona (Dietary Restrictions & Uncertainty Problem)
 
 **P:**
 I have specific dietary needs (vegetarian, allergies, or healthy options), but it’s hard to know which restaurants near campus actually accommodate them.
@@ -162,6 +157,12 @@ I have specific dietary needs (vegetarian, allergies, or healthy options), but i
 
 **S:**
 I need clear dietary labels and trustworthy indicators so I can choose food options confidently without having to ask every time.
+
+## Context Canvas
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
+
 
 ## Personas
 

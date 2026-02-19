@@ -331,6 +331,19 @@ It helps validate both user behavior impact and business growth by combining the
 
 - *System Response:* The system updates the list of food places in real time according to the selected filters and displays only the options that match the criteria.
 
+### Daniel Mancilla
+**FS1:** Save a Food Place to Favorites
+
+- *User Action:* The user opens a food place detail page and taps “Add to Favorites”.
+
+- *System Response:* The system saves the place to the user’s Favorites list, updates the UI state (e.g., filled icon), and makes the place visible in the Favorites section for quick access later.
+
+**FS2:** Compare Two Food Places Side-by-Side
+
+- *User Action:* The user selects two food places (from the list or map) and taps “Compare”.
+
+- *System Response:* The system displays a side-by-side comparison view including key decision attributes such as price range, opening status, location/zone, ratings, dietary tags, and menu highlights, allowing the user to choose one option with reduced decision effort.
+
 ## QS - Quality Scenarios
 
 ### David Mora
@@ -347,3 +360,18 @@ It helps validate both user behavior impact and business growth by combining the
 - *App Status and Context:* The app is running normally and the user is interacting with a food place (example:applying a filter).
 - *Change in Context:* The user performs an action that changes the state of the interface.
 - *System Reaction:* The system provides immediate visual feedback (example: button highlight, confirmation message, or updated list) within 1 second, ensuring the user understands that the action was successfully completed.
+
+### Daniel Mancilla 
+**QS1:** Accurate “Open Now” Status
+
+- *Quality Attribute:* Reliability / Data Accuracy
+- *App Status and Context:* The app is running normally and users rely on Open Now to avoid walking to closed places during short lunch breaks.
+- *Change in Context:* A vendor updates opening hours (or the system receives updated status data) while users are browsing.
+- *System Reaction:* The system updates the Open Now / Closed indicator across list, map pins, and detail pages within 30 seconds, showing a clear timestamp (e.g., “Updated X min ago”) and preventing contradictory states between screens.
+
+**QS2:** High Availability During Peak Usage
+
+- *Quality Attribute:* Availability / Resilience
+- *App Status and Context:* It is peak lunch time and many users are browsing simultaneously; the network may be unstable.
+- *Change in Context:* The app temporarily loses connection or the backend fails to respond
+- *System Reaction:* The system shows a graceful degraded mode by loading cached results (last known list + map), clearly indicating “Offline / showing last updated data,” and allowing users to continue browsing and viewing details. Once connectivity is restored, the system automatically refreshes the content without requiring an app restart.

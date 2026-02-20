@@ -389,7 +389,7 @@ It helps validate both user behavior impact and business growth by combining the
 **FS1**: Edit a Previously Submitted Review
 
 - *User Action (What the persona is doing):* A student who previously rated a restaurant with 3 stars revisits the restaurant page after a better experience and decides to edit their review to 4 stars and update the comment.
-- *System Reaction:*The system loads the existing review in editable mode, allows modification of rating and text, validates the update, recalculates the restaurant’s average rating, updates the review timestamp (“Edited”), and reflects the change immediately in the comments section.
+- *System Reaction:* The system loads the existing review in editable mode, allows modification of rating and text, validates the update, recalculates the restaurant’s average rating, updates the review timestamp (“Edited”), and reflects the change immediately in the comments section.
 
 - *Execution Context (Runtime Context):* The student is logged in, has an existing review stored in the database, and is accessing the restaurant detail page through the mobile app with stable connectivity.
 

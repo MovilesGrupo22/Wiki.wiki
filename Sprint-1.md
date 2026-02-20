@@ -385,6 +385,19 @@ It helps validate both user behavior impact and business growth by combining the
 
 - *System Response:* The system saves the rating, updates the overall average score in real time, and displays the new review in the comments section, contributing to more reliable and community-driven information.
 
+### Sergio Pérez
+**FS1**: Edit a Previously Submitted Review
+
+- *User Action (What the persona is doing):* A student who previously rated a restaurant with 3 stars revisits the restaurant page after a better experience and decides to edit their review to 4 stars and update the comment.
+- *System Reaction:*The system loads the existing review in editable mode, allows modification of rating and text, validates the update, recalculates the restaurant’s average rating, updates the review timestamp (“Edited”), and reflects the change immediately in the comments section.
+
+- *Execution Context (Runtime Context):* The student is logged in, has an existing review stored in the database, and is accessing the restaurant detail page through the mobile app with stable connectivity.
+
+**FS2:** Sort Restaurants by Different Criteria
+- *Persona Action (What the persona is doing):* A student browsing the restaurant list changes the sorting option from “Top Rated” to “Lowest Price” and then to “Closest Distance.”
+- *System Reaction:* The system reorders the existing result set according to the selected sorting rule, updates the list view immediately, and highlights the active sorting criterion.
+- *Execution Context (Runtime Context):* The user is in the restaurant list view with a previously loaded dataset, and location data is available for distance-based sorting.
+
 ## QS - Quality Scenarios
 
 ### David Mora

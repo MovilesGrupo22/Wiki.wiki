@@ -19,7 +19,15 @@ By reducing uncertainty and improving access to reliable information, the platfo
 
 ## Revenue Model
 
+Our application will remain free for students and campus staff and will be funded through in-app advertising from a broad range of advertisers, not limited to restaurants. The model is designed to scale while preserving the product’s core promise: enabling fast, low-friction decisions during short campus breaks. For that reason, we will prioritize non-intrusive ad formats—primarily native placements embedded in the browsing experience and limited banner inventory in low-distraction areas—so advertising does not interrupt search, filtering, or comparison flows.
+
+Revenue will be generated through standard digital advertising mechanisms such as CPM and CPC, with optional short campaign packages for advertisers seeking predictable exposure. To protect trust, all paid content will be clearly labeled as sponsored, ad frequency will be capped, and content will be moderated to ensure suitability for a university audience. Measurement will rely on privacy by design analytics (aggregated impressions and engagement), avoiding unnecessary personal data collection.
+
 ## Value Proposal
+
+For students and professors who need to choose where to eat quickly and confidently, our app centralizes and standardizes campus food information menus, prices, opening hours, so users can discover and compare options in seconds. Today, this information is fragmented across social media, group chats, posters, and personal memory, which increases uncertainty, wastes scarce break time, and pushes users toward repetitive “safe” choices.
+
+Unlike general-purpose map apps or word-of-mouth, our product is campus-first and decision-oriented: it offers high signal filters, map-based exploration, transparent “Open Now” status with update timestamps, side by side comparison, favorites, and community reviews tailored to the university context. The result is a more efficient, reliable, and confident dining decision process for the campus community.
 
 ## Problems-Alternative-Solutions
 

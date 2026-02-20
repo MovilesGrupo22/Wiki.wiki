@@ -345,6 +345,31 @@ It helps validate both user behavior impact and business growth by combining the
 
 - *System Response:* The system displays a side-by-side comparison view including key decision attributes such as price range, opening status, location/zone, ratings, dietary tags, and menu highlights, allowing the user to choose one option with reduced decision effort.
 
+### Juan Miguel Manrique
+**FS1:** View Real-Time “Open Now” Status
+
+- *User Action:* The student opens the app during lunch time and browses the food list to check which places are currently open.
+- *System Response:* The system displays a clear “Open Now” or “Closed” label for each food place, based on updated opening hours. If available, it also shows a timestamp indicating when the status was last updated.
+
+**FS2:** View Menu and Prices Before Visiting
+
+- *User Action:* The student selects a food place from the list to review its menu and pricing before deciding to walk there.
+
+- *System Response:* The system displays the full digital menu including item names, prices, dietary labels, and available promotions, allowing the user to evaluate affordability and options without physically visiting the location.
+
+### Jorge Solórzano
+**FS1:** Explore Food Options on Map
+
+- *User Action:* The student switches to the map view to see nearby restaurants around campus.
+
+- *System Response:* The system displays interactive map pins representing food establishments, allowing the user to tap on each pin to preview key details (name, rating, open status) and access the full detail page.
+
+**FS2:** Rate and Review a Food Place
+
+- *User Action:* After visiting a restaurant, the student opens the food place page and submits a rating and short review.
+
+- *System Response:* The system saves the rating, updates the overall average score in real time, and displays the new review in the comments section, contributing to more reliable and community-driven information.
+
 ## QS - Quality Scenarios
 
 ### David Mora

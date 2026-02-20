@@ -446,3 +446,18 @@ It helps validate both user behavior impact and business growth by combining the
 - *App Status and Context:* The app is running and users are exploring new or small food establishments.
 - *Change in Context:* A restaurant profile lacks certain information (e.g., missing price range or incomplete menu).
 - *System Reaction:* The system displays available information clearly while marking missing data as “Information not available,” avoids crashes or layout errors, and allows users to continue browsing or comparing without interruption.
+
+### Sergio Pérez 
+**QS1**: Graceful Handling of Large Review Volume
+
+- *Quality Attribute:* Scalability / Performance
+- *App Status and Context:* A popular restaurant has hundreds of reviews, and the user opens its detail page during peak hours.
+- *Change in Context:* The system must load a large number of reviews while many users are accessing the same restaurant simultaneously.
+- *System Reaction:* The app loads reviews using pagination or lazy loading (e.g., first 10 reviews initially), prevents UI freezing, and ensures the detail page loads within 2 seconds even under concurrent access. Additional reviews load smoothly as the user scrolls.
+
+**QS2: Secure User Authentication and Data Protection**
+
+- *Quality Attribute:* Security
+- *App Status and Context:* Users (students, professors, administrative) log in to save favorites and write reviews.
+- *Change in Context:* A user attempts to log in from a new device or submits login credentials multiple times.
+- *System Reaction:* The system encrypts credentials in transit (HTTPS). It enforces password rules and rate-limits repeated login attempts. After multiple failed attempts, it temporarily blocks the login attempt and notifies the user. User session tokens are securely stored and automatically expire after inactivity.

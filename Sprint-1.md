@@ -280,6 +280,13 @@ This question measures the conversion rate between viewing restaurant details an
 **Justification:**
 This is Type 3 because it evaluates the effectiveness and adoption of a specific feature (“Favorites”). The results inform product-level decisions such as improving visibility, redesigning the feature, simplifying the saving process, or rethinking its role within the decision journey.
 
+- Do users who use dietary tags (e.g., vegetarian, allergies, healthy options) complete a restaurant selection more often than users who do not use dietary tags?
+
+This question measures whether the use of dietary tags influences the likelihood of users completing a final restaurant selection. A higher selection rate among users who apply dietary tags may indicate that the feature reduces uncertainty and supports faster, more confident decision-making.
+
+**Justification:**
+This is Type 3 because it evaluates the effectiveness and adoption impact of a specific feature (dietary tags). The results help determine whether this feature should be prioritized, improved in visibility, refined in design, or expanded to better support users with specific dietary needs.
+
 ### Type 4 Benefits from data:
 - Which food places receive the highest number of searches but the lowest number of actual visits?
 

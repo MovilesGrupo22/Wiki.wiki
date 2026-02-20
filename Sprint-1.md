@@ -376,3 +376,33 @@ It helps validate both user behavior impact and business growth by combining the
 - *App Status and Context:* It is peak lunch time and many users are browsing simultaneously; the network may be unstable.
 - *Change in Context:* The app temporarily loses connection or the backend fails to respond
 - *System Reaction:* The system shows a graceful degraded mode by loading cached results (last known list + map), clearly indicating “Offline / showing last updated data,” and allowing users to continue browsing and viewing details. Once connectivity is restored, the system automatically refreshes the content without requiring an app restart.
+
+### Juan Miguel Manrique 
+**QS1:** Consistent Menu Information Across Screens
+
+- *Quality Attribute:* Reliability / Data Consistency
+- *App Status and Context:* The app is running normally and multiple users are browsing restaurant details during lunch time.
+- *Change in Context:* A restaurant updates its menu prices or availability (e.g., “Today’s special sold out”).
+- *System Reaction:* The system synchronizes the updated information across the list view, map view, comparison view, and restaurant detail page within 30 seconds, preventing contradictory information and displaying a “Last updated” timestamp to ensure transparency.
+
+**QS2:** Fast Comparison Between Two Restaurants
+
+- *Quality Attribute:* Performance / Usability
+- *App Status and Context:* A student is comparing two food places during a short lunch break.
+- *Change in Context:* The user selects the “Compare” feature to evaluate price, menu, rating, and distance.
+- *System Reaction:* The system loads the comparison interface within 2 seconds, displaying structured and standardized information side-by-side without UI lag or freezing, allowing the user to complete a decision efficiently.
+
+### Jorge Solórzano 
+**QS1:** Accurate Filtering Based on Preferences
+
+- *Quality Attribute:* Usability / Functional Correctness
+*App Status and Context:* The app is running normally and the user is searching for food options.
+*Change in Context:* The user applies multiple filters (e.g., vegetarian, under $10, open now, within 500 meters).
+*System Reaction:* The system processes the combined filters within 2 seconds and returns only establishments that meet all selected criteria, clearly indicating active filters and allowing them to be removed individually without resetting the search.
+
+**QS2:** Graceful Handling of Incomplete Restaurant Data
+
+- *Quality Attribute:* Availability / Robustness
+- *App Status and Context:* The app is running and users are exploring new or small food establishments.
+- *Change in Context:* A restaurant profile lacks certain information (e.g., missing price range or incomplete menu).
+- *System Reaction:* The system displays available information clearly while marking missing data as “Information not available,” avoids crashes or layout errors, and allows users to continue browsing or comparing without interruption.

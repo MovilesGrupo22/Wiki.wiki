@@ -168,8 +168,8 @@ I need clear dietary labels and trustworthy indicators so I can choose food opti
 
 ## Context Canvas
 
-![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
-If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/ContextCanva.jpg?raw=true)
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Context%20canvas%20corregido.png?raw=true)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Context%20canvas%20corregido.png)
 
 
 ## Personas

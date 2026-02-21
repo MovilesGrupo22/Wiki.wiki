@@ -367,6 +367,7 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 - *System Response:* The system saves the place to the user’s Favorites list, updates the UI state (e.g., filled icon), and makes the place visible in the Favorites section for quick access later.
 
+
 **FS2:** Compare Two Food Places Side-by-Side
 
 - *User Action:* The user selects two food places (from the list or map) and taps “Compare”.

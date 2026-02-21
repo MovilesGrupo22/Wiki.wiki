@@ -367,12 +367,15 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 - *System Response:* The system saves the place to the user’s Favorites list, updates the UI state (e.g., filled icon), and makes the place visible in the Favorites section for quick access later.
 
+- *Execution Context*: The user has internet access (or recent cached data). The system has access to the Restaurants DB and User DB, and the food place detail page is already loaded with up-to-date information.
 
 **FS2:** Compare Two Food Places Side-by-Side
 
 - *User Action:* The user selects two food places (from the list or map) and taps “Compare”.
 
 - *System Response:* The system displays a side-by-side comparison view including key decision attributes such as price range, opening status, location/zone, ratings, dietary tags, and menu highlights, allowing the user to choose one option with reduced decision effort.
+
+- *Execution Context*: The user has internet access (or recent cached data). The system retrieves restaurant information from the Restaurants DB and interaction data from the Interaction DB to enable feature comparison.
 
 ### Juan Miguel Manrique
 **FS1:** View Real-Time “Open Now” Status

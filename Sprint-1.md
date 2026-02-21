@@ -338,6 +338,8 @@ It helps validate both user behavior impact and business growth by combining the
 4. Business value (Type 4): identifying whether reviews contribute to higher retention and long-term app usage.
 
 ## VD Map
+![VD Map](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/VD%20MAP%20corregido.png)
+If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/VD%20MAP%20corregido.png?raw=true)
 
 ## FS - Functional Scenarios
 

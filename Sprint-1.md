@@ -350,11 +350,15 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 
 - *System Response:* The system displays a list of matching food places, showing key information (name, rating, price range, and location). When the user taps one option, the app opens the food place detail screen.
 
+- *Execution Context*: The user has internet access (or recent cached results). The system queries the Restaurants DB/search index using the typed term (category/tags/name) and returns ranked matches. The list renders standardized summary fields to support quick, time-constrained decisions on campus.
+
 **FS2:** Apply Filters to Find Food Options
 
 - *User Action:* The student opens the search section and applies filters such as price range, food type, and rating to refine the results.
 
 - *System Response:* The system updates the list of food places in real time according to the selected filters and displays only the options that match the criteria.
+
+- *Execution Context*: An initial result set is already loaded from the Restaurants DB. The app supports structured, multi-filter queries over fields such as price range and rating. Each filter change triggers re-filtering (server-side or on cached data) and updates the list immediately with the active filters clearly reflected.
 
 ### Daniel Mancilla
 **FS1:** Save a Food Place to Favorites

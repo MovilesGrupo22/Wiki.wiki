@@ -424,6 +424,23 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 - *System Reaction:* The system reorders the existing result set according to the selected sorting rule, updates the list view immediately, and highlights the active sorting criterion.
 - *Execution Context (Runtime Context):* The user is in the restaurant list view with a previously loaded dataset, and location data is available for distance-based sorting.
 
+### Nicolás Pérez
+**FS1:** Suggest a New Food Place (Community Contribution)
+
+- *User Action:* A student opens the app, goes to Profile → Suggest a Place, fills in the forms and submits.
+
+- *System Response:* The system validates the fields, confirms submission with a success message, and creates a “Pending verification” entry. The suggested place becomes visible in a “Community submissions” list, and the user can track its status.
+
+- *Execution Context:* The user is authenticated and has an internet connection. The app sends the submission to the backend, which stores it in a Submissions DB linked to the Restaurants DB. The system applies basic validation and assigns a moderation status. The interaction occurs when the student notices a missing or new establishment and wants to improve app coverage.
+
+**FS2:** Report Incorrect Information (Hours/Menu/Price)
+
+- *User Action:* While viewing a food place detail page, a student taps “Report an issue”, selects the issue type, optionally adds a short note, and submits.
+
+- *System Response:* The system confirms receipt of the report, logs it with timestamp and place ID, and displays a message. If the app supports it, the system flags the place as “Recently reported” until verified and routes the report to moderators/owners.
+
+- *Execution Context:* The user is logged in and browsing with connectivity. The restaurant exists in the Restaurants DB. The app creates an entry in a Reports DB. This scenario supports data quality, especially for small or frequently changing vendors.
+
 ## QS - Quality Scenarios
 
 ### David Mora

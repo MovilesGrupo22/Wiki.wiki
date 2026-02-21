@@ -497,5 +497,5 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 - *Change in Context:* A user attempts to log in from a new device or submits login credentials multiple times.
 - *System Reaction:* The system encrypts credentials in transit (HTTPS). It enforces password rules and rate-limits repeated login attempts. After multiple failed attempts, it temporarily blocks the login attempt and notifies the user. User session tokens are securely stored and automatically expire after inactivity.
 
-** Ethics Component
+## Ethics Component
  * [Ethics Component Video](https://www.youtube.com/watch?v=UhId8oYNwuc)

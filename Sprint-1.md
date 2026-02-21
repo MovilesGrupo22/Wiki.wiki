@@ -371,13 +371,18 @@ It helps validate both user behavior impact and business growth by combining the
 **FS1:** View Real-Time “Open Now” Status
 
 - *User Action:* The student opens the app during lunch time and browses the food list to check which places are currently open.
+
 - *System Response:* The system displays a clear “Open Now” or “Closed” label for each food place, based on updated opening hours. If available, it also shows a timestamp indicating when the status was last updated.
+
+- *Execution Context:* The student is accessing the app during peak lunch hours (e.g., 12:00–2:00 PM). The device has an active internet connection. The app is synchronized with the server, and restaurant opening hours are stored in the Restaurants DB. The system calculates the open/closed status dynamically at runtime based on the current device time and the stored schedule data.
 
 **FS2:** View Menu and Prices Before Visiting
 
 - *User Action:* The student selects a food place from the list to review its menu and pricing before deciding to walk there.
 
 - *System Response:* The system displays the full digital menu including item names, prices, dietary labels, and available promotions, allowing the user to evaluate affordability and options without physically visiting the location.
+
+- *Execution Context:*: The user is logged into the app and browsing from a mobile device within campus. Menu information is retrieved from the Restaurants DB and rendered dynamically. The system must load structured menu data (items, prices, tags, promotions) in real time. The interaction occurs before any physical movement toward the restaurant, meaning the decision-making phase is still ongoing.
 
 ### Jorge Solórzano
 **FS1:** Explore Food Options on Map
@@ -386,11 +391,15 @@ It helps validate both user behavior impact and business growth by combining the
 
 - *System Response:* The system displays interactive map pins representing food establishments, allowing the user to tap on each pin to preview key details (name, rating, open status) and access the full detail page.
 
+- *Execution Context:* The mobile device has location services enabled and the user has granted location permission to the app. The system retrieves real-time geolocation coordinates and loads restaurant location data from the Restaurants DB. The map interface renders dynamically using GPS positioning and campus coordinates. The interaction occurs in an outdoor or on-campus navigation context where proximity influences decision-making.
+
 **FS2:** Rate and Review a Food Place
 
 - *User Action:* After visiting a restaurant, the student opens the food place page and submits a rating and short review.
 
 - *System Response:* The system saves the rating, updates the overall average score in real time, and displays the new review in the comments section, contributing to more reliable and community-driven information.
+
+- *Execution Context:* The user is authenticated and connected to the internet. The restaurant already exists in the Restaurants DB. The system validates the input (rating range, text length) and writes the review to the database. The average rating is recalculated dynamically upon submission. The interaction occurs after the physical visit, during the post-experience reflection phase.
 
 ### Sergio Pérez
 **FS1**: Edit a Previously Submitted Review
@@ -456,9 +465,9 @@ It helps validate both user behavior impact and business growth by combining the
 **QS1:** Accurate Filtering Based on Preferences
 
 - *Quality Attribute:* Usability / Functional Correctness
-*App Status and Context:* The app is running normally and the user is searching for food options.
-*Change in Context:* The user applies multiple filters (e.g., vegetarian, under $10, open now, within 500 meters).
-*System Reaction:* The system processes the combined filters within 2 seconds and returns only establishments that meet all selected criteria, clearly indicating active filters and allowing them to be removed individually without resetting the search.
+- *App Status and Context:* The app is running normally and the user is searching for food options.
+- *Change in Context:* The user applies multiple filters (e.g., vegetarian, under $10, open now, within 500 meters).
+- *System Reaction:* The system processes the combined filters within 2 seconds and returns only establishments that meet all selected criteria, clearly indicating active filters and allowing them to be removed individually without resetting the search.
 
 **QS2:** Graceful Handling of Incomplete Restaurant Data
 

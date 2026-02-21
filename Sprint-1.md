@@ -454,7 +454,7 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 **QS2:** Clear Feedback After User Action
 
 - *Quality Attribute:* Usability
-- *App Status and Context:* The app is running normally and the user is interacting with a food place (example:applying a filter).
+- *App Status and Context:* The app is running normally and the user is interacting with a food place (example: applying a filter).
 - *Change in Context:* The user performs an action that changes the state of the interface.
 - *System Reaction:* The system provides immediate visual feedback (example: button highlight, confirmation message, or updated list) within 1 second, ensuring the user understands that the action was successfully completed.
 

@@ -518,5 +518,20 @@ If it cannot be seen properly, click [here](https://github.com/MovilesGrupo22/Wi
 - *Change in Context:* A user attempts to log in from a new device or submits login credentials multiple times.
 - *System Reaction:* The system encrypts credentials in transit (HTTPS). It enforces password rules and rate-limits repeated login attempts. After multiple failed attempts, it temporarily blocks the login attempt and notifies the user. User session tokens are securely stored and automatically expire after inactivity.
 
+### Nicolás Pérez
+**QS1:** Quick Launch and Immediate Value (Cold Start)
+
+- *Quality Attribute:* Performance / Usability
+- *App Status and Context:* The app is closed (cold start). It is lunch time and the user has only a few minutes to decide where to eat.
+- *Change in Context:* The student opens the app from the home screen to quickly find nearby options.
+- *System Reaction:* The app loads the Home screen and shows a usable initial list (cached or lightweight “Top picks”) within 3 seconds, while the full dataset refreshes in the background. The UI remains responsive (no frozen screen), and the user can open a place detail page immediately.
+
+**QS2:** Data Integrity for Community Submissions and Reports
+
+- *Quality Attribute:* Reliability / Data Quality
+- *App Status and Context:* The app is running normally and students actively submit new places and report incorrect information during the semester.
+- *Change in Context:* Multiple users submit the same new place or send conflicting reports (example: one says “open,” another says “closed”) within a short timeframe.
+- *System Reaction:* The system prevents duplicate entries by detecting similar name+zone matches, consolidates duplicates into a single pending item, and preserves all reports with timestamps. It displays a clear status (“Pending verification” / “Under review”) and ensures that unverified user-generated changes do not immediately overwrite official restaurant data, avoiding inconsistent information across list/map/detail screens.
+
 ## Ethics Component
  * [Ethics Component Video](https://www.youtube.com/watch?v=UhId8oYNwuc)

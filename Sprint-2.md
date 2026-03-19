@@ -1,9 +1,8 @@
 # 0. Project Resources
 
 - **Project Management:** [GitHub Project Board](https://github.com/orgs/MovilesGrupo22/projects/1/views/1)
-- **Wiki Repository / Main Wiki Page:** [GitHub Wiki](PASTE_WIKI_LINK_HERE)
-- **Flutter Repository:** [GitHub Repo](PASTE_FLUTTER_REPO_LINK_HERE)
-- **Kotlin Repository:** [GitHub Repo](PASTE_KOTLIN_REPO_LINK_HERE)
+- **Flutter Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Flutter)
+- **Kotlin Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Kotlin)
 - **Architecture Diagram:** [Lucid / Draw.io / Miro Link](PASTE_ARCHITECTURE_DIAGRAM_LINK_HERE)
 - **Analytics Pipeline Diagram:** [Draw.io / Lucid Link](PASTE_PIPELINE_LINK_HERE)
 

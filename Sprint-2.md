@@ -1,6 +1,6 @@
 # 0. Project Resources
 
-- **Project Management:** [GitHub Project Board](PASTE_PROJECT_BOARD_LINK_HERE)
+- **Project Management:** [GitHub Project Board](https://github.com/orgs/MovilesGrupo22/projects/1/views/1)
 - **Wiki Repository / Main Wiki Page:** [GitHub Wiki](PASTE_WIKI_LINK_HERE)
 - **Flutter Repository:** [GitHub Repo](PASTE_FLUTTER_REPO_LINK_HERE)
 - **Kotlin Repository:** [GitHub Repo](PASTE_KOTLIN_REPO_LINK_HERE)

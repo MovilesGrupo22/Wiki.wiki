@@ -1,1 +1,570 @@
-Pendiente
+# 0. Project Resources
+
+- **Project Management:** [GitHub Project Board](PASTE_PROJECT_BOARD_LINK_HERE)
+- **Wiki Repository / Main Wiki Page:** [GitHub Wiki](PASTE_WIKI_LINK_HERE)
+- **Flutter Repository:** [GitHub Repo](PASTE_FLUTTER_REPO_LINK_HERE)
+- **Kotlin Repository:** [GitHub Repo](PASTE_KOTLIN_REPO_LINK_HERE)
+- **Architecture Diagram:** [Lucid / Draw.io / Miro Link](PASTE_ARCHITECTURE_DIAGRAM_LINK_HERE)
+- **Analytics Pipeline Diagram:** [Draw.io / Lucid Link](PASTE_PIPELINE_LINK_HERE)
+
+---
+
+# 1. Ethics Video
+
+YouTube link: [▶️ Sprint 2 ethics video](PASTE_YOUTUBE_LINK_HERE)
+
+> **Status:** [PENDING] Add final ethics video link.
+
+---
+
+# 2. Business Questions (BQs)
+
+In this section we explain the business questions that guide the development of our application.  
+Since our current product is **FoodAndes**, these questions focus on restaurant discovery, user engagement, favorites, and reviews.
+
+> **Important note:** The following BQs are aligned with the **current Flutter implementation**. Before the final submission, they should be cross-checked with the **approved BQs from Sprint 1**.
+
+## Flutter
+
+### BQ1: How quickly can a user find and open a restaurant after starting a search?
+#### Type 2
+#### Tool: Firebase Analytics + Flutter Search Flow
+#### Rationale:
+This question helps us evaluate whether the search experience is efficient and intuitive. In a restaurant discovery app, users should be able to find relevant restaurants quickly and with little friction.
+#### Current Implementation:
+- The app already includes a search screen where users can search restaurants by **name, category, address, or tags**.
+- Users can open a restaurant detail screen directly from the search results.
+#### Pending Analytics Implementation:
+- Log events such as `search_started`, `search_result_clicked`, and measure the elapsed time between them.
+
+---
+
+### BQ2: Which restaurant categories, tags, or keywords are searched most frequently?
+#### Type 3
+#### Tool: Firebase Analytics + Firestore metadata
+#### Rationale:
+This question helps us understand user interests and demand patterns. It can guide future improvements such as better recommendations, category prioritization, or restaurant onboarding.
+#### Current Implementation:
+- Each restaurant includes metadata such as **category**, **address**, and **tags**.
+- The current search implementation already checks all these fields.
+#### Pending Analytics Implementation:
+- Track the search query entered by the user.
+- Aggregate the most frequent categories, tags, and keywords.
+
+---
+
+### BQ3: Which restaurants are added to favorites most often?
+#### Type 3
+#### Tool: Firestore
+#### Rationale:
+Favorites are a strong engagement signal because they represent restaurants that users want to revisit later. This BQ helps identify the most attractive restaurants from the user’s perspective.
+#### Current Implementation:
+- Each authenticated user has a `favoriteRestaurants` list stored in Firestore.
+- Users can toggle favorites from the **home screen**, **restaurant detail screen**, and **favorites screen**.
+#### Pending Analytics Enhancement:
+- Optionally log favorite/unfavorite events in Firebase Analytics for richer dashboards.
+
+---
+
+### BQ4: What is the average rating and review volume of each restaurant?
+#### Type 1
+#### Tool: Firestore
+#### Rationale:
+This question helps us understand restaurant performance based on user feedback. It is useful both for restaurant comparison and for identifying highly appreciated places.
+#### Current Implementation:
+- Reviews are stored in a `reviews` collection in Firestore.
+- When a user submits a review, the app updates the restaurant’s `rating` and `reviewCount` using a Firestore transaction.
+#### Pending Enhancement:
+- Build a simple dashboard or report view to display this information more explicitly.
+
+---
+
+### BQ5: How many users who open a restaurant detail page end up submitting a review?
+#### Type Mixed
+#### Tool: Firebase Analytics + Firestore
+#### Rationale:
+This question measures conversion from exploration to contribution. It helps determine whether the review flow is visible, useful, and easy enough for users to complete.
+#### Current Implementation:
+- Users can open a restaurant detail view.
+- From there, they can navigate to the review section and submit a review.
+#### Pending Analytics Implementation:
+- Log `restaurant_detail_opened`, `write_review_opened`, and `review_submitted` to calculate the conversion funnel.
+
+---
+
+### BQ6: Which restaurants show the highest engagement considering views, favorites, and reviews?
+#### Type Mixed
+#### Tool: Firebase Analytics + Firestore
+#### Rationale:
+A single metric such as rating is not enough to understand engagement. This BQ combines different user actions to identify the restaurants that generate the most interaction inside the app.
+#### Current Implementation:
+- The app already supports restaurant detail viewing, favorite toggling, and review creation.
+- Firestore stores favorites and reviews.
+#### Pending Analytics Implementation:
+- Add explicit event logging for restaurant views.
+- Combine these events with Firestore review/favorite data.
+
+---
+
+## Kotlin
+
+> **Status:** [PENDING] Kotlin repository has not been reviewed yet for this wiki section.  
+> Once the Kotlin app is available, this section should be completed with its corresponding BQs, rationale, and implementation details.
+
+### BQ1: [PENDING]
+#### Type:
+#### Tool:
+#### Rationale:
+#### Implementation:
+
+### BQ2: [PENDING]
+#### Type:
+#### Tool:
+#### Rationale:
+#### Implementation:
+
+### BQ3: [PENDING]
+#### Type:
+#### Tool:
+#### Rationale:
+#### Implementation:
+
+### BQ4: [PENDING]
+#### Type:
+#### Tool:
+#### Rationale:
+#### Implementation:
+
+### BQ5: [PENDING]
+#### Type:
+#### Tool:
+#### Rationale:
+#### Implementation:
+
+### BQ6: [PENDING]
+#### Type:
+#### Tool:
+#### Rationale:
+#### Implementation:
+
+---
+
+# 3. Analytics Pipeline (AP)
+
+[AnalyticsPipeline.drawio](PASTE_PIPELINE_FILE_OR_LINK_HERE)
+
+![Analytics Pipeline](PASTE_PIPELINE_IMAGE_LINK_HERE)
+
+## Pipeline Description
+
+### 1. Data Sources
+Our analytics process starts from both **operational data** and **user interaction events**:
+- Authentication events such as login and registration
+- Restaurant browsing actions
+- Search queries
+- Favorite toggles
+- Review submissions
+- Restaurant and user data stored in Firestore
+
+### 2. Integration and Ingestion Layer
+The current Flutter implementation already connects to:
+- **Firebase Authentication** for user identity
+- **Cloud Firestore** for operational data such as users, restaurants, favorites, and reviews
+
+For Sprint 2, we propose adding an **AnalyticsService** responsible for logging interaction events from the UI layer to Firebase Analytics.
+
+### 3. Storage Layer
+The system uses:
+- **Cloud Firestore** for operational application data
+- **[PENDING] Firebase Analytics** for event-based behavioral data
+
+Firestore currently stores:
+- Users
+- Restaurants
+- Reviews
+- Favorite restaurant IDs inside the user profile document
+
+### 4. Processing Layer
+At this stage, the collected data can be transformed into business metrics such as:
+- Most searched categories
+- Most favorited restaurants
+- Review conversion rate
+- Most engaged restaurants
+- Average rating per restaurant
+
+> **Current status:** Operational data processing is partially supported by Firestore.  
+> **Pending:** explicit analytics event instrumentation for behavioral metrics.
+
+### 5. Presentation Layer
+The final insights can be visualized through:
+- **Firebase Analytics dashboard** for event-based analysis
+- **Firestore-based views or reports** for operational metrics
+- **[PENDING] Custom dashboard inside the app or in the wiki**
+
+---
+
+# 4. Architectural Design
+
+## General Architecture Style: **Layered Architecture with Repository + Service Pattern**
+
+The current Flutter implementation is not structured as MVVM.  
+Based on the repository reviewed, the app follows a **layered architecture** organized around:
+
+1. **UI / Presentation Layer**
+2. **Repository Layer**
+3. **Service Layer**
+4. **Model Layer**
+5. **Backend Layer (Firebase)**
+
+This separation helps keep UI code cleaner and centralizes data access logic.
+
+---
+
+## Architecture Overview
+
+### UI / Presentation Layer
+This layer contains all the screens and reusable widgets that the user interacts with.
+
+Examples:
+- `login_screen.dart`
+- `register_screen.dart`
+- `home_screen.dart`
+- `search_empty_screen.dart`
+- `favorites_screen.dart`
+- `profile_screen.dart`
+- `restaurant_detail_screen.dart`
+- `reviews_screen.dart`
+- `write_review_screen.dart`
+- `custom_bottom_navbar.dart`
+- `restaurant_card.dart`
+
+#### Responsibility:
+- Render visual components
+- Handle navigation
+- Trigger user actions such as login, search, favorite toggling, and review submission
+
+---
+
+### Repository Layer
+The repository layer centralizes data orchestration between services and UI.
+
+Example:
+- `restaurant_repository.dart`
+
+#### Responsibility:
+- Fetch restaurants from Firestore through the service layer
+- Enrich restaurant data with user-specific state such as favorites
+- Filter restaurants according to the search query
+- Keep the rest of the app independent from low-level backend details
+
+---
+
+### Service Layer
+The service layer connects directly with Firebase services.
+
+Examples:
+- `auth_services.dart`
+- `restaurant_service.dart`
+- `review_service.dart`
+- `user_service.dart`
+
+#### Responsibility:
+- Communicate with Firebase Authentication and Firestore
+- Read and write users, restaurants, and reviews
+- Handle backend transactions and persistence operations
+
+---
+
+### Model Layer
+This layer defines the app’s core entities.
+
+Examples:
+- `restaurant.dart`
+- `review.dart`
+- `user_profile.dart`
+
+#### Responsibility:
+- Represent the application data in a structured way
+- Convert Firestore documents into strongly typed Dart objects
+
+---
+
+### Backend Layer
+The current backend is based on Firebase:
+- **Firebase Authentication**
+- **Cloud Firestore**
+
+#### Responsibility:
+- Store user credentials and session information
+- Store restaurant data
+- Store user profiles
+- Store favorite restaurants
+- Store reviews and aggregate metrics such as `rating` and `reviewCount`
+
+---
+
+## Proposed Architecture Diagram
+
+![Sprint 2 Architecture](PASTE_ARCHITECTURE_IMAGE_LINK_HERE)
+
+Diagram link: [Sprint 2 Architecture Design](PASTE_ARCHITECTURE_DIAGRAM_LINK_HERE)
+
+---
+
+## Data Flow
+
+To show how data moves through the system, we propose the following sequence diagrams:
+
+### Showing restaurant information
+1. The user opens the Home, Search, Favorites, or Detail screen.
+2. The screen requests data from `RestaurantRepository`.
+3. The repository uses `RestaurantService` and `UserService`.
+4. The services query Firestore.
+5. Firestore returns raw documents.
+6. The app converts them into `Restaurant` objects.
+7. The UI renders the restaurant information.
+
+### Writing a review
+1. The user opens the restaurant detail screen.
+2. The user navigates to the write review screen.
+3. The form sends the review to `ReviewService`.
+4. `ReviewService` creates the review document in Firestore.
+5. A Firestore transaction updates the restaurant’s `rating` and `reviewCount`.
+6. The updated data is shown in the reviews and detail sections.
+
+### Managing favorites
+1. The user taps the favorite icon.
+2. The UI calls `RestaurantRepository.toggleFavorite`.
+3. The repository delegates to `UserService`.
+4. `UserService` updates the user document in Firestore.
+5. The UI reloads data and reflects the new favorite state.
+
+> **Status:** [PENDING] Add sequence diagrams as images.
+
+---
+
+## Design Patterns
+
+### Repository
+- **Definition:** Mediates between the application and the data sources, exposing a cleaner interface to the rest of the system.
+- **In our architecture:** `restaurant_repository.dart` combines restaurant data with user favorites and exposes operations such as fetch, filter, and toggle favorite.
+- **Why it matters:** It separates UI logic from persistence logic and improves maintainability.
+
+### Service Layer
+- **Definition:** Encapsulates communication with external services or backend APIs.
+- **In our architecture:** `AuthServices`, `RestaurantService`, `ReviewService`, and `UserService` interact directly with Firebase.
+- **Why it matters:** It prevents backend code from leaking into UI screens and keeps responsibilities separated.
+
+### Singleton
+- **Definition:** Ensures a single shared instance of an object.
+- **In our architecture:** Firebase SDK access is handled through singleton-style instances such as `FirebaseAuth.instance` and `FirebaseFirestore.instance`.
+- **Why it matters:** It avoids unnecessary duplication of backend connections and follows Firebase’s intended usage.
+
+### Model Mapping / DTO-style conversion
+- **Definition:** Converts raw backend documents into structured application objects.
+- **In our architecture:** Methods such as `Restaurant.fromFirestore`, `Review.fromFirestore`, and `UserProfile.fromFirestore` transform Firestore data into Dart models.
+- **Why it matters:** It keeps the rest of the application working with consistent, typed entities.
+
+### Transaction-based consistency
+- **Definition:** Ensures that multiple related backend updates happen atomically.
+- **In our architecture:** `ReviewService.createReview()` uses a Firestore transaction to create a review and update the restaurant’s aggregate metrics together.
+- **Why it matters:** It keeps `rating` and `reviewCount` consistent with the review data.
+
+---
+
+# 5. List of Implemented Features
+
+Below, we classify the app functionalities according to the six required feature types.  
+Whenever a feature is not yet implemented in the Flutter repository, it is explicitly marked as **[PENDING]**.
+
+## 5.1 Flutter Features
+
+### a. Functionality that uses at least one sensor in the phone
+
+> **Status:** [PENDING] No phone sensor integration is evidenced in the current Flutter repository.
+
+#### Current situation
+- The app includes a `MapScreen`, but it is currently a **visual/mock map**, not a real GPS- or sensor-based implementation.
+- No location package, motion sensor, camera, microphone, light sensor, or similar hardware sensor integration was found in the current codebase.
+
+#### Planned extension
+- Add geolocation to show nearby restaurants or location-aware recommendations.
+- Use permissions and sensor APIs to make this section fully compliant.
+
+---
+
+### b. Functionality that answers type 2 questions (direct user experience improvement)
+
+#### Feature 1: Multi-field restaurant search
+**Explanation:**  
+The app allows users to search restaurants by **name, category, address, and tags**.
+
+**Justification:**  
+This directly improves the user experience by reducing the time and effort needed to find relevant restaurants.
+
+---
+
+#### Feature 2: Favorite restaurants
+**Explanation:**  
+Users can save and remove restaurants from favorites from multiple places in the app, and they can later access them in a dedicated favorites section.
+
+**Justification:**  
+This improves usability by letting users quickly return to restaurants they care about.
+
+---
+
+#### Feature 3: Restaurant detail view
+**Explanation:**  
+Each restaurant has a dedicated detail screen that displays richer information such as image, description, category, rating, review count, address, opening hours, and tags.
+
+**Justification:**  
+This improves the decision-making experience by giving the user relevant information in one place.
+
+---
+
+#### Feature 4: Review reading and writing flow
+**Explanation:**  
+Users can browse recent reviews and submit their own reviews and ratings for restaurants.
+
+**Justification:**  
+This improves the product experience by supporting feedback, trust, and community-generated information.
+
+---
+
+### c. Functionality that is context-aware
+
+#### Feature: Authenticated-user-aware personalization
+**Explanation:**  
+The app adapts some of its content according to the currently authenticated user.  
+For example, favorites are loaded from the logged-in user document, and profile information is shown using the current user session.
+
+**Justification:**  
+This is a basic form of context awareness because the app behavior changes depending on **who the current user is**.
+
+> **Note:** This is a valid but still limited form of context awareness.  
+> **[PENDING]** Stronger context-aware features such as location, time, or environment-based adaptation are not yet implemented.
+
+---
+
+### d. Functionality considered a smart feature
+
+#### Feature: Multi-attribute search and filtering
+**Explanation:**  
+The app does not search only by one field. Instead, it checks multiple restaurant attributes such as **name, category, address, and tags**, which helps users find relevant options more effectively.
+
+**Justification:**  
+This can be considered a lightweight smart feature because it uses structured restaurant metadata to improve relevance during search.
+
+> **Note:** This is currently the closest implemented feature to a “smart” capability in the Flutter repo.  
+> **[PENDING]** A stronger smart feature could be recommendation ranking, personalized suggestions, or location-aware restaurant suggestions.
+
+---
+
+### e. Functionality that allows user authentication
+
+#### Feature: Firebase Authentication (login, register, logout)
+**Explanation:**  
+The app allows users to create an account, sign in with email and password, and log out.  
+When a new user registers, the system also creates a Firestore user document with initial profile data.
+
+**Justification:**  
+This feature ensures secure access and user identity management, which is essential for personalized features such as favorites, profile, and reviews.
+
+---
+
+### f. Functionality that uses external services
+
+#### Feature 1: Firebase Authentication
+**Explanation:**  
+The app uses Firebase Authentication to handle user registration, login, and session management.
+
+**Justification:**  
+This is an external backend service that provides secure authentication capabilities.
+
+#### Feature 2: Cloud Firestore
+**Explanation:**  
+The app uses Cloud Firestore to store and retrieve restaurants, users, favorites, and reviews.
+
+**Justification:**  
+This is an external cloud database service that supports the application’s core functionality.
+
+#### Feature 3: Remote image loading
+**Explanation:**  
+Restaurant images are loaded from remote URLs and rendered in the restaurant detail screen.
+
+**Justification:**  
+This depends on external network resources and improves the richness of the content shown to the user.
+
+---
+
+### Backend-Driven Features (Flutter)
+
+| **Feature** | **Description** | **Justification** |
+|-------------|-----------------|-------------------|
+| **User registration** | Creates both the Firebase Auth account and an initial Firestore user document. | Supports authentication and initializes user profile data. |
+| **User login/logout** | Uses Firebase Authentication for session handling. | Enables secure access and personalized experiences. |
+| **Fetch restaurants** | Reads restaurant documents from Firestore. | Provides the core content of the app. |
+| **Favorite toggle** | Updates the `favoriteRestaurants` list in the user document. | Supports personalization and engagement tracking. |
+| **Fetch favorites** | Combines restaurant data with the user’s stored favorites. | Allows users to revisit saved restaurants quickly. |
+| **Fetch reviews** | Retrieves the reviews associated with a restaurant. | Enriches restaurant detail pages with user feedback. |
+| **Create review** | Stores a new review and updates aggregate restaurant metrics using a transaction. | Ensures consistency between individual reviews and summary metrics. |
+| **Fetch profile** | Loads the current user profile from Firestore. | Supports profile display and personalized user context. |
+
+---
+
+## 5.2 Kotlin Features
+
+> **Status:** [PENDING] Kotlin implementation has not been reviewed yet.
+
+### a. Functionality that uses at least one sensor in the phone
+- [PENDING]
+
+### b. Functionality that answers type 2 questions
+- [PENDING]
+
+### c. Functionality that is context-aware
+- [PENDING]
+
+### d. Functionality considered a smart feature
+- [PENDING]
+
+### e. Functionality that allows user authentication
+- [PENDING]
+
+### f. Functionality that uses external services
+- [PENDING]
+
+---
+
+# 6. Current Gaps / Pending Work
+
+This section is useful to keep the wiki honest and aligned with the current state of the repository.
+
+## Flutter gaps identified from the current repository
+- **Analytics instrumentation is not yet implemented** in the reviewed Flutter repo.
+- **Phone sensors are not integrated yet**.
+- **The map screen is currently mock/visual**, not based on real geolocation.
+- **HomeFilteredScreen still uses dummy data** instead of Firestore.
+- **No advanced recommendation engine** was found yet.
+- **No explicit caching/offline layer** was found.
+- **Kotlin section is still pending**.
+
+---
+
+# 7. Evidence / Screenshots
+
+> Add screenshots here for each implemented feature.
+
+## Flutter
+- Login screen: `PASTE_IMAGE_LINK_HERE`
+- Register screen: `PASTE_IMAGE_LINK_HERE`
+- Home screen: `PASTE_IMAGE_LINK_HERE`
+- Search screen: `PASTE_IMAGE_LINK_HERE`
+- Favorites screen: `PASTE_IMAGE_LINK_HERE`
+- Profile screen: `PASTE_IMAGE_LINK_HERE`
+- Restaurant detail screen: `PASTE_IMAGE_LINK_HERE`
+- Reviews screen: `PASTE_IMAGE_LINK_HERE`
+- Write review screen: `PASTE_IMAGE_LINK_HERE`
+
+## Kotlin
+- [PENDING]

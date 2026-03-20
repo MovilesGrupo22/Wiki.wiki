@@ -486,7 +486,14 @@ This improves product experience by supporting feedback, trust, and community-ge
 ---
 
 ### c. Functionality that is context-aware
-- [PENDING]
+
+#### Feature: Location-aware restaurant exploration and navigation
+
+**Explanation:**
+The app adapts part of its behavior according to the user’s current geographic context. It can show the user’s current location on the map, load nearby restaurants, and open directions to a restaurant based on the user’s present position.
+
+**Justification:**
+This is a context-aware feature because the app changes what it shows and how it behaves depending on where the user is. The feature uses location as contextual information to support restaurant discovery and decision-making.
 
 ### d. Functionality considered a smart feature
 - [PENDING]

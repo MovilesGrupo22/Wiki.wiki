@@ -127,7 +127,7 @@ In this final layer, Firebase Analytics is responsible for displaying the result
 ## General Architecture Style: **Layered Architecture with Repository + Service Pattern**
 
 The current Flutter implementation is not structured as MVVM.  
-Based on the repository reviewed, the app follows a **layered architecture** organized around:
+The app follows a **layered architecture** organized around:
 
 1. **UI / Presentation Layer**
 2. **Repository Layer**
@@ -137,6 +137,16 @@ Based on the repository reviewed, the app follows a **layered architecture** org
 
 This separation helps keep UI code cleaner and centralizes data access logic.
 
+Meanwhile, the current Kotlin implementation is structured using a layered architecture combined with the MVVM pattern, Repository pattern, and Dependency Injection.
+
+The app follows these main layers:
+
+1. **UI / Presentation Layer**
+2. **Domain Layer**
+3. **Repository / Data Layer**
+4. **Service Layer**
+5. **Backend Layer (Firebase)**
+
 ---
 
 ## Architecture Overview
@@ -145,17 +155,17 @@ This separation helps keep UI code cleaner and centralizes data access logic.
 This layer contains all the screens and reusable widgets that the user interacts with.
 
 Examples:
-- `login_screen.dart`
-- `register_screen.dart`
-- `home_screen.dart`
-- `search_empty_screen.dart`
-- `favorites_screen.dart`
-- `profile_screen.dart`
-- `restaurant_detail_screen.dart`
-- `reviews_screen.dart`
-- `write_review_screen.dart`
-- `custom_bottom_navbar.dart`
-- `restaurant_card.dart`
+- login_screen.dart / LoginScreen.kt
+- register_screen.dart / RegisterScreen.kt
+- home_screen.dart / HomeScreen.kt
+- search_empty_screen.dart / SearchScreen.kt
+- favorites_screen.dart / FavoritesScreen.kt
+- profile_screen.dart / ProfileScreen.kt
+- restaurant_detail_screen.dart / RestaurantDetailScreen.kt
+- reviews_screen.dart / RestaurantReviewsScreen.kt
+- write_review_screen.dart / RestaurantReviewsScreen.kt
+- custom_bottom_navbar.dart / HomeScreen.kt
+- restaurant_card.dart / RestaurantCard
 
 #### Responsibility:
 - Render visual components

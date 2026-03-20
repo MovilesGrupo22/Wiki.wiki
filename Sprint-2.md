@@ -74,11 +74,11 @@ This question identifies which areas of the application concentrate the most use
 
 ---
 
-### BQ5: How many users who open a restaurant detail page end up submitting a review?
-#### Type Mixed
+### BQ5: What percentage of users who view a restaurant page end up saving it to Favorites?
+#### Type 3
 #### Tool: Firebase Analytics + Firestore
 #### Rationale:
-This question measures conversion from exploration to contribution. It helps determine whether the review flow is visible, useful, and easy enough for users to complete.
+This question measures the conversion rate between viewing restaurant details and saving the place to Favorites. It evaluates whether the Favorites feature provides meaningful value to users or if it is underutilized.
 #### Current Implementation:
 - Users can open a restaurant detail view.
 - From there, they can navigate to the review section and submit a review.
@@ -87,11 +87,11 @@ This question measures conversion from exploration to contribution. It helps det
 
 ---
 
-### BQ6: Which restaurants show the highest engagement considering views, favorites, and reviews?
-#### Type Mixed
-#### Tool: Firebase Analytics + Firestore
+### BQ6: When deciding where to eat, do students prefer a map-based view or a filtered list of food places?
+#### Type 3
+#### Tool: Firebase Analytics + Screen Navigation Flow
 #### Rationale:
-A single metric such as rating is not enough to understand engagement. This BQ combines different user actions to identify the restaurants that generate the most interaction inside the app.
+This question compares two alternative navigation features, Map View and Filtered List View, to determine which interface supports decision-making more effectively.
 #### Current Implementation:
 - The app already supports restaurant detail viewing, favorite toggling, and review creation.
 - Firestore stores favorites and reviews.

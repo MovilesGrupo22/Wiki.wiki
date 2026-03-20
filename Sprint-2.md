@@ -19,13 +19,13 @@ YouTube link: [▶️ Sprint 2 ethics video](PASTE_YOUTUBE_LINK_HERE)
 # 2. Business Questions (BQs)
 
 In this section we explain the business questions that guide the development of our application.  
-Since our current product is **FoodAndes**, these questions focus on restaurant discovery, user engagement, favorites, and reviews.
+Since our current product is **Restaurandes**, these questions focus on restaurant discovery, user engagement, favorites, and reviews.
 
-### BQ1: How quickly can a user find and open a restaurant after starting a search?
+### BQ1: What are the most viewed food place pages in the app?
 #### Type 2
-#### Tool: Firebase Analytics + Flutter Search Flow
+#### Tool: Firebase Analytics + Restaurant Detail Flow
 #### Rationale:
-This question helps us evaluate whether the search experience is efficient and intuitive. In a restaurant discovery app, users should be able to find relevant restaurants quickly and with little friction.
+This question identifies which food places attract the highest level of user attention inside the app. High page views may indicate strong curiosity, better visibility, or effective positioning in the interface. Conversely, low visibility may reveal discoverability problems.
 #### Current Implementation:
 - The app already includes a search screen where users can search restaurants by **name, category, address, or tags**.
 - Users can open a restaurant detail screen directly from the search results.

@@ -155,17 +155,16 @@ The app follows these main layers:
 This layer contains all the screens and reusable widgets that the user interacts with.
 
 Examples:
-- login_screen.dart / LoginScreen.kt
-- register_screen.dart / RegisterScreen.kt
-- home_screen.dart / HomeScreen.kt
-- search_empty_screen.dart / SearchScreen.kt
-- favorites_screen.dart / FavoritesScreen.kt
-- profile_screen.dart / ProfileScreen.kt
-- restaurant_detail_screen.dart / RestaurantDetailScreen.kt
-- reviews_screen.dart / RestaurantReviewsScreen.kt
-- write_review_screen.dart / RestaurantReviewsScreen.kt
-- custom_bottom_navbar.dart / HomeScreen.kt
-- restaurant_card.dart / RestaurantCard
+- `login_screen.dart` / `LoginScreen.kt`
+- `register_screen.dart` / `RegisterScreen.kt`
+- `home_screen.dart` / `HomeScreen.kt`
+- `search_empty_screen.dart` / `SearchScreen.kt`
+- `favorites_screen.dart` / `FavoritesScreen.kt`
+- `profile_screen.dart` / `ProfileScreen.kt`
+- `restaurant_detail_screen.dart` / `RestaurantDetailScreen.kt`
+- `reviews_screen.dart` / `RestaurantReviewsScreen.kt`
+- `write_review_screen.dart` / `RestaurantReviewsScreen.kt`
+- `custom_bottom_navbar.dart` / `HomeScreen.kt`
 
 #### Responsibility:
 - Render visual components

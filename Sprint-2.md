@@ -21,10 +21,6 @@ YouTube link: [▶️ Sprint 2 ethics video](PASTE_YOUTUBE_LINK_HERE)
 In this section we explain the business questions that guide the development of our application.  
 Since our current product is **FoodAndes**, these questions focus on restaurant discovery, user engagement, favorites, and reviews.
 
-> **Important note:** The following BQs are aligned with the **current Flutter implementation**. Before the final submission, they should be cross-checked with the **approved BQs from Sprint 1**.
-
-## Flutter
-
 ### BQ1: How quickly can a user find and open a restaurant after starting a search?
 #### Type 2
 #### Tool: Firebase Analytics + Flutter Search Flow
@@ -105,10 +101,7 @@ A single metric such as rating is not enough to understand engagement. This BQ c
 
 ---
 
-## Kotlin
 
-> **Status:** [PENDING] Kotlin repository has not been reviewed yet for this wiki section.  
-> Once the Kotlin app is available, this section should be completed with its corresponding BQs, rationale, and implementation details.
 
 ### BQ1: [PENDING]
 #### Type:

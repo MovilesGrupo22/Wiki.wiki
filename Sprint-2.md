@@ -444,7 +444,38 @@ The app uses the device location sensor through Android location services to obt
 This satisfies the sensor requirement because the application reads real-time geographic coordinates from the phone and uses them in the restaurant discovery flow. The sensor data supports nearby exploration and navigation-oriented interactions.
 
 ### b. Functionality that answers type 2 questions
-- [PENDING]
+
+Feature 1: Multi-field restaurant search
+
+Explanation:
+The app allows users to search restaurants by name, category, description, and tags. This helps users find relevant places more quickly and with less friction.
+
+Justification:
+This answers type 2 questions because it directly improves user experience by reducing the time and effort required to find restaurants.
+
+Feature 2: Favorite restaurants
+
+Explanation:
+Users can save and remove restaurants from favorites and later access them in a dedicated favorites section.
+
+Justification:
+This supports type 2 questions because it improves usability and helps users return quickly to restaurants they care about.
+
+Feature 3: Restaurant detail view
+
+Explanation:
+Each restaurant has a detail screen that displays richer information such as image, description, category, rating, review count, address, opening hours, and tags.
+
+Justification:
+This improves the decision-making experience by giving the user relevant information in one place.
+
+Feature 4: Review reading and writing flow
+
+Explanation:
+Users can browse recent reviews and submit their own reviews and ratings for restaurants.
+
+Justification:
+This improves product experience by supporting feedback, trust, and community-generated information.
 
 ### c. Functionality that is context-aware
 - [PENDING]

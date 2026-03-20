@@ -80,10 +80,10 @@ This question identifies which areas of the application concentrate the most use
 #### Rationale:
 This question measures the conversion rate between viewing restaurant details and saving the place to Favorites. It evaluates whether the Favorites feature provides meaningful value to users or if it is underutilized.
 #### Current Implementation:
-- Users can open a restaurant detail view.
-- From there, they can navigate to the review section and submit a review.
+- Users can open restaurant detail pages from the home screen, search results, favorites, map markers, and comparison screen.
+- Each time a restaurant detail page is opened, the app logs a restaurant_view event in Firebase Analytics.
 #### Pending Analytics Implementation:
-- Log `restaurant_detail_opened`, `write_review_opened`, and `review_submitted` to calculate the conversion funnel.
+- Build a report to identify which restaurant pages receive the highest number of views.
 
 ---
 
@@ -93,53 +93,11 @@ This question measures the conversion rate between viewing restaurant details an
 #### Rationale:
 This question compares two alternative navigation features, Map View and Filtered List View, to determine which interface supports decision-making more effectively.
 #### Current Implementation:
-- The app already supports restaurant detail viewing, favorite toggling, and review creation.
-- Firestore stores favorites and reviews.
+- The app includes filter chips such as All, Open, TopRated, and food categories.
+- The implementation logs filter usage through Firebase Analytics when users interact with the home screen filters.
 #### Pending Analytics Implementation:
-- Add explicit event logging for restaurant views.
-- Combine these events with Firestore review/favorite data.
-
----
-
-
-
-### BQ1: [PENDING]
-#### Type:
-#### Tool:
-#### Rationale:
-#### Implementation:
-
-### BQ2: [PENDING]
-#### Type:
-#### Tool:
-#### Rationale:
-#### Implementation:
-
-### BQ3: [PENDING]
-#### Type:
-#### Tool:
-#### Rationale:
-#### Implementation:
-
-### BQ4: [PENDING]
-#### Type:
-#### Tool:
-#### Rationale:
-#### Implementation:
-
-### BQ5: [PENDING]
-#### Type:
-#### Tool:
-#### Rationale:
-#### Implementation:
-
-### BQ6: [PENDING]
-#### Type:
-#### Tool:
-#### Rationale:
-#### Implementation:
-
----
+- Track and aggregate filter usage events to identify the most frequently used filters.
+- Compare filter usage patterns to determine which search criteria are the most important for students.
 
 # 3. Analytics Pipeline (AP)
 

@@ -178,15 +178,17 @@ The repository layer centralizes data orchestration between services and UI.
 
 Example:
 - `restaurant_repository.dart` / `RestaurantRepositoryImpl.kt`
-- `user_repository.dart` / `UserRepositoryImpl.kt`
-- `review_repository.dart` / `ReviewRepositoryImpl.kt`
-- `location_repository.dart` / `LocationRepositoryImpl.kt`
+- `UserRepositoryImpl.kt`
+- `ReviewRepositoryImpl.kt`
+- `LocationRepositoryImpl.kt`
 
-#### Responsibility:
-- Fetch restaurants from Firestore through the service layer
-- Enrich restaurant data with user-specific state such as favorites
-- Filter restaurants according to the search query
-- Keep the rest of the app independent from low-level backend details
+#### Responsibilities:
+- Fetch restaurants from Firestore
+- Read and update user-specific state such as favorites
+- Read and write reviews
+- Access device location services
+- Keep the rest of the app independent from low-level backend and Android data-source details
+
 
 ---
 
@@ -198,11 +200,13 @@ Examples:
 - `restaurant_service.dart`
 - `review_service.dart`
 - `user_service.dart`
+- `AnalyticsService.kt`
 
-#### Responsibility:
-- Communicate with Firebase Authentication and Firestore
-- Read and write users, restaurants, and reviews
-- Handle backend transactions and persistence operations
+#### Responsibilities:
+- Centralize analytics event logging
+- Send events to Firebase Analytics
+- Support the business questions implemented in the sprint
+- Provide a simplified interface over Firebase Analytics usage
 
 ---
 
@@ -210,9 +214,9 @@ Examples:
 This layer defines the app’s core entities.
 
 Examples:
-- `restaurant.dart`
-- `review.dart`
-- `user_profile.dart`
+- `restaurant.dart` / `Restaurant.kt`
+- `review.dart` / `Review.kt`
+- `user_profile.dart` / `User.kt`
 
 #### Responsibility:
 - Represent the application data in a structured way

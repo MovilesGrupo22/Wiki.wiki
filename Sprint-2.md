@@ -177,7 +177,10 @@ Examples:
 The repository layer centralizes data orchestration between services and UI.
 
 Example:
-- `restaurant_repository.dart`
+- `restaurant_repository.dart` / `RestaurantRepositoryImpl.kt`
+- `user_repository.dart` / `UserRepositoryImpl.kt`
+- `review_repository.dart` / `ReviewRepositoryImpl.kt`
+- `location_repository.dart` / `LocationRepositoryImpl.kt`
 
 #### Responsibility:
 - Fetch restaurants from Firestore through the service layer

@@ -34,11 +34,11 @@ This question identifies which food places attract the highest level of user att
 
 ---
 
-### BQ2: Which restaurant categories, tags, or keywords are searched most frequently?
-#### Type 3
+### BQ2: What are the most visited food places according to app interactions?
+#### Type 2
 #### Tool: Firebase Analytics + Firestore metadata
 #### Rationale:
-This question helps us understand user interests and demand patterns. It can guide future improvements such as better recommendations, category prioritization, or restaurant onboarding.
+This question measures which establishments generate the highest number of interactions (clicks, detail views, favorites, navigation requests). It allows comparison between digital engagement and real world preferences.
 #### Current Implementation:
 - Each restaurant includes metadata such as **category**, **address**, and **tags**.
 - The current search implementation already checks all these fields.
@@ -48,11 +48,11 @@ This question helps us understand user interests and demand patterns. It can gui
 
 ---
 
-### BQ3: Which restaurants are added to favorites most often?
-#### Type 3
-#### Tool: Firestore
+### BQ3: Which filters (price, type of food, rating) are most frequently used by students when searching for a restaurant?
+#### Type 2
+#### Tool: Firebase Analytics + Search and Filter Flow
 #### Rationale:
-Favorites are a strong engagement signal because they represent restaurants that users want to revisit later. This BQ helps identify the most attractive restaurants from the user’s perspective.
+This question focuses on understanding which search filters students rely on most during restaurant discovery. Identifying the most frequently used filters allows us to prioritize interface elements, simplify navigation, and highlight the criteria that truly matter to users, making the search process faster and more intuitive.
 #### Current Implementation:
 - Each authenticated user has a `favoriteRestaurants` list stored in Firestore.
 - Users can toggle favorites from the **home screen**, **restaurant detail screen**, and **favorites screen**.
@@ -61,11 +61,11 @@ Favorites are a strong engagement signal because they represent restaurants that
 
 ---
 
-### BQ4: What is the average rating and review volume of each restaurant?
-#### Type 1
-#### Tool: Firestore
+### BQ4: Which sections of the app (Home, Map, Search, Favorites) generate the highest user interaction?
+#### Type 2
+#### Tool: Firebase Analytics + Screen Navigation Flow
 #### Rationale:
-This question helps us understand restaurant performance based on user feedback. It is useful both for restaurant comparison and for identifying highly appreciated places.
+This question identifies which areas of the application concentrate the most user activity. High interaction in specific sections may indicate intuitive navigation and perceived usefulness, while low interaction may reveal discoverability or usability issues.
 #### Current Implementation:
 - Reviews are stored in a `reviews` collection in Firestore.
 - When a user submits a review, the app updates the restaurant’s `rating` and `reviewCount` using a Firestore transaction.

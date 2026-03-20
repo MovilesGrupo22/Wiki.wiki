@@ -2,7 +2,7 @@
 
 - **Project Management:** [GitHub Project Board](https://github.com/orgs/MovilesGrupo22/projects/1/views/1)
 - **Flutter Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Flutter)
-- **Kotlin Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Kotlin)
+- **Kotlin Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Kotlin-app.git)
 - **Architecture Diagram:** [Lucid / Draw.io / Miro Link](PASTE_ARCHITECTURE_DIAGRAM_LINK_HERE)
 - **Analytics Pipeline Diagram:** [Draw.io / Lucid Link](PASTE_PIPELINE_LINK_HERE)
 

@@ -210,17 +210,45 @@ Examples:
 
 ---
 
-### Model Layer
+### Model Layer (Flutter)
 This layer defines the app’s core entities.
 
 Examples:
-- `restaurant.dart` / `Restaurant.kt`
-- `review.dart` / `Review.kt`
-- `user_profile.dart` / `User.kt`
+- `restaurant.dart`
+- `review.dart` 
+- `user_profile.dart`
 
-#### Responsibility:
+#### Responsibilities:
 - Represent the application data in a structured way
 - Convert Firestore documents into strongly typed Dart objects
+
+---
+
+### Domain Layer (Kotlin)
+This layer contains the core business logic of the application. It defines the entities, repository contracts, and use cases used by the app.
+
+Examples:
+
+`Restaurant.kt`
+`Review.kt`
+`User.kt`
+`Location.kt`
+`RestaurantRepository.kt`
+`ReviewRepository.kt`
+`UserRepository.kt`
+`LocationRepository.kt`
+`GetRestaurantsUseCase.kt`
+`GetNearbyRestaurantsUseCase.kt`
+`SearchRestaurantsUseCase.kt`
+`ToggleFavoriteUseCase.kt`
+`SignInUseCase.kt`
+
+#### Responsibilities:
+
+- Represent the core business entities of the app
+- Define repository interfaces independently from Firebase or Android-specific code
+- Encapsulate business actions through use cases
+- Keep the business layer independent from UI and persistence details
 
 ---
 

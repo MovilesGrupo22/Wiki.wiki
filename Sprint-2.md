@@ -466,7 +466,6 @@ This section is useful to keep the wiki honest and aligned with the current stat
 - **HomeFilteredScreen still uses dummy data** instead of Firestore.
 - **No advanced recommendation engine** was found yet.
 - **No explicit caching/offline layer** was found.
-- **Kotlin section is still pending**.
 
 ---
 

@@ -486,14 +486,33 @@ This section is useful to keep the wiki honest and aligned with the current stat
 - Write review screen: `PASTE_IMAGE_LINK_HERE`
 
 ## Kotlin
-- Login screen: `PASTE_IMAGE_LINK_HERE`
-- Register screen: `PASTE_IMAGE_LINK_HERE`
-- Home screen: `PASTE_IMAGE_LINK_HERE`
-- Search screen: `PASTE_IMAGE_LINK_HERE`
-- Favorites screen: `PASTE_IMAGE_LINK_HERE`
-- Profile screen: `PASTE_IMAGE_LINK_HERE`
-- Restaurant detail screen: `PASTE_IMAGE_LINK_HERE`
-- Reviews screen: `PASTE_IMAGE_LINK_HERE`
-- Map screen: `PASTE_IMAGE_LINK_HERE`
-- Compare restaurants screen (picker): `PASTE_IMAGE_LINK_HERE`
-- Compare restaurants screen (result): `PASTE_IMAGE_LINK_HERE`
+- Login screen: 
+<img width="246" height="524" alt="Captura de pantalla 2026-03-20 024505" src="https://github.com/user-attachments/assets/a9cb1862-e595-471b-87b4-a43c630b6cdc" />
+
+- Register screen: 
+<img width="248" height="529" alt="Captura de pantalla 2026-03-20 024517" src="https://github.com/user-attachments/assets/fbf5cc0d-6f6f-463c-8d66-34500e15c8c6" />
+
+- Home screen: 
+<img width="254" height="528" alt="Captura de pantalla 2026-03-20 024825" src="https://github.com/user-attachments/assets/509cf83a-3b62-4d48-bacc-b5e81397889b" />
+
+- Search screen: 
+<img width="250" height="528" alt="Captura de pantalla 2026-03-20 024101" src="https://github.com/user-attachments/assets/408880a2-5f21-4a3a-a473-5d1e9ffc8d56" />
+
+- Favorites screen: 
+<img width="244" height="528" alt="Captura de pantalla 2026-03-20 024121" src="https://github.com/user-attachments/assets/a98b9e8e-a137-4ea2-a3e0-bf998b45bff3" />
+
+- Profile screen: 
+<img width="253" height="516" alt="Captura de pantalla 2026-03-20 024139" src="https://github.com/user-attachments/assets/ad8ebec1-a445-49b6-bfad-0a66d924c506" />
+
+- Restaurant detail screen: 
+<img width="249" height="520" alt="Captura de pantalla 2026-03-20 024155" src="https://github.com/user-attachments/assets/075bc196-5e21-4b54-be3d-6edb63ff7dab" />
+
+- Reviews screen: 
+<img width="248" height="522" alt="Captura de pantalla 2026-03-20 024218" src="https://github.com/user-attachments/assets/7d48b973-4198-4af2-a9d6-bace85679b43" />
+
+- Map screen: 
+<img width="246" height="526" alt="Captura de pantalla 2026-03-20 024321" src="https://github.com/user-attachments/assets/c4dbe47f-854b-42db-a7ac-e6a621c8d997" />
+
+- Compare restaurants screen: 
+<img width="252" height="529" alt="Captura de pantalla 2026-03-20 024402" src="https://github.com/user-attachments/assets/cf6945fe-214d-4999-81db-ec77f52ddcb0" />
+

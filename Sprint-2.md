@@ -433,8 +433,6 @@ This depends on external network resources and improves the richness of the cont
 
 ## 5.2 Kotlin Features
 
-> **Status:** [PENDING] Kotlin implementation has not been reviewed yet.
-
 ### a. Functionality that uses at least one sensor in the phone
 #### Feature : Real-time location usage in Map and Directions
 **Explanation:**  
@@ -443,7 +441,11 @@ The app uses the device location sensor through Android location services to obt
 **Justification:**  
 This satisfies the sensor requirement because the application reads real-time geographic coordinates from the phone and uses them in the restaurant discovery flow. The sensor data supports nearby exploration and navigation-oriented interactions.
 
+---
+
 ### b. Functionality that answers type 2 questions
+
+---
 
 Feature 1: Multi-field restaurant search
 
@@ -453,6 +455,8 @@ The app allows users to search restaurants by name, category, description, and t
 Justification:
 This answers type 2 questions because it directly improves user experience by reducing the time and effort required to find restaurants.
 
+---
+
 Feature 2: Favorite restaurants
 
 Explanation:
@@ -460,6 +464,8 @@ Users can save and remove restaurants from favorites and later access them in a 
 
 Justification:
 This supports type 2 questions because it improves usability and helps users return quickly to restaurants they care about.
+
+---
 
 Feature 3: Restaurant detail view
 
@@ -469,6 +475,8 @@ Each restaurant has a detail screen that displays richer information such as ima
 Justification:
 This improves the decision-making experience by giving the user relevant information in one place.
 
+---
+
 Feature 4: Review reading and writing flow
 
 Explanation:
@@ -476,6 +484,8 @@ Users can browse recent reviews and submit their own reviews and ratings for res
 
 Justification:
 This improves product experience by supporting feedback, trust, and community-generated information.
+
+---
 
 ### c. Functionality that is context-aware
 - [PENDING]

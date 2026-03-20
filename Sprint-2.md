@@ -439,6 +439,7 @@ This depends on external network resources and improves the richness of the cont
 #### Feature : Real-time location usage in Map and Directions
 **Explanation:**  
 The app uses the device location sensor through Android location services to obtain the user’s current position. This location is shown on the map and is also used when opening directions to a selected restaurant.
+
 **Justification:**  
 This satisfies the sensor requirement because the application reads real-time geographic coordinates from the phone and uses them in the restaurant discovery flow. The sensor data supports nearby exploration and navigation-oriented interactions.
 

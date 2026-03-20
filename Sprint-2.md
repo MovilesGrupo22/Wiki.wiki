@@ -27,10 +27,10 @@ Since our current product is **Restaurandes**, these questions focus on restaura
 #### Rationale:
 This question identifies which food places attract the highest level of user attention inside the app. High page views may indicate strong curiosity, better visibility, or effective positioning in the interface. Conversely, low visibility may reveal discoverability problems.
 #### Current Implementation:
-- The app already includes a search screen where users can search restaurants by **name, category, address, or tags**.
-- Users can open a restaurant detail screen directly from the search results.
+- The app includes a restaurant detail screen that users can open from the home screen, search results, favorites, map markers, and comparison flow.
+- Each time a restaurant detail page is opened, the app logs a restaurant_view event through Firebase Analytics.
 #### Pending Analytics Implementation:
-- Log events such as `search_started`, `search_result_clicked`, and measure the elapsed time between them.
+- Dashboard or Firebase report to visualize the ranking of most viewed restaurants.
 
 ---
 
@@ -40,11 +40,11 @@ This question identifies which food places attract the highest level of user att
 #### Rationale:
 This question measures which establishments generate the highest number of interactions (clicks, detail views, favorites, navigation requests). It allows comparison between digital engagement and real world preferences.
 #### Current Implementation:
-- Each restaurant includes metadata such as **category**, **address**, and **tags**.
-- The current search implementation already checks all these fields.
+- The app supports multiple interaction points with restaurants: detail page visits, favorite toggles, review creation, and directions requests.
+- Restaurant detail views are tracked through Firebase Analytics.
+- Favorite actions are stored in Firestore and also logged in Analytics.
 #### Pending Analytics Implementation:
-- Track the search query entered by the user.
-- Aggregate the most frequent categories, tags, and keywords.
+- A report that ranks food places according to total interaction volume.
 
 ---
 
@@ -54,10 +54,10 @@ This question measures which establishments generate the highest number of inter
 #### Rationale:
 This question focuses on understanding which search filters students rely on most during restaurant discovery. Identifying the most frequently used filters allows us to prioritize interface elements, simplify navigation, and highlight the criteria that truly matter to users, making the search process faster and more intuitive.
 #### Current Implementation:
-- Each authenticated user has a `favoriteRestaurants` list stored in Firestore.
-- Users can toggle favorites from the **home screen**, **restaurant detail screen**, and **favorites screen**.
+- The app includes filter chips in the home screen, such as All, Open, and dynamic food categories.
+- When a user selects a filter, the app logs the event through Firebase Analytics using filter_applied
 #### Pending Analytics Enhancement:
-- Optionally log favorite/unfavorite events in Firebase Analytics for richer dashboards.
+- A log favorite/unfavorite events in Firebase Analytics for richer dashboards.
 
 ---
 
@@ -67,11 +67,11 @@ This question focuses on understanding which search filters students rely on mos
 #### Rationale:
 This question identifies which areas of the application concentrate the most user activity. High interaction in specific sections may indicate intuitive navigation and perceived usefulness, while low interaction may reveal discoverability or usability issues.
 #### Current Implementation:
-- Reviews are stored in a `reviews` collection in Firestore.
-- When a user submits a review, the app updates the restaurant’s `rating` and `reviewCount` using a Firestore transaction.
+- The app already includes the main sections required for restaurant discovery: Home, Map, Search, Favorites, and Profile.
+- The application logs section views through Firebase Analytics using screen_view.
 #### Pending Enhancement:
-- Build a simple dashboard or report view to display this information more explicitly.
-
+- Compare total views and interactions per section to identify the highest engagement areas.
+- Use the results to refine navigation priorities and improve low-performing sections.
 ---
 
 ### BQ5: What percentage of users who view a restaurant page end up saving it to Favorites?

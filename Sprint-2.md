@@ -101,57 +101,27 @@ This question compares two alternative navigation features, Map View and Filtere
 
 # 3. Analytics Pipeline (AP)
 
-[AnalyticsPipeline.drawio](PASTE_PIPELINE_FILE_OR_LINK_HERE)
+[AnalyticsPipeline.drawio]
+![Diagrama sin título](https://github.com/user-attachments/assets/e3abdcde-55e3-4b73-8991-4e30f2571ddb)
 
-![Analytics Pipeline](PASTE_PIPELINE_IMAGE_LINK_HERE)
+![Analytics Pipeline](https://app.diagrams.net/?src=about)
 
 ## Pipeline Description
 
 ### 1. Data Sources
-Our analytics process starts from both **operational data** and **user interaction events**:
-- Authentication events such as login and registration
-- Restaurant browsing actions
-- Search queries
-- Favorite toggles
-- Review submissions
-- Restaurant and user data stored in Firestore
+Our analytics system begins with data from three sources: the device's GPS sensor, which provides contextual location data used to detect nearby restaurants; the Firestore database, which stores the core collections of restaurants, reviews, and user profiles loaded at startup; and user interaction data, which captures every action the user performs inside the app, such as searches, filter selections, restaurant views, and favorite saves.
 
 ### 2. Integration and Ingestion Layer
-The current Flutter implementation already connects to:
-- **Firebase Authentication** for user identity
-- **Cloud Firestore** for operational data such as users, restaurants, favorites, and reviews
-
-For Sprint 2, we propose adding an **AnalyticsService** responsible for logging interaction events from the UI layer to Firebase Analytics.
+In this layer we have two key components: the Firebase REST API and the ViewModels. Following the MVVM pattern, when the app starts or a user action is triggered, the Firebase API retrieves the relevant data from the data source and delivers it to the corresponding ViewModel (HomeViewModel, SearchViewModel, DetailViewModel), which begins processing it and exposing it to the UI.
 
 ### 3. Storage Layer
-The system uses:
-- **Cloud Firestore** for operational application data
-- **[PENDING] Firebase Analytics** for event-based behavioral data
-
-Firestore currently stores:
-- Users
-- Restaurants
-- Reviews
-- Favorite restaurant IDs inside the user profile document
+In this layer, an Adapter implemented via DTOs and Mappers transforms raw Firestore documents into structured domain objects that the app can work with. Once transformed, the data is available through Firebase Firestore DB (restaurants, users, reviews) and represented as App Models — clean Kotlin data classes such as Restaurant, User, Review, and Location — which serve as the foundation for all operations within the app.
 
 ### 4. Processing Layer
-At this stage, the collected data can be transformed into business metrics such as:
-- Most searched categories
-- Most favorited restaurants
-- Review conversion rate
-- Most engaged restaurants
-- Average rating per restaurant
-
-> **Current status:** Operational data processing is partially supported by Firestore.  
-> **Pending:** explicit analytics event instrumentation for behavioral metrics.
+In this step, the AnalyticsViewModel calls the AnalyticsService, which uses the Firebase Analytics SDK to log user events such as restaurant_view, filter_applied, screen_view, restaurant_favorited, and user_session_start. These events are batched locally and sent to Firebase, which processes and aggregates them to answer the defined Business Questions across Types 1 through 5.
 
 ### 5. Presentation Layer
-The final insights can be visualized through:
-- **Firebase Analytics dashboard** for event-based analysis
-- **Firestore-based views or reports** for operational metrics
-- **[PENDING] Custom dashboard inside the app or in the wiki**
-
----
+In this final layer, Firebase Analytics is responsible for displaying the results of user behavior. Through its Real-Time Analytics dashboard, it presents active user counts (BQ1 - WAU), most viewed restaurants (BQ2), section interaction heatmaps (BQ2), view-to-favorite conversion funnels (BQ3), and feature adoption rates for Compare and Dietary Tags (BQ3), as well as peak demand patterns (BQ4) and decision time impact metrics (BQ5).
 
 # 4. Architectural Design
 
@@ -517,4 +487,14 @@ This section is useful to keep the wiki honest and aligned with the current stat
 - Write review screen: `PASTE_IMAGE_LINK_HERE`
 
 ## Kotlin
-- [PENDING]
+- Login screen: `PASTE_IMAGE_LINK_HERE`
+- Register screen: `PASTE_IMAGE_LINK_HERE`
+- Home screen: `PASTE_IMAGE_LINK_HERE`
+- Search screen: `PASTE_IMAGE_LINK_HERE`
+- Favorites screen: `PASTE_IMAGE_LINK_HERE`
+- Profile screen: `PASTE_IMAGE_LINK_HERE`
+- Restaurant detail screen: `PASTE_IMAGE_LINK_HERE`
+- Reviews screen: `PASTE_IMAGE_LINK_HERE`
+- Map screen: `PASTE_IMAGE_LINK_HERE`
+- Compare restaurants screen (picker): `PASTE_IMAGE_LINK_HERE`
+- Compare restaurants screen (result): `PASTE_IMAGE_LINK_HERE`

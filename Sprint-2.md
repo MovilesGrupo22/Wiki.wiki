@@ -495,14 +495,48 @@ The app adapts part of its behavior according to the user’s current geographic
 **Justification:**
 This is a context-aware feature because the app changes what it shows and how it behaves depending on where the user is. The feature uses location as contextual information to support restaurant discovery and decision-making.
 
+---
+
 ### d. Functionality considered a smart feature
-- [PENDING]
+#### Feature: Multi-attribute search and restaurant comparison
+
+**Explanation:**
+The app does not search only by one field. Instead, it checks multiple restaurant attributes such as name, category, description, and tags. In addition, the compare feature helps users evaluate two restaurants side by side using relevant attributes such as rating, price, distance, review count, and open status.
+
+**Justification:**
+This can be considered a lightweight smart feature because it uses structured restaurant metadata to improve relevance during search and to support better decision-making during comparison. It is not full recommendation intelligence, but it goes beyond a simple static list.
+
+---
 
 ### e. Functionality that allows user authentication
-- [PENDING]
+#### Feature: Firebase Authentication (login, register, logout)
+
+**Explanation:**
+The app allows users to create an account, sign in with email and password, and log out. When a new user registers, the system also creates a Firestore user document with profile information.
+
+**Justification:**
+This feature ensures secure access and user identity management, which is essential for personalized features such as favorites, profile data, and review submission.
+
+---
 
 ### f. Functionality that uses external services
-- [PENDING]
+#### Feature 1: Firebase services integration
+
+**Explanation:**
+The app uses Firebase Authentication, Firestore, and Firebase Analytics. Firestore stores restaurants, users, favorites, and reviews, while Analytics captures events for business questions.
+
+**Justification:**
+This satisfies the external services requirement because the app depends on cloud-based third-party services for authentication, persistence, and analytics.
+
+---
+
+#### Feature 2: Google Maps and navigation integration
+
+**Explanation:**
+The app uses Google Maps to display restaurant locations and the user’s position. It also opens directions in a map application for route guidance to a selected restaurant.
+
+**Justification:**
+This is an external service because the app relies on Google mapping and navigation infrastructure to support geolocation, exploration, and route guidance.
 
 ---
 

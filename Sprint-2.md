@@ -579,21 +579,7 @@ This is an external service because the app relies on Google mapping and navigat
 
 ---
 
-# 6. Current Gaps / Pending Work
-
-This section is useful to keep the wiki honest and aligned with the current state of the repository.
-
-## Flutter gaps identified from the current repository
-- **Analytics instrumentation is not yet implemented** in the reviewed Flutter repo.
-- **Phone sensors are not integrated yet**.
-- **The map screen is currently mock/visual**, not based on real geolocation.
-- **HomeFilteredScreen still uses dummy data** instead of Firestore.
-- **No advanced recommendation engine** was found yet.
-- **No explicit caching/offline layer** was found.
-
----
-
-# 7. Evidence / Screenshots
+# 6. Evidence / Screenshots
 
 ## Flutter
 - Login screen: 

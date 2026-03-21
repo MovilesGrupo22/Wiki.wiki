@@ -100,8 +100,6 @@ This question compares two alternative navigation features, Map View and Filtere
 
 ![Diagrama sin título](https://github.com/user-attachments/assets/e3abdcde-55e3-4b73-8991-4e30f2571ddb)
 
-[Analytics Pipeline](https://app.diagrams.net/?src=about)
-
 ## Pipeline Description
 
 ### Data Sources

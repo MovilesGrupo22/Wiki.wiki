@@ -1,20 +1,23 @@
-# 0. Project Resources
+# Project Resources
 
 - **Project Management:** [GitHub Project Board](https://github.com/orgs/MovilesGrupo22/projects/1/views/1)
-- **Flutter Repository:** [GitHub Repository](https://github.com/MovilesGrupo22/Flutter)
-- **Kotlin Repository:** [GitHub Repository](https://github.com/MovilesGrupo22/Kotlin-app.git)
+- **Flutter Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Flutter)
+- **Kotlin Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Kotlin-app.git)
+
 ---
 
-# 1. Ethics Video
+# Ethics Video
 
 YouTube link: [Sprint 2 ethics video](https://www.youtube.com/watch?v=damDcKAIAW0)
 
 ---
 
-# 2. Business Questions (BQs)
+# Business Questions (BQs)
 
 In this section we explain the business questions that guide the development of our application.  
 Since our current product is **Restaurandes**, these questions focus on restaurant discovery, user engagement, favorites, and reviews.
+
+These BQs were defined for the system as a whole. The current Kotlin implementation includes explicit Firebase Analytics integration. The current Flutter implementation already supports the corresponding user flows, Firestore-backed interactions, and screen structure needed to answer these questions, while explicit analytics event instrumentation remains the pending alignment step for full parity across both clients.
 
 ### BQ1: What are the most viewed food place pages in the app?
 #### Type 2
@@ -22,8 +25,10 @@ Since our current product is **Restaurandes**, these questions focus on restaura
 #### Rationale:
 This question identifies which food places attract the highest level of user attention inside the app. High page views may indicate strong curiosity, better visibility, or effective positioning in the interface. Conversely, low visibility may reveal discoverability problems.
 #### Current Implementation:
-- The app includes a restaurant detail screen that users can open from the home screen, search results, favorites, map markers, and comparison flow.
-- Each time a restaurant detail page is opened, the app logs a restaurant_view event through Firebase Analytics.
+- The app includes a restaurant detail screen that users can open from the home screen, search results, favorites, and map markers.
+- The underlying detail navigation flow is already implemented in both clients.
+- In Kotlin, the restaurant detail flow is connected to Firebase Analytics.
+- In Flutter, the detail screen, repository access, and navigation flows are already implemented and are ready for equivalent analytics instrumentation.
 #### Pending Analytics Implementation:
 - Dashboard or Firebase report to visualize the ranking of most viewed restaurants.
 
@@ -36,8 +41,10 @@ This question identifies which food places attract the highest level of user att
 This question measures which establishments generate the highest number of interactions (clicks, detail views, favorites, navigation requests). It allows comparison between digital engagement and real world preferences.
 #### Current Implementation:
 - The app supports multiple interaction points with restaurants: detail page visits, favorite toggles, review creation, and directions requests.
-- Restaurant detail views are tracked through Firebase Analytics.
-- Favorite actions are stored in Firestore and also logged in Analytics.
+- Favorite actions are stored in Firestore.
+- Review creation updates restaurant metrics in Firestore.
+- In Kotlin, the corresponding interaction events are logged through Firebase Analytics.
+- In Flutter, these interaction flows are already implemented and backed by Firestore.
 #### Pending Analytics Implementation:
 - A report that ranks food places according to total interaction volume.
 
@@ -49,10 +56,12 @@ This question measures which establishments generate the highest number of inter
 #### Rationale:
 This question focuses on understanding which search filters students rely on most during restaurant discovery. Identifying the most frequently used filters allows us to prioritize interface elements, simplify navigation, and highlight the criteria that truly matter to users, making the search process faster and more intuitive.
 #### Current Implementation:
-- The app includes filter chips in the home screen, such as All, Open, and dynamic food categories.
-- When a user selects a filter, the app logs the event through Firebase Analytics using filter_applied
+- The app includes search and filter-oriented restaurant discovery flows.
+- Flutter includes multi-field restaurant search and category-based filtered navigation.
+- Kotlin includes the equivalent search experience with analytics support.
 #### Pending Analytics Enhancement:
-- A log favorite/unfavorite events in Firebase Analytics for richer dashboards.
+- Log filter selection events consistently across both clients.
+- Build a report to identify the most frequently used criteria.
 
 ---
 
@@ -63,10 +72,13 @@ This question focuses on understanding which search filters students rely on mos
 This question identifies which areas of the application concentrate the most user activity. High interaction in specific sections may indicate intuitive navigation and perceived usefulness, while low interaction may reveal discoverability or usability issues.
 #### Current Implementation:
 - The app already includes the main sections required for restaurant discovery: Home, Map, Search, Favorites, and Profile.
-- The application logs section views through Firebase Analytics using screen_view.
+- Navigation is implemented through a reusable bottom navigation component in Flutter and equivalent screen navigation in Kotlin.
+- Kotlin logs screen-related events through Firebase Analytics.
+- Flutter already has the navigational structure and screen separation needed for equivalent instrumentation.
 #### Pending Enhancement:
 - Compare total views and interactions per section to identify the highest engagement areas.
 - Use the results to refine navigation priorities and improve low-performing sections.
+
 ---
 
 ### BQ5: What percentage of users who view a restaurant page end up saving it to Favorites?
@@ -75,10 +87,13 @@ This question identifies which areas of the application concentrate the most use
 #### Rationale:
 This question measures the conversion rate between viewing restaurant details and saving the place to Favorites. It evaluates whether the Favorites feature provides meaningful value to users or if it is underutilized.
 #### Current Implementation:
-- Users can open restaurant detail pages from the home screen, search results, favorites, map markers, and comparison screen.
-- Each time a restaurant detail page is opened, the app logs a restaurant_view event in Firebase Analytics.
+- Users can open restaurant detail pages from the home screen, search results, favorites, and map markers.
+- Users can toggle favorites from home, favorites, and detail flows.
+- Favorites are persisted in Firestore and reflected in the user-specific experience.
+- Kotlin includes analytics support for this flow.
 #### Pending Analytics Implementation:
-- Build a report to identify which restaurant pages receive the highest number of views.
+- Build a report that compares restaurant page views against favorite conversions.
+- Add the equivalent event instrumentation in Flutter for direct conversion measurement.
 
 ---
 
@@ -88,13 +103,16 @@ This question measures the conversion rate between viewing restaurant details an
 #### Rationale:
 This question compares two alternative navigation features, Map View and Filtered List View, to determine which interface supports decision-making more effectively.
 #### Current Implementation:
-- The app includes filter chips such as All, Open, TopRated, and food categories.
-- The implementation logs filter usage through Firebase Analytics when users interact with the home screen filters.
+- The app includes a map-based exploration view and filtered list navigation.
+- Flutter includes a Google Maps-based restaurant exploration screen and a filtered list experience through category-based navigation and search.
+- Kotlin includes equivalent restaurant discovery flows with analytics support.
 #### Pending Analytics Implementation:
-- Track and aggregate filter usage events to identify the most frequently used filters.
-- Compare filter usage patterns to determine which search criteria are the most important for students.
+- Track and aggregate screen and feature usage events to compare map usage versus filtered-list usage.
+- Use the results to determine which discovery strategy students prefer most.
 
-# 3. Analytics Pipeline (AP)
+---
+
+# Analytics Pipeline (AP)
 
 ![Diagrama sin título](https://github.com/user-attachments/assets/e3abdcde-55e3-4b73-8991-4e30f2571ddb)
 
@@ -102,33 +120,35 @@ This question compares two alternative navigation features, Map View and Filtere
 
 ## Pipeline Description
 
-### 1. Data Sources
-Our analytics system begins with data from three sources: the device's GPS sensor, which provides contextual location data used to detect nearby restaurants; the Firestore database, which stores the core collections of restaurants, reviews, and user profiles loaded at startup; and user interaction data, which captures every action the user performs inside the app, such as searches, filter selections, restaurant views, and favorite saves.
+### Data Sources
+Our analytics system begins with data from multiple sources: the Firestore database, which stores the core collections of restaurants, reviews, and user profiles; authentication state, which identifies the active user session; and user interaction data, which captures every action the user performs inside the app, such as searches, section navigation, restaurant views, favorite saves, review submissions, and map interactions. In the Kotlin implementation, location-aware restaurant exploration also contributes contextual interaction data for analytics purposes.
 
-### 2. Integration and Ingestion Layer
-In this layer we have two key components: the Firebase REST API and the ViewModels. Following the MVVM pattern, when the app starts or a user action is triggered, the Firebase API retrieves the relevant data from the data source and delivers it to the corresponding ViewModel (HomeViewModel, SearchViewModel, DetailViewModel), which begins processing it and exposing it to the UI.
+### Integration and Ingestion Layer
+This layer is responsible for moving operational data and interaction data into the application flow. In Flutter, repositories and services coordinate the retrieval of restaurant, review, and user information from Firebase. In Kotlin, the same process is coordinated through ViewModels, repositories, use cases, and services. In both implementations, Firebase services act as the bridge between application logic and cloud-backed data sources.
 
-### 3. Storage Layer
-In this layer, an Adapter implemented via DTOs and Mappers transforms raw Firestore documents into structured domain objects that the app can work with. Once transformed, the data is available through Firebase Firestore DB (restaurants, users, reviews) and represented as App Models — clean Kotlin data classes such as Restaurant, User, Review, and Location — which serve as the foundation for all operations within the app.
+### Storage Layer
+At this layer, operational application data is stored in Firebase Authentication and Cloud Firestore. Firestore stores restaurants, reviews, user profiles, and favorite references. Application models then represent that data in a structured way in each client. In Kotlin, domain entities and repository contracts keep the representation independent from infrastructure details. In Flutter, models such as `Restaurant`, `Review`, and `UserProfile` provide typed access to Firestore data.
 
-### 4. Processing Layer
-In this step, the AnalyticsViewModel calls the AnalyticsService, which uses the Firebase Analytics SDK to log user events such as restaurant_view, filter_applied, screen_view, restaurant_favorited, and user_session_start. These events are batched locally and sent to Firebase, which processes and aggregates them to answer the defined Business Questions across Types 1 through 5.
+### Processing Layer
+The processing layer transforms user interactions into analytics events and application metrics. In Kotlin, `AnalyticsService` logs events such as restaurant detail views, screen visits, filter usage, favorites, and user session activity through Firebase Analytics. In Flutter, the corresponding application flows are already implemented and can be instrumented using the same event taxonomy. At this layer, raw application behavior is converted into the metrics needed to answer the business questions.
 
-### 5. Presentation Layer
-In this final layer, Firebase Analytics is responsible for displaying the results of user behavior. Through its Real-Time Analytics dashboard, it presents active user counts (BQ1 - WAU), most viewed restaurants (BQ2), section interaction heatmaps (BQ2), view-to-favorite conversion funnels (BQ3), and feature adoption rates for Compare and Dietary Tags (BQ3), as well as peak demand patterns (BQ4) and decision time impact metrics (BQ5).
+### Presentation Layer
+In the final layer, Firebase Analytics presents the aggregated results of user behavior through dashboards and reports. These results can be used to analyze the most viewed restaurants, section engagement, favorite conversion behavior, filter adoption, and the relative usage of map-based versus list-based restaurant discovery. This layer provides the evidence needed to support the business questions of the sprint.
 
-# 4. Architectural Design
+---
+
+# Architectural Design
 
 ## General Architecture Style: **Layered Architecture with Repository + Service Pattern**
 
 The current Flutter implementation is not structured as MVVM.  
 The app follows a **layered architecture** organized around:
 
-1. **UI / Presentation Layer**
-2. **Repository Layer**
-3. **Service Layer**
-4. **Model Layer**
-5. **Backend Layer (Firebase)**
+- **UI / Presentation Layer**
+- **Repository Layer**
+- **Service Layer**
+- **Model Layer**
+- **Backend Layer (Firebase)**
 
 This separation helps keep UI code cleaner and centralizes data access logic.
 
@@ -136,11 +156,23 @@ Meanwhile, the current Kotlin implementation is structured using a layered archi
 
 The app follows these main layers:
 
-1. **UI / Presentation Layer**
-2. **Domain Layer**
-3. **Repository / Data Layer**
-4. **Service Layer**
-5. **Backend Layer (Firebase)**
+- **UI / Presentation Layer**
+- **Domain Layer**
+- **Repository / Data Layer**
+- **Service Layer**
+- **Backend Layer (Firebase)**
+
+### Architectural Rationale
+
+The system was designed using a common mobile architecture that is independent of the implementation technology. Although two client applications are developed in different technologies, both follow the same architectural principles: separation of concerns, layered organization, reusable domain models, encapsulated data access, and cloud-backed persistence through Firebase services.
+
+The proposed solution adopts a layered architecture to ensure that the system design remains independent from the implementation technology. This decision is especially appropriate because the project requires two mobile applications developed in different frameworks. By defining the architecture around layers rather than around a specific language, both implementations can preserve the same structural logic and quality attributes.
+
+The architecture separates the user interface, application data coordination, service access, and backend infrastructure. This separation reduces coupling between responsibilities and makes the solution easier to understand, maintain, and evolve. The UI layer is responsible for interaction and presentation, the repository layer centralizes application-oriented data logic, the service layer encapsulates communication with backend services, and Firebase provides authentication and persistence infrastructure.
+
+In addition, the use of models as shared conceptual entities allows both applications to represent the same business objects consistently, such as restaurants, reviews, and users, regardless of the technology used to implement them. This contributes to coherence between platforms and simplifies future maintenance and extension of the system.
+
+Therefore, the selected architecture is justified because it supports cross-technology consistency, improves maintainability, promotes modularity, and facilitates the development of equivalent functionality in both mobile applications.
 
 ---
 
@@ -171,7 +203,7 @@ Examples:
 ### Repository Layer
 The repository layer centralizes data orchestration between services and UI.
 
-Example:
+Examples:
 - `restaurant_repository.dart` / `RestaurantRepositoryImpl.kt`
 - `UserRepositoryImpl.kt`
 - `ReviewRepositoryImpl.kt`
@@ -181,14 +213,13 @@ Example:
 - Fetch restaurants from Firestore
 - Read and update user-specific state such as favorites
 - Read and write reviews
-- Access device location services
+- Access device location services where supported by the implementation
 - Keep the rest of the app independent from low-level backend and Android data-source details
-
 
 ---
 
 ### Service Layer
-The service layer connects directly with Firebase services.
+The service layer connects directly with Firebase services and external integrations.
 
 Examples:
 - `auth_services.dart`
@@ -198,10 +229,10 @@ Examples:
 - `AnalyticsService.kt`
 
 #### Responsibilities:
-- Centralize analytics event logging
-- Send events to Firebase Analytics
-- Support the business questions implemented in the sprint
-- Provide a simplified interface over Firebase Analytics usage
+- Communicate directly with Firebase Authentication and Firestore
+- Support restaurant, review, and user persistence flows
+- Centralize analytics event logging in the Kotlin client
+- Provide a simplified interface over backend and analytics operations
 
 ---
 
@@ -210,7 +241,7 @@ This layer defines the app’s core entities.
 
 Examples:
 - `restaurant.dart`
-- `review.dart` 
+- `review.dart`
 - `user_profile.dart`
 
 #### Responsibilities:
@@ -224,22 +255,21 @@ This layer contains the core business logic of the application. It defines the e
 
 Examples:
 
-`Restaurant.kt`
-`Review.kt`
-`User.kt`
-`Location.kt`
-`RestaurantRepository.kt`
-`ReviewRepository.kt`
-`UserRepository.kt`
-`LocationRepository.kt`
-`GetRestaurantsUseCase.kt`
-`GetNearbyRestaurantsUseCase.kt`
-`SearchRestaurantsUseCase.kt`
-`ToggleFavoriteUseCase.kt`
+`Restaurant.kt`  
+`Review.kt`  
+`User.kt`  
+`Location.kt`  
+`RestaurantRepository.kt`  
+`ReviewRepository.kt`  
+`UserRepository.kt`  
+`LocationRepository.kt`  
+`GetRestaurantsUseCase.kt`  
+`GetNearbyRestaurantsUseCase.kt`  
+`SearchRestaurantsUseCase.kt`  
+`ToggleFavoriteUseCase.kt`  
 `SignInUseCase.kt`
 
 #### Responsibilities:
-
 - Represent the core business entities of the app
 - Define repository interfaces independently from Firebase or Android-specific code
 - Encapsulate business actions through use cases
@@ -271,24 +301,25 @@ Diagram link: [Sprint 2 Architecture Design](https://drive.google.com/file/d/1Lo
 
 ## Data Flow
 
-To show how data moves through the system, we propose the following sequence diagrams:
+To show how data moves through the system, we propose the following sequence descriptions:
 
 ### Showing restaurant information
-1. The user opens the Home, Search, Favorites, or Detail screen.
+1. The user opens the Home, Search, Favorites, Map, or Detail screen.
 2. The screen requests data from `RestaurantRepository`.
-3. The repository uses `RestaurantService` and `UserService`.
+3. The repository uses `RestaurantService` and, when needed, `UserService`.
 4. The services query Firestore.
 5. Firestore returns raw documents.
-6. The app converts them into `Restaurant` objects.
+6. The application converts them into `Restaurant` objects.
 7. The UI renders the restaurant information.
 
 ### Writing a review
 1. The user opens the restaurant detail screen.
 2. The user navigates to the write review screen.
-3. The form sends the review to `ReviewService`.
-4. `ReviewService` creates the review document in Firestore.
-5. A Firestore transaction updates the restaurant’s `rating` and `reviewCount`.
-6. The updated data is shown in the reviews and detail sections.
+3. The form sends the review to `ReviewRepository`.
+4. `ReviewRepository` delegates to `ReviewService`.
+5. `ReviewService` creates the review document in Firestore.
+6. A Firestore transaction updates the restaurant’s `rating` and `reviewCount`.
+7. The updated data is shown in the reviews and detail sections.
 
 ### Managing favorites
 1. The user taps the favorite icon.
@@ -303,15 +334,56 @@ To show how data moves through the system, we propose the following sequence dia
 
 ## Design Patterns
 
-### Repository
-- **Definition:** Mediates between the application and the data sources, exposing a cleaner interface to the rest of the system.
-- **In our architecture:** `restaurant_repository.dart` combines restaurant data with user favorites and exposes operations such as fetch, filter, and toggle favorite.
-- **Why it matters:** It separates UI logic from persistence logic and improves maintainability.
+### Layered architecture pattern
+A layered architecture was selected because it organizes the solution according to responsibilities rather than implementation details. This makes the system easier to analyze, document, and replicate across different technologies. Since the project includes two mobile clients, the layered approach provides a stable conceptual structure that can be reproduced in both implementations.
 
-### Service Layer
-- **Definition:** Encapsulates communication with external services or backend APIs.
-- **In our architecture:** `AuthServices`, `RestaurantService`, `ReviewService`, and `UserService` interact directly with Firebase.
-- **Why it matters:** It prevents backend code from leaking into UI screens and keeps responsibilities separated.
+**Why it helps:**
+- separation of concerns
+- lower coupling
+- easier maintenance
+- portability of design across Flutter and Kotlin
+
+---
+
+### Repository pattern
+The repository pattern was chosen to decouple the application logic from the data source implementation. Instead of allowing the UI to communicate directly with Firebase, repositories provide an intermediate abstraction for retrieving, transforming, and organizing data according to the needs of the application. This improves maintainability and makes it easier to replace or extend the backend in the future.
+
+**Why it helps:**
+- hides backend complexity
+- centralizes data access rules
+- makes both apps follow the same data contract
+
+---
+
+### Service pattern
+The service pattern was used to encapsulate direct interaction with external infrastructure such as authentication and database services. This keeps infrastructure-specific code isolated from the rest of the application and prevents backend access logic from being scattered throughout the system.
+
+**Why it helps:**
+- isolates Firebase operations
+- reduces duplication
+- improves clarity of responsibilities
+
+---
+
+### Model pattern / domain entities
+Shared models were defined to represent the main entities of the system, such as users, restaurants, and reviews. These models provide a common conceptual structure for both mobile applications, allowing the same business information to be represented consistently across platforms.
+
+**Why it helps:**
+- consistency between apps
+- clearer data contracts
+- easier evolution of entities
+
+---
+
+### Component-based UI
+The UI is structured through reusable components or screens to improve consistency and reduce duplication. Although each technology has its own implementation mechanism, the architectural principle remains the same: building the interface from modular and reusable presentation units.
+
+**Why it helps:**
+- reuse
+- consistency
+- easier testing and maintenance
+
+---
 
 ### Singleton
 - **Definition:** Ensures a single shared instance of an object.
@@ -330,24 +402,24 @@ To show how data moves through the system, we propose the following sequence dia
 
 ---
 
-# 5. List of Implemented Features
+# List of Implemented Features
 
-Below, we classify the app functionalities according to the six required feature types.  
-Whenever a feature is not yet implemented in the Flutter repository, it is explicitly marked as **[PENDING]**.
+Below, we classify the app functionalities according to the six required feature types.
 
-## 5.1 Flutter Features
+## Flutter Features
 
 ### a. Functionality that uses at least one sensor in the phone
 
 > **Status:** [PENDING] No phone sensor integration is evidenced in the current Flutter repository.
 
 #### Current situation
-- The app includes a `MapScreen`, but it is currently a **visual/mock map**, not a real GPS- or sensor-based implementation.
-- No location package, motion sensor, camera, microphone, light sensor, or similar hardware sensor integration was found in the current codebase.
+- The current Flutter app includes a Google Maps-based restaurant exploration screen.
+- However, the repository does not currently include a location package or explicit sensor-based integration such as GPS retrieval, motion, camera, microphone, or light sensor.
+- The map currently shows restaurant locations loaded from backend data, but not the device’s current geographic position.
 
 #### Planned extension
-- Add geolocation to show nearby restaurants or location-aware recommendations.
-- Use permissions and sensor APIs to make this section fully compliant.
+- Add geolocation to support current-location-based restaurant exploration.
+- Request location permissions and use device coordinates to enable nearby restaurant features.
 
 ---
 
@@ -389,18 +461,26 @@ This improves the product experience by supporting feedback, trust, and communit
 
 ---
 
+#### Feature 5: Map-based restaurant exploration
+**Explanation:**  
+The app includes a restaurant map that renders restaurant locations through Google Maps markers and lets the user open restaurant details from the map flow.
+
+**Justification:**  
+This improves restaurant discovery by giving users an alternative visual navigation path.
+
+---
+
 ### c. Functionality that is context-aware
 
 #### Feature: Authenticated-user-aware personalization
 **Explanation:**  
-The app adapts some of its content according to the currently authenticated user.  
-For example, favorites are loaded from the logged-in user document, and profile information is shown using the current user session.
+The app adapts some of its content according to the currently authenticated user. For example, favorites are loaded from the logged-in user document, and profile information is shown using the current user session.
 
 **Justification:**  
 This is a basic form of context awareness because the app behavior changes depending on **who the current user is**.
 
 > **Note:** This is a valid but still limited form of context awareness.  
-> **[PENDING]** Stronger context-aware features such as location, time, or environment-based adaptation are not yet implemented.
+> **[PENDING]** Stronger context-aware features such as location, time, or environment-based adaptation are not yet implemented in the current Flutter repository.
 
 ---
 
@@ -446,7 +526,21 @@ The app uses Cloud Firestore to store and retrieve restaurants, users, favorites
 **Justification:**  
 This is an external cloud database service that supports the application’s core functionality.
 
-#### Feature 3: Remote image loading
+#### Feature 3: Google Maps integration
+**Explanation:**  
+The app uses Google Maps to display restaurant locations on a map screen using cloud-backed restaurant coordinate data.
+
+**Justification:**  
+This is an external service because the application depends on Google’s mapping infrastructure to provide restaurant exploration through map visualization.
+
+#### Feature 4: External directions launch
+**Explanation:**  
+The detail screen includes a directions action that opens route guidance in an external maps application through `url_launcher`.
+
+**Justification:**  
+This relies on an external mapping and navigation service beyond the app itself.
+
+#### Feature 5: Remote image loading
 **Explanation:**  
 Restaurant images are loaded from remote URLs and rendered in the restaurant detail screen.
 
@@ -467,10 +561,11 @@ This depends on external network resources and improves the richness of the cont
 | **Fetch reviews** | Retrieves the reviews associated with a restaurant. | Enriches restaurant detail pages with user feedback. |
 | **Create review** | Stores a new review and updates aggregate restaurant metrics using a transaction. | Ensures consistency between individual reviews and summary metrics. |
 | **Fetch profile** | Loads the current user profile from Firestore. | Supports profile display and personalized user context. |
+| **Map restaurant loading** | Reads restaurant documents with coordinates and renders them as markers in the map flow. | Connects the map feature to backend restaurant data rather than using a static local list. |
 
 ---
 
-## 5.2 Kotlin Features
+## Kotlin Features
 
 ### a. Functionality that uses at least one sensor in the phone
 #### Feature : Real-time location usage in Map and Directions
@@ -579,83 +674,82 @@ This is an external service because the app relies on Google mapping and navigat
 
 ---
 
-# 6. Evidence / Screenshots
+# Evidence / Screenshots
 
 ## Flutter
-- Login screen: 
+- Login screen:  
 <img width="246" height="524" alt="Login View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Login_view.jpg?raw=true" />
 
-- Register screen: 
+- Register screen:  
 <img width="248" height="529" alt="Register View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Register_view.jpg?raw=true" />
 
-- Home screen: 
+- Home screen:  
 <img width="254" height="528" alt="Home View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Home_Screen.jpg?raw=true" />
 
-- Search screen: 
+- Search screen:  
 <img width="250" height="528" alt="Search View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Search_view.jpg?raw=true" />
 
-- Favorites screen: 
+- Favorites screen:  
 <img width="244" height="528" alt="Favorites View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Favorites_view.jpg?raw=true" />
 
-- Profile screen: 
+- Profile screen:  
 <img width="253" height="516" alt="Profile View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Profile_view.jpg?raw=true" />
 
-- Restaurant detail screen: 
+- Restaurant detail screen:  
 <img width="249" height="520" alt="Restaurant Detail View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Details_view.jpg?raw=true" />
 
 <img width="249" height="520" alt="Restaurant Detail View2" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Details_view2.jpg?raw=true" />
 
-- Reviews screen: 
+- Reviews screen:  
 <img width="248" height="522" alt="Reviews view" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Reviews_view.jpg?raw=true" />
 
-- Write a review screen:
+- Write a review screen:  
 <img width="250" height="522" alt="Write reviews view" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Write_Review_view.jpg?raw=true" />
 
-- Map screen: 
+- Map screen:  
 <img width="250" height="522" alt="Map view" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Map_view.jpg?raw=true" />
 
-- Map Details screen:
+- Map Details screen:  
 <img width="250" height="522" alt="image" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Detail_map_view.jpg?raw=true" />
 
-- Compare restaurants screen: 
+- Compare restaurants screen:  
 <img width="252" height="529" alt="Compare View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Compare_view.jpg?raw=true" />
 
 <img width="252" height="529" alt="Compare View2" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Compare_view2.jpg?raw=true" />
 
 ## Kotlin
-- Login screen: 
+- Login screen:  
 <img width="246" height="524" alt="Captura de pantalla 2026-03-20 024505" src="https://github.com/user-attachments/assets/a9cb1862-e595-471b-87b4-a43c630b6cdc" />
 
-- Register screen: 
+- Register screen:  
 <img width="248" height="529" alt="Captura de pantalla 2026-03-20 024517" src="https://github.com/user-attachments/assets/fbf5cc0d-6f6f-463c-8d66-34500e15c8c6" />
 
-- Home screen: 
+- Home screen:  
 <img width="254" height="528" alt="Captura de pantalla 2026-03-20 024825" src="https://github.com/user-attachments/assets/509cf83a-3b62-4d48-bacc-b5e81397889b" />
 
-- Search screen: 
+- Search screen:  
 <img width="250" height="528" alt="Captura de pantalla 2026-03-20 024101" src="https://github.com/user-attachments/assets/408880a2-5f21-4a3a-a473-5d1e9ffc8d56" />
 
-- Favorites screen: 
+- Favorites screen:  
 <img width="244" height="528" alt="Captura de pantalla 2026-03-20 024121" src="https://github.com/user-attachments/assets/a98b9e8e-a137-4ea2-a3e0-bf998b45bff3" />
 
-- Profile screen: 
+- Profile screen:  
 <img width="253" height="516" alt="Captura de pantalla 2026-03-20 024139" src="https://github.com/user-attachments/assets/ad8ebec1-a445-49b6-bfad-0a66d924c506" />
 
-- Restaurant detail screen: 
+- Restaurant detail screen:  
 <img width="249" height="520" alt="Captura de pantalla 2026-03-20 024155" src="https://github.com/user-attachments/assets/075bc196-5e21-4b54-be3d-6edb63ff7dab" />
 
-- Reviews screen: 
+- Reviews screen:  
 <img width="248" height="522" alt="Captura de pantalla 2026-03-20 024218" src="https://github.com/user-attachments/assets/7d48b973-4198-4af2-a9d6-bace85679b43" />
 
-- Write a review screen:
+- Write a review screen:  
 <img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/331fb36c-ffb6-4f3f-976e-2144bc130814" />
 
-- Map screen: 
+- Map screen:  
 <img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/2035c794-17de-4bab-862f-c51189a21ba1" />
 
-- Open Directions screen:
+- Open Directions screen:  
 <img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/6edeffd9-d294-4558-8b72-66ee13eb9174" />
 
-- Compare restaurants screen: 
+- Compare restaurants screen:  
 <img width="252" height="529" alt="Captura de pantalla 2026-03-20 024402" src="https://github.com/user-attachments/assets/cf6945fe-214d-4999-81db-ec77f52ddcb0" />
-

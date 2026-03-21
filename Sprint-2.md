@@ -3,9 +3,6 @@
 - **Project Management:** [GitHub Project Board](https://github.com/orgs/MovilesGrupo22/projects/1/views/1)
 - **Flutter Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Flutter)
 - **Kotlin Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Kotlin-app.git)
-- **Architecture Diagram:** [Lucid / Draw.io / Miro Link](PASTE_ARCHITECTURE_DIAGRAM_LINK_HERE)
-- **Analytics Pipeline Diagram:** [Draw.io / Lucid Link](PASTE_PIPELINE_LINK_HERE)
-
 ---
 
 # 1. Ethics Video
@@ -598,18 +595,42 @@ This section is useful to keep the wiki honest and aligned with the current stat
 
 # 7. Evidence / Screenshots
 
-> Add screenshots here for each implemented feature.
-
 ## Flutter
-- Login screen: `PASTE_IMAGE_LINK_HERE`
-- Register screen: `PASTE_IMAGE_LINK_HERE`
-- Home screen: `PASTE_IMAGE_LINK_HERE`
-- Search screen: `PASTE_IMAGE_LINK_HERE`
-- Favorites screen: `PASTE_IMAGE_LINK_HERE`
-- Profile screen: `PASTE_IMAGE_LINK_HERE`
-- Restaurant detail screen: `PASTE_IMAGE_LINK_HERE`
-- Reviews screen: `PASTE_IMAGE_LINK_HERE`
-- Write review screen: `PASTE_IMAGE_LINK_HERE`
+- Login screen: 
+<img width="246" height="524" alt="Login View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Login_view.jpg?raw=true" />
+
+- Register screen: 
+<img width="248" height="529" alt="Register View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Register_view.jpg?raw=true" />
+
+- Home screen: 
+<img width="254" height="528" alt="Home View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Home_Screen.jpg?raw=true" />
+
+- Search screen: 
+<img width="250" height="528" alt="Search View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Search_view.jpg?raw=true" />
+
+- Favorites screen: 
+<img width="244" height="528" alt="Favorites View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Favorites_view.jpg?raw=true" />
+
+- Profile screen: 
+<img width="253" height="516" alt="Profile View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Profile_view.jpg?raw=true" />
+
+- Restaurant detail screen: 
+<img width="249" height="520" alt="Captura de pantalla 2026-03-20 024155" src="https://github.com/user-attachments/assets/075bc196-5e21-4b54-be3d-6edb63ff7dab" />
+
+- Reviews screen: 
+<img width="248" height="522" alt="Captura de pantalla 2026-03-20 024218" src="https://github.com/user-attachments/assets/7d48b973-4198-4af2-a9d6-bace85679b43" />
+
+- Write a review screen:
+<img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/331fb36c-ffb6-4f3f-976e-2144bc130814" />
+
+- Map screen: 
+<img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/2035c794-17de-4bab-862f-c51189a21ba1" />
+
+- Open Directions screen:
+<img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/6edeffd9-d294-4558-8b72-66ee13eb9174" />
+
+- Compare restaurants screen: 
+<img width="252" height="529" alt="Captura de pantalla 2026-03-20 024402" src="https://github.com/user-attachments/assets/cf6945fe-214d-4999-81db-ec77f52ddcb0" />
 
 ## Kotlin
 - Login screen: 
@@ -647,4 +668,3 @@ This section is useful to keep the wiki honest and aligned with the current stat
 
 - Compare restaurants screen: 
 <img width="252" height="529" alt="Captura de pantalla 2026-03-20 024402" src="https://github.com/user-attachments/assets/cf6945fe-214d-4999-81db-ec77f52ddcb0" />
-

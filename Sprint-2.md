@@ -720,10 +720,10 @@ This is an external service because the app relies on Google mapping and navigat
 <img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/331fb36c-ffb6-4f3f-976e-2144bc130814" />
 
 - Map screen:  
-<img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/2035c794-17de-4bab-862f-c51189a21ba1" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/2035c794-17de-4bab-862f-c51189a21ba1" />
 
 - Open Directions screen:  
-<img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/6edeffd9-d294-4558-8b72-66ee13eb9174" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/6edeffd9-d294-4558-8b72-66ee13eb9174" />
 
 - Compare restaurants screen:  
-<img width="252" height="529" alt="Captura de pantalla 2026-03-20 024402" src="https://github.com/user-attachments/assets/cf6945fe-214d-4999-81db-ec77f52ddcb0" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/dae3a89a-607d-4185-8934-b947b6f71a0e" />

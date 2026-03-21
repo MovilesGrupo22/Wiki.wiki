@@ -655,7 +655,7 @@ This is an external service because the app relies on Google mapping and navigat
 | **User registration** | Creates both the Firebase Auth account and an initial Firestore user document. | Supports authentication and initializes user profile data. |
 | **User login/logout** | Uses Firebase Authentication for session handling. | Enables secure access and personalized experiences. |
 | **Fetch restaurants** | Reads restaurant documents from Firestore. | Provides the core content of the app. |
-| **Favorite toggle** | Updates the `favoriteRestaurants` list in the user document. | Supports personalization and engagement tracking. |
+| **Favorite toggle** | Updates the favoriteRestaurants list in the user document. | Supports personalization and engagement tracking. |
 | **Fetch favorites** | Combines restaurant data with the user’s stored favorites. | Allows users to revisit saved restaurants quickly. |
 | **Fetch reviews** | Retrieves the reviews associated with a restaurant. | Enriches restaurant detail pages with user feedback. |
 | **Create review** | Stores a new review in Firestore and updates aggregate restaurant metrics. | Ensures consistency between individual reviews and summary metrics. |

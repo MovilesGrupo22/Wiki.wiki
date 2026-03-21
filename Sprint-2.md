@@ -615,22 +615,26 @@ This section is useful to keep the wiki honest and aligned with the current stat
 <img width="253" height="516" alt="Profile View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Profile_view.jpg?raw=true" />
 
 - Restaurant detail screen: 
-<img width="249" height="520" alt="Captura de pantalla 2026-03-20 024155" src="https://github.com/user-attachments/assets/075bc196-5e21-4b54-be3d-6edb63ff7dab" />
+<img width="249" height="520" alt="Restaurant Detail View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Details_view.jpg?raw=true" />
+
+<img width="249" height="520" alt="Restaurant Detail View2" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Details_view2.jpg?raw=true" />
 
 - Reviews screen: 
-<img width="248" height="522" alt="Captura de pantalla 2026-03-20 024218" src="https://github.com/user-attachments/assets/7d48b973-4198-4af2-a9d6-bace85679b43" />
+<img width="248" height="522" alt="Reviews view" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Reviews_view.jpg?raw=true" />
 
 - Write a review screen:
-<img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/331fb36c-ffb6-4f3f-976e-2144bc130814" />
+<img width="250" height="522" alt="Write reviews view" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Write_Review_view.jpg?raw=true" />
 
 - Map screen: 
-<img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/2035c794-17de-4bab-862f-c51189a21ba1" />
+<img width="250" height="522" alt="Map view" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Map_view.jpg?raw=true" />
 
-- Open Directions screen:
-<img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/6edeffd9-d294-4558-8b72-66ee13eb9174" />
+- Map Details screen:
+<img width="250" height="522" alt="image" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Detail_map_view.jpg?raw=true" />
 
 - Compare restaurants screen: 
-<img width="252" height="529" alt="Captura de pantalla 2026-03-20 024402" src="https://github.com/user-attachments/assets/cf6945fe-214d-4999-81db-ec77f52ddcb0" />
+<img width="252" height="529" alt="Compare View" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Compare_view.jpg?raw=true" />
+
+<img width="252" height="529" alt="Compare View2" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Compare_view2.jpg?raw=true" />
 
 ## Kotlin
 - Login screen: 

@@ -263,9 +263,9 @@ The current backend is based on Firebase:
 
 ## Proposed Architecture Diagram
 
-![Sprint 2 Architecture](PASTE_ARCHITECTURE_IMAGE_LINK_HERE)
+![Sprint 2 Architecture](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/Layer%20Architecture.jpg?raw=true)
 
-Diagram link: [Sprint 2 Architecture Design](PASTE_ARCHITECTURE_DIAGRAM_LINK_HERE)
+Diagram link: [Sprint 2 Architecture Design](https://drive.google.com/file/d/1LoqOIfdf2UgpDGcZmPoUDPtp2U8jsqT9/view?usp=sharing)
 
 ---
 
@@ -658,3 +658,4 @@ This is an external service because the app relies on Google mapping and navigat
 
 - Compare restaurants screen: 
 <img width="252" height="529" alt="Captura de pantalla 2026-03-20 024402" src="https://github.com/user-attachments/assets/cf6945fe-214d-4999-81db-ec77f52ddcb0" />
+

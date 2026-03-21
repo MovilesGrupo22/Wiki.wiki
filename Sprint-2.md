@@ -696,10 +696,10 @@ This is an external service because the app relies on Google mapping and navigat
 <img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/52627431-d269-40a2-af81-446c74804987" />
 
 - Register screen:  
-<img width="248" height="529" alt="Captura de pantalla 2026-03-20 024517" src="https://github.com/user-attachments/assets/fbf5cc0d-6f6f-463c-8d66-34500e15c8c6" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/e961b3cb-a47e-4335-bead-209931fecfbc" />
 
 - Home screen:  
-<img width="254" height="528" alt="Captura de pantalla 2026-03-20 024825" src="https://github.com/user-attachments/assets/509cf83a-3b62-4d48-bacc-b5e81397889b" />
+<img width="398" height="823" alt="image" src="https://github.com/user-attachments/assets/d497297f-a6df-4001-968e-4bbcf9558458" />
 
 - Search screen:  
 <img width="250" height="528" alt="Captura de pantalla 2026-03-20 024101" src="https://github.com/user-attachments/assets/408880a2-5f21-4a3a-a473-5d1e9ffc8d56" />

@@ -12,8 +12,6 @@
 
 YouTube link: [▶️ Sprint 2 ethics video](PASTE_YOUTUBE_LINK_HERE)
 
-> **Status:** [PENDING] Add final ethics video link.
-
 ---
 
 # 2. Business Questions (BQs)

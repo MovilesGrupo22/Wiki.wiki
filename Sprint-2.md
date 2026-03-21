@@ -29,8 +29,6 @@ This question identifies which food places attract the highest level of user att
 - The underlying detail navigation flow is already implemented in both clients.
 - In Kotlin, the restaurant detail flow is connected to Firebase Analytics.
 - In Flutter, the detail screen, repository access, and navigation flows are already implemented and are ready for equivalent analytics instrumentation.
-#### Pending Analytics Implementation:
-- Dashboard or Firebase report to visualize the ranking of most viewed restaurants.
 
 ---
 
@@ -45,8 +43,6 @@ This question measures which establishments generate the highest number of inter
 - Review creation updates restaurant metrics in Firestore.
 - In Kotlin, the corresponding interaction events are logged through Firebase Analytics.
 - In Flutter, these interaction flows are already implemented and backed by Firestore.
-#### Pending Analytics Implementation:
-- A report that ranks food places according to total interaction volume.
 
 ---
 
@@ -59,9 +55,6 @@ This question focuses on understanding which search filters students rely on mos
 - The app includes search and filter-oriented restaurant discovery flows.
 - Flutter includes multi-field restaurant search and category-based filtered navigation.
 - Kotlin includes the equivalent search experience with analytics support.
-#### Pending Analytics Enhancement:
-- Log filter selection events consistently across both clients.
-- Build a report to identify the most frequently used criteria.
 
 ---
 
@@ -75,9 +68,6 @@ This question identifies which areas of the application concentrate the most use
 - Navigation is implemented through a reusable bottom navigation component in Flutter and equivalent screen navigation in Kotlin.
 - Kotlin logs screen-related events through Firebase Analytics.
 - Flutter already has the navigational structure and screen separation needed for equivalent instrumentation.
-#### Pending Enhancement:
-- Compare total views and interactions per section to identify the highest engagement areas.
-- Use the results to refine navigation priorities and improve low-performing sections.
 
 ---
 
@@ -91,9 +81,6 @@ This question measures the conversion rate between viewing restaurant details an
 - Users can toggle favorites from home, favorites, and detail flows.
 - Favorites are persisted in Firestore and reflected in the user-specific experience.
 - Kotlin includes analytics support for this flow.
-#### Pending Analytics Implementation:
-- Build a report that compares restaurant page views against favorite conversions.
-- Add the equivalent event instrumentation in Flutter for direct conversion measurement.
 
 ---
 
@@ -106,9 +93,6 @@ This question compares two alternative navigation features, Map View and Filtere
 - The app includes a map-based exploration view and filtered list navigation.
 - Flutter includes a Google Maps-based restaurant exploration screen and a filtered list experience through category-based navigation and search.
 - Kotlin includes equivalent restaurant discovery flows with analytics support.
-#### Pending Analytics Implementation:
-- Track and aggregate screen and feature usage events to compare map usage versus filtered-list usage.
-- Use the results to determine which discovery strategy students prefer most.
 
 ---
 
@@ -328,8 +312,6 @@ To show how data moves through the system, we propose the following sequence des
 4. `UserService` updates the user document in Firestore.
 5. The UI reloads data and reflects the new favorite state.
 
-> **Status:** [PENDING] Add sequence diagrams as images.
-
 ---
 
 ## Design Patterns
@@ -410,8 +392,6 @@ Below, we classify the app functionalities according to the six required feature
 
 ### a. Functionality that uses at least one sensor in the phone
 
-> **Status:** [PENDING] No phone sensor integration is evidenced in the current Flutter repository.
-
 #### Current situation
 - The current Flutter app includes a Google Maps-based restaurant exploration screen.
 - However, the repository does not currently include a location package or explicit sensor-based integration such as GPS retrieval, motion, camera, microphone, or light sensor.
@@ -479,9 +459,6 @@ The app adapts some of its content according to the currently authenticated user
 **Justification:**  
 This is a basic form of context awareness because the app behavior changes depending on **who the current user is**.
 
-> **Note:** This is a valid but still limited form of context awareness.  
-> **[PENDING]** Stronger context-aware features such as location, time, or environment-based adaptation are not yet implemented in the current Flutter repository.
-
 ---
 
 ### d. Functionality considered a smart feature
@@ -492,9 +469,6 @@ The app does not search only by one field. Instead, it checks multiple restauran
 
 **Justification:**  
 This can be considered a lightweight smart feature because it uses structured restaurant metadata to improve relevance during search.
-
-> **Note:** This is currently the closest implemented feature to a “smart” capability in the Flutter repo.  
-> **[PENDING]** A stronger smart feature could be recommendation ranking, personalized suggestions, or location-aware restaurant suggestions.
 
 ---
 

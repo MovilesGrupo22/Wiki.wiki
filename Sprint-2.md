@@ -693,7 +693,7 @@ This is an external service because the app relies on Google mapping and navigat
 
 ## Kotlin
 - Login screen:  
-<img width="246" height="524" alt="Captura de pantalla 2026-03-20 024505" src="https://github.com/user-attachments/assets/a9cb1862-e595-471b-87b4-a43c630b6cdc" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/52627431-d269-40a2-af81-446c74804987" />
 
 - Register screen:  
 <img width="248" height="529" alt="Captura de pantalla 2026-03-20 024517" src="https://github.com/user-attachments/assets/fbf5cc0d-6f6f-463c-8d66-34500e15c8c6" />

@@ -699,25 +699,25 @@ This is an external service because the app relies on Google mapping and navigat
 <img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/e961b3cb-a47e-4335-bead-209931fecfbc" />
 
 - Home screen:  
-<img width="398" height="823" alt="image" src="https://github.com/user-attachments/assets/d497297f-a6df-4001-968e-4bbcf9558458" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/d497297f-a6df-4001-968e-4bbcf9558458" />
 
 - Search screen:  
-<img width="250" height="528" alt="Captura de pantalla 2026-03-20 024101" src="https://github.com/user-attachments/assets/408880a2-5f21-4a3a-a473-5d1e9ffc8d56" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/71b52e8b-c6ac-4211-893a-3abb161651a3" />
 
 - Favorites screen:  
-<img width="244" height="528" alt="Captura de pantalla 2026-03-20 024121" src="https://github.com/user-attachments/assets/a98b9e8e-a137-4ea2-a3e0-bf998b45bff3" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/f05a9390-0381-409a-a1a6-9f27237283c7" />
 
 - Profile screen:  
-<img width="253" height="516" alt="Captura de pantalla 2026-03-20 024139" src="https://github.com/user-attachments/assets/ad8ebec1-a445-49b6-bfad-0a66d924c506" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/224c304f-9718-4a2b-937e-1fbd97acc9ba" />
 
 - Restaurant detail screen:  
-<img width="249" height="520" alt="Captura de pantalla 2026-03-20 024155" src="https://github.com/user-attachments/assets/075bc196-5e21-4b54-be3d-6edb63ff7dab" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/9d3671c6-2614-4339-9073-22167fbab6e9" />
 
 - Reviews screen:  
-<img width="248" height="522" alt="Captura de pantalla 2026-03-20 024218" src="https://github.com/user-attachments/assets/7d48b973-4198-4af2-a9d6-bace85679b43" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/9dd1374c-42cf-487e-bc44-7d00b9581438" />
 
 - Write a review screen:  
-<img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/331fb36c-ffb6-4f3f-976e-2144bc130814" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/331fb36c-ffb6-4f3f-976e-2144bc130814" />
 
 - Map screen:  
 <img width="250" height="522" alt="image" src="https://github.com/user-attachments/assets/2035c794-17de-4bab-862f-c51189a21ba1" />

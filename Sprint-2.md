@@ -10,7 +10,7 @@
 
 # 1. Ethics Video
 
-YouTube link: [Sprint 2 ethics video] (https://www.youtube.com/watch?v=damDcKAIAW0)
+YouTube link: [Sprint 2 ethics video](https://www.youtube.com/watch?v=damDcKAIAW0)
 
 ---
 

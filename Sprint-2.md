@@ -648,6 +648,23 @@ This is an external service because the app relies on Google mapping and navigat
 
 ---
 
+### Backend-Driven Features (Kotlin)
+
+| **Feature** | **Description** | **Justification** |
+|-------------|-----------------|-------------------|
+| **User registration** | Creates both the Firebase Auth account and an initial Firestore user document. | Supports authentication and initializes user profile data. |
+| **User login/logout** | Uses Firebase Authentication for session handling. | Enables secure access and personalized experiences. |
+| **Fetch restaurants** | Reads restaurant documents from Firestore. | Provides the core content of the app. |
+| **Favorite toggle** | Updates the `favoriteRestaurants` list in the user document. | Supports personalization and engagement tracking. |
+| **Fetch favorites** | Combines restaurant data with the user’s stored favorites. | Allows users to revisit saved restaurants quickly. |
+| **Fetch reviews** | Retrieves the reviews associated with a restaurant. | Enriches restaurant detail pages with user feedback. |
+| **Create review** | Stores a new review in Firestore and updates aggregate restaurant metrics. | Ensures consistency between individual reviews and summary metrics. |
+| **Fetch profile** | Loads the current user profile from Firestore. | Supports profile display and personalized user context. |
+| **Map restaurant loading** | Reads restaurant documents with coordinates and renders them as markers in the map flow. | Connects the map feature to backend restaurant data rather than using a static local list. |
+| **Usage analytics logging** | Sends interaction events to Firebase Analytics from the app. | Helps measure engagement and understand how users interact with the application. |
+
+---
+
 # Evidence / Screenshots
 
 ## Flutter

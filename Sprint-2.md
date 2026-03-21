@@ -1,8 +1,8 @@
 # 0. Project Resources
 
 - **Project Management:** [GitHub Project Board](https://github.com/orgs/MovilesGrupo22/projects/1/views/1)
-- **Flutter Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Flutter)
-- **Kotlin Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Kotlin-app.git)
+- **Flutter Repository:** [GitHub Repository](https://github.com/MovilesGrupo22/Flutter)
+- **Kotlin Repository:** [GitHub Repository](https://github.com/MovilesGrupo22/Kotlin-app.git)
 ---
 
 # 1. Ethics Video

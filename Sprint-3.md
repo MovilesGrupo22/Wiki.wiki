@@ -3,11 +3,10 @@
 ## Business Questions (Sprint 3)
 
 In this section we present the business questions implemented for Sprint 3.  
-Only include the **new Sprint 3 BQs** here.
+
 
 ### Flutter
 
-<!-- Repeat this block once per team member / BQ -->
 ### BQ1: Which restaurants are most frequently compared by students?
 
 #### Type

@@ -176,7 +176,7 @@ In this section we list **all the features delivered in Sprint 3**, including pr
   **Screens / components involved:** HomeScreen, HomeViewModel, SearchScreen, SearchViewModel, RestaurantDetailScreen, RestaurantRepositoryImpl  
 
 - **Favorites and reviews**  
-  **Description:** Users can save restaurants as favorites, remove them, read reviews, and create reviews that update restaurant metrics. 
+  **Description:** Users can save restaurants as favorites, remove them, read reviews, and create reviews that update restaurant metrics.     
   **Status in Sprint 3:** Improved  
   **Screens / components involved:** FavoritesScreen, FavoritesViewModel, RestaurantReviewsScreen, RestaurantReviewsViewModel, RestaurantDetailScreen, RestaurantDetailViewModel, UserRepositoryImpl, ReviewRepositoryImpl
 

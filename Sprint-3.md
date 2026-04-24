@@ -191,15 +191,30 @@ In this section we list **all the features delivered in Sprint 3**, including pr
   **Screens / components involved:** LoginScreen, LoginViewModel, RegisterScreen, RegisterViewModel, ProfileScreen, ProfileViewModel, UserRepositoryImpl
 
 #### New or extended Sprint 3 features
-- **[Feature name]**  
-  **Description:** [What was added or changed for Sprint 3]  
-  **Why it matters for Sprint 3:** [Explain relevance]  
-  **Screens / components involved:** [List screens or widgets]  
+- **Local storage with DataStore for home filter persistence**  
+  **Description:** The app now stores the last selected Home filter locally and restores it when the user opens the app again.  
+  **Why it matters for Sprint 3:** This is a concrete local storage strategy required in Sprint 3 and improves continuity of the user experience.
+  **Screens / components involved:** HomeScreen, HomeViewModel, LocalUserPreferences
 
-- **[Feature name]**  
-  **Description:** [What was added or changed for Sprint 3]  
-  **Why it matters for Sprint 3:** [Explain relevance]  
-  **Screens / components involved:** [List screens or widgets]  
+- **Caching and eventual connectivity fallback for Firestore data**  
+  **Description:** Restaurant, review, and user data now use offline/cache fallback strategies through Firestore cache and in-memory fallback. Restaurants also have a TTL-based cache in memory.
+  **Why it matters for Sprint 3:** This directly supports Sprint 3 requirements for caching and eventual connectivity by keeping the app usable when connectivity is unstable or temporarily unavailable.
+  **Screens / components involved:** RestaurantRepositoryImpl, ReviewRepositoryImpl, UserRepositoryImpl, HomeViewModel, SearchViewModel, FavoritesViewModel, RestaurantDetailViewModel
+
+- **Analytics dashboard and internal restaurant analytics**  
+  **Description:** The app now records restaurant views, favorites, and category/time-slot exploration data, and shows aggregated analytics inside the app. 
+  **Why it matters for Sprint 3:** This extends the analytics pipeline and gives stronger support for business-question analysis and sprint evolution beyond Sprint 2.
+  **Screens / components involved:** AnalyticsScreen, AnalyticsViewModel, RestaurantAnalyticsRepositoryImpl, RestaurantDetailViewModel, AnalyticsService
+
+- **Biometric login and Google Sign-In**  
+  **Description:** Authentication was extended with biometric session unlock and Google Sign-In. 
+  **Why it matters for Sprint 3:** These are meaningful functional improvements over Sprint 2 and strengthen security, usability, and real-device readiness for the oral exam.
+  **Screens / components involved:** MainActivity, BiometricAuthManager, LoginScreen, LoginViewModel, UserRepositoryImpl
+
+- **Smart restaurant comparison**  
+  **Description:** The comparison flow was extended so the app can suggest or compare restaurants using rating, open status, price, review count, favorites, and user distance. 
+  **Why it matters for Sprint 3:** This is a stronger smart feature and shows feature evolution beyond the base Sprint 2 flow.  
+  **Screens / components involved:** RestaurantComparisonScreen, RestaurantComparisonViewModel, LocationRepositoryImpl, RestaurantRepositoryImpl
 
 ---
 

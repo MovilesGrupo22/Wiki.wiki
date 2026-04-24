@@ -433,18 +433,18 @@ In this section we describe the caching strategies implemented in Sprint 3.
 
 ### Kotlin
 
-#### Cache 1: [Image cache / video cache / memory cache / disk cache / LRU / other]
-- **Cached resource:** [Write here]
-- **Why caching is needed:** [Write here]
-- **Cache type:** [Write here]
-- **Eviction or invalidation rule:** [Write here]
-- **Offline role:** [Write here]
-- **Relevant files / classes:** [Write here]
+#### Cache 1: Memory cache with TTL
+- **Cached resource:** Restaurant lists loaded from Firestore.
+- **Why caching is needed:** To avoid repeated network requests, improve response time in restaurant browsing flows, and reduce unnecessary backend access during short periods of repeated navigation.
+- **Cache type:** In-memory cache with time-based expiration.
+- **Eviction or invalidation rule:** The cache is considered valid only while it is not empty and the elapsed time is under CACHE_TTL_MS (5 minutes). After that, data is fetched again from Firestore.
+- **Offline role:** If the network is unavailable, the repository can still return previously loaded restaurant data from memory as a degraded fallback.
+- **Relevant files / classes:** RestaurantRepositoryImpl.kt
 
-#### Cache 2: [Image cache / video cache / memory cache / disk cache / LRU / other]
-- **Cached resource:** [Write here]
-- **Why caching is needed:** [Write here]
-- **Cache type:** [Write here]
-- **Eviction or invalidation rule:** [Write here]
-- **Offline role:** [Write here]
-- **Relevant files / classes:** [Write here]
+#### Cache 2: Firestore disk cache / offline cache
+- **Cached resource:** Firestore documents for restaurants, restaurant details, users, and reviews.
+- **Why caching is needed:** To support eventual connectivity, keep the app usable under unstable networks, and allow previously fetched backend data to remain available without immediate internet access.
+- **Cache type:** Local persistent disk-backed cache managed by Firebase Firestore.
+- **Eviction or invalidation rule:** Managed by Firebase Firestore persistence policies; in the app code, cache is used explicitly through Source.CACHE when online reads fail.
+- **Offline role:** This is the main offline-read mechanism for restaurant lists, restaurant detail, reviews, and user profile fallback.
+- **Relevant files / classes:** RestaurantRepositoryImpl.kt, ReviewRepositoryImpl.kt, UserRepositoryImpl.kt

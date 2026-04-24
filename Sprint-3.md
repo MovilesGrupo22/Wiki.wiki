@@ -171,7 +171,7 @@ In this section we list **all the features delivered in Sprint 3**, including pr
 
 #### Continued features included in Sprint 3
 - **Restaurant discovery and search**  
-  **Description:** Users can browse restaurants, search by name/category/description/tags, and open restaurant details from the main flows of the app. 
+  **Description:** Users can browse restaurants, search by name/category/description/tags, and open restaurant details from the main flows of the app.
   **Status in Sprint 3:** Improved
   **Screens / components involved:** HomeScreen, HomeViewModel, SearchScreen, SearchViewModel, RestaurantDetailScreen, RestaurantRepositoryImpl  
 

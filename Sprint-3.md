@@ -74,66 +74,87 @@ In this section we present the business questions implemented for Sprint 3.
 ### Kotlin
 
 <!-- Repeat this block once per team member / BQ -->
-### BQ1: [Write the question here]
+### BQ1: Which restaurants are most viewed by users?
 #### Type
-[Type]
+[Type 1]
 
 #### Tool
-[Tool]
+[Firestore]
 
 #### Rationale
-[Write rationale here]
+[Knowing which restaurant pages users open most helps operators understand interest distribution and prioritize content updates for high-traffic restaurants.]
 
 #### Data source / pipeline
-[Write data source and pipeline explanation here]
+[Each time a user opens RestaurantDetailScreen, RestaurantDetailViewModel calls trackView(), which atomically increments viewCount in restaurant_analytics/{restaurantId} using FieldValue.increment(1) + SetOptions.merge(). This is a write-only event pipeline: no server-side aggregation is needed because the counter is the aggregation.]
 
 #### Implementation
-[Write implementation here]
+[Firestore collection restaurant_analytics. getTopViewedRestaurants() queries orderBy("viewCount", DESCENDING).limit(8).]
 
 #### UI / where it is shown
-[Write UI explanation here]
+[AnalyticsScreen — "BQ1 — Most viewed pages" card with ranked horizontal bars per restaurant. Accessible from Profile → Ver Analytics.]
 
 ---
 
-### BQ2: [Write the question here]
+### BQ2: Which restaurants generate the most user interactions?
 #### Type
 [Type]
 
 #### Tool
-[Tool]
+[Firestore]
 
 #### Rationale
-[Write rationale here]
+[Views alone do not measure engagement. An interaction score (views + favorites × 2) distinguishes restaurants users merely browse from those they actively engage with, giving a richer signal for operators.]
 
 #### Data source / pipeline
-[Write data source and pipeline explanation here]
+[trackView() increments viewCount; trackFavorite() increments favoriteCount. Both write to the same restaurant_analytics/{restaurantId} document using merge semantics. The interactionScore = viewCount + favoriteCount * 2 is computed client-side at query time.]
 
 #### Implementation
-[Write implementation here]
+[getTopInteractedRestaurants() fetches all documents from restaurant_analytics, maps them to RestaurantAnalytics, sorts by interactionScore descending, and takes the top 8.]
 
 #### UI / where it is shown
-[Write UI explanation here]
+[AnalyticsScreen — "BQ2 — Most visited (interactions)" card with ranked bars.]
 
 ---
 
-### BQ3: [Write the question here]
+### BQ3: Which food categories are most explored during each time slot of the day?
 #### Type
 [Type]
 
 #### Tool
-[Tool]
+[Firestore]
 
 #### Rationale
-[Write rationale here]
+[Students at Uniandes eat and look for food at different hours. Knowing that "Bowls" is mostly explored at lunch and "Café" at breakfast lets restaurant operators adapt menus and promotions to actual student demand patterns.]
 
 #### Data source / pipeline
-[Write data source and pipeline explanation here]
+[On each RestaurantDetailScreen open, RestaurantDetailViewModel reads getCurrentTimeSlot() (maps HOUR_OF_DAY to breakfast/lunch/snack/dinner/night) and calls trackCategoryExplored(category, timeSlot), which writes to category_time_stats/{category}_{timeSlot} with FieldValue.increment(1).]
 
 #### Implementation
-[Write implementation here]
+[Firestore collection category_time_stats. getCategoryTimeSlotStats() fetches all documents and returns a flat list of CategoryTimeSlotStat(category, timeSlot, count). Grouping and sorting are done in the UI layer.]
 
 #### UI / where it is shown
-[Write UI explanation here]
+[AnalyticsScreen — "BQ3 — Categorías por franja horaria" card. Stats are grouped by time slot in chronological order (breakfast → night), with a horizontal bar per category inside each slot.]
+
+---
+
+### BQ4: What are the peak demand time slots for each type of food across the week?
+#### Type
+[Type]
+
+#### Tool
+[Firestore]
+
+#### Rationale
+[A single time slot average hides weekly patterns. Knowing that "Parrilla" peaks on Fridays at dinner is more actionable than knowing it peaks "at dinner" generically. This supports targeted weekly promotions and staffing decisions.]
+
+#### Data source / pipeline
+[On RestaurantDetailScreen open, RestaurantDetailViewModel captures both getCurrentTimeSlot() and getCurrentDayOfWeek() and calls trackCategoryPeak(category, timeSlot, dayOfWeek), writing to category_peak_stats/{category}_{timeSlot}_{dayOfWeek} with FieldValue.increment(1) + SetOptions.merge(). Document IDs follow the pattern casero_lunch_friday.]
+
+#### Implementation
+[Firestore collection category_peak_stats. getCategoryPeakStats() fetches all documents, maps to CategoryPeakStat(category, timeSlot, dayOfWeek, count). In the UI, stats are grouped by category and sorted by count descending to identify the peak combination.]
+
+#### UI / where it is shown
+[AnalyticsScreen — "BQ4 — Picos de demanda por tipo de comida" card. Per category: shows the peak day+slot in color, top 3 combinations with bars, and total visit count.]
 
 ---
 

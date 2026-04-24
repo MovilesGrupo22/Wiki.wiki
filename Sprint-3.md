@@ -386,23 +386,24 @@ In this section we describe the local storage mechanisms used in Sprint 3.
 
 ### Kotlin
 
-#### Storage mechanism 1: [SharedPreferences / Room / DataStore / files / Firebase persistence / other]
-- **What is stored:** [Write here]
-- **Why this data is stored locally:** [Write here]
-- **Persistence scope:** [Write here]
-- **How it is read:** [Write here]
-- **How it is updated:** [Write here]
-- **Related features:** [Write here]
-- **Relevant files / classes:** [Write here]
+#### Storage mechanism 1: DataStore
+- **What is stored:** The last selected Home filter, using the key last_home_filter.
+- **Why this data is stored locally:** To preserve the user’s preferred filter between app sessions and restore a more personalized Home experience.
+- **Persistence scope:** Persistent local storage on the device across app restarts, tied to the app installation.
+- **How it is read:** HomeViewModel calls localUserPreferences.getLastHomeFilter() when loading restaurants, and LocalUserPreferences reads it from the DataStore flow.
+- **How it is updated:** HomeViewModel.filterByCategory() calls localUserPreferences.saveLastHomeFilter(category) whenever the user changes the Home filter.
+- **Related features:** Home filtering, context-aware Home behavior, personalized restaurant discovery.
+- **Relevant files / classes:** LocalUserPreferences.kt, HomeViewModel.kt
 
-#### Storage mechanism 2: [SharedPreferences / Room / DataStore / files / Firebase persistence / other]
-- **What is stored:** [Write here]
-- **Why this data is stored locally:** [Write here]
-- **Persistence scope:** [Write here]
-- **How it is read:** [Write here]
-- **How it is updated:** [Write here]
-- **Related features:** [Write here]
-- **Relevant files / classes:** [Write here]
+#### Storage mechanism 2: Firebase Firestore local persistence / cache
+- **What is stored:** Cached Firestore documents for restaurants, users, and reviews, plus in-memory fallback copies such as lastKnownRestaurants, lastKnownReviewsByRestaurant, lastKnownReviewsByUser, and lastKnownUser.
+- **Why this data is stored locally:** To support eventual connectivity, allow degraded offline reads, reduce dependence on immediate network access, and keep core app flows usable when connectivity is unstable.
+- **Persistence scope:** Firestore cache persists locally on device according to Firebase persistence behavior; in-memory fallback lasts only during the current app process.
+- **How it is read:** Repositories first try network reads and, if they fail, fall back to Source.CACHE or in-memory copies.
+- **How it is updated:** The cache is refreshed automatically when Firestore reads succeed; in-memory fallback is updated after successful fetches and parsing.
+- **Related features:** Restaurant listing, restaurant detail, favorites, reviews, profile loading, eventual connectivity support.
+- **Relevant files / classes:** RestaurantRepositoryImpl.kt, ReviewRepositoryImpl.kt, UserRepositoryImpl.kt
+
 
 ---
 

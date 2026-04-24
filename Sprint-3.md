@@ -97,7 +97,7 @@ In this section we present the business questions implemented for Sprint 3.
 
 ### BQ2: Which restaurants generate the most user interactions?
 #### Type
-[Type]
+[Type 1 / Type 4]
 
 #### Tool
 [Firestore]
@@ -118,7 +118,7 @@ In this section we present the business questions implemented for Sprint 3.
 
 ### BQ3: Which food categories are most explored during each time slot of the day?
 #### Type
-[Type]
+[Type 1 / Type 2]
 
 #### Tool
 [Firestore]
@@ -139,7 +139,7 @@ In this section we present the business questions implemented for Sprint 3.
 
 ### BQ4: What are the peak demand time slots for each type of food across the week?
 #### Type
-[Type]
+[Type 1 / Type 4]
 
 #### Tool
 [Firestore]

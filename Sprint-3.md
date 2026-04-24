@@ -8,7 +8,8 @@ Only include the **new Sprint 3 BQs** here.
 ### Flutter
 
 <!-- Repeat this block once per team member / BQ -->
-### BQ1: [Write the question here]
+### BQ1: Which restaurants are most frequently compared by students?
+
 #### Type
 [Type 1 / Type 2 / Type 3 / Type 4 / Type 5]
 

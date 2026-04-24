@@ -170,15 +170,25 @@ In this section we list **all the features delivered in Sprint 3**, including pr
 ### Kotlin
 
 #### Continued features included in Sprint 3
-- **[Feature name]**  
-  **Description:** [What the feature does]  
-  **Status in Sprint 3:** [Unchanged / Improved / Extended / Bug-fixed]  
-  **Screens / components involved:** [List screens or widgets]  
+- **[Restaurant discovery and search]**  
+  **Description:** [Users can browse restaurants, search by name/category/description/tags, and open restaurant details from the main flows of the app.]  
+  **Status in Sprint 3:** [Improved]  
+  **Screens / components involved:** [HomeScreen, HomeViewModel, SearchScreen, SearchViewModel, RestaurantDetailScreen, RestaurantRepositoryImpl]  
 
-- **[Feature name]**  
-  **Description:** [What the feature does]  
-  **Status in Sprint 3:** [Unchanged / Improved / Extended / Bug-fixed]  
-  **Screens / components involved:** [List screens or widgets]  
+- **[Favorites and reviews]**  
+  **Description:** [Users can save restaurants as favorites, remove them, read reviews, and create reviews that update restaurant metrics.]  
+  **Status in Sprint 3:** [Improved]  
+  **Screens / components involved:** [FavoritesScreen, FavoritesViewModel, RestaurantReviewsScreen, RestaurantReviewsViewModel, RestaurantDetailScreen, RestaurantDetailViewModel, UserRepositoryImpl, ReviewRepositoryImpl]
+
+- **[Map-based exploration]**  
+  **Description:** [Users can view restaurants on Google Maps, open details from markers, and use location-aware exploration.]  
+  **Status in Sprint 3:** [Extended]  
+  **Screens / components involved:** [MapScreen, MapViewModel, LocationRepositoryImpl, RestaurantRepositoryImpl]  
+
+- **[Authentication and profile]**  
+  **Description:** [Users can register, sign in, sign out, and access personalized profile data such as favorites and reviews.]  
+  **Status in Sprint 3:** [Improved]  
+  **Screens / components involved:** [LoginScreen, LoginViewModel, RegisterScreen, RegisterViewModel, ProfileScreen, ProfileViewModel, UserRepositoryImpl]  
 
 #### New or extended Sprint 3 features
 - **[Feature name]**  

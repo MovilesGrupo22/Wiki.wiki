@@ -76,85 +76,85 @@ In this section we present the business questions implemented for Sprint 3.
 <!-- Repeat this block once per team member / BQ -->
 ### BQ1: Which restaurants are most viewed by users?
 #### Type
-[Type 1]
+Type 1
 
 #### Tool
-[Firestore]
+Firestore
 
 #### Rationale
-[Knowing which restaurant pages users open most helps operators understand interest distribution and prioritize content updates for high-traffic restaurants.]
+Knowing which restaurant pages users open most helps operators understand interest distribution and prioritize content updates for high-traffic restaurants.
 
 #### Data source / pipeline
-[Each time a user opens RestaurantDetailScreen, RestaurantDetailViewModel calls trackView(), which atomically increments viewCount in restaurant_analytics/{restaurantId} using FieldValue.increment(1) + SetOptions.merge(). This is a write-only event pipeline: no server-side aggregation is needed because the counter is the aggregation.]
+Each time a user opens RestaurantDetailScreen, RestaurantDetailViewModel calls trackView(), which atomically increments viewCount in restaurant_analytics/{restaurantId} using FieldValue.increment(1) + SetOptions.merge(). This is a write-only event pipeline: no server-side aggregation is needed because the counter is the aggregation.
 
 #### Implementation
-[Firestore collection restaurant_analytics. getTopViewedRestaurants() queries orderBy("viewCount", DESCENDING).limit(8).]
+Firestore collection restaurant_analytics. getTopViewedRestaurants() queries orderBy("viewCount", DESCENDING).limit(8).
 
 #### UI / where it is shown
-[AnalyticsScreen — "BQ1 — Most viewed pages" card with ranked horizontal bars per restaurant. Accessible from Profile → Ver Analytics.]
+AnalyticsScreen — "BQ1 — Most viewed pages" card with ranked horizontal bars per restaurant. Accessible from Profile → Ver Analytics.
 
 ---
 
 ### BQ2: Which restaurants generate the most user interactions?
 #### Type
-[Type 1 / Type 4]
+Type 1 / Type 4
 
 #### Tool
-[Firestore]
+Firestore
 
 #### Rationale
-[Views alone do not measure engagement. An interaction score (views + favorites × 2) distinguishes restaurants users merely browse from those they actively engage with, giving a richer signal for operators.]
+Views alone do not measure engagement. An interaction score (views + favorites × 2) distinguishes restaurants users merely browse from those they actively engage with, giving a richer signal for operators.
 
 #### Data source / pipeline
-[trackView() increments viewCount; trackFavorite() increments favoriteCount. Both write to the same restaurant_analytics/{restaurantId} document using merge semantics. The interactionScore = viewCount + favoriteCount * 2 is computed client-side at query time.]
+trackView() increments viewCount; trackFavorite() increments favoriteCount. Both write to the same restaurant_analytics/{restaurantId} document using merge semantics. The interactionScore = viewCount + favoriteCount * 2 is computed client-side at query time.
 
 #### Implementation
-[getTopInteractedRestaurants() fetches all documents from restaurant_analytics, maps them to RestaurantAnalytics, sorts by interactionScore descending, and takes the top 8.]
+getTopInteractedRestaurants() fetches all documents from restaurant_analytics, maps them to RestaurantAnalytics, sorts by interactionScore descending, and takes the top 8.
 
 #### UI / where it is shown
-[AnalyticsScreen — "BQ2 — Most visited (interactions)" card with ranked bars.]
+AnalyticsScreen — "BQ2 — Most visited (interactions)" card with ranked bars.
 
 ---
 
 ### BQ3: Which food categories are most explored during each time slot of the day?
 #### Type
-[Type 1 / Type 2]
+Type 1 / Type 2
 
 #### Tool
-[Firestore]
+Firestore
 
 #### Rationale
-[Students at Uniandes eat and look for food at different hours. Knowing that "Bowls" is mostly explored at lunch and "Café" at breakfast lets restaurant operators adapt menus and promotions to actual student demand patterns.]
+Students at Uniandes eat and look for food at different hours. Knowing that "Bowls" is mostly explored at lunch and "Café" at breakfast lets restaurant operators adapt menus and promotions to actual student demand patterns.
 
 #### Data source / pipeline
-[On each RestaurantDetailScreen open, RestaurantDetailViewModel reads getCurrentTimeSlot() (maps HOUR_OF_DAY to breakfast/lunch/snack/dinner/night) and calls trackCategoryExplored(category, timeSlot), which writes to category_time_stats/{category}_{timeSlot} with FieldValue.increment(1).]
+On each RestaurantDetailScreen open, RestaurantDetailViewModel reads getCurrentTimeSlot() (maps HOUR_OF_DAY to breakfast/lunch/snack/dinner/night) and calls trackCategoryExplored(category, timeSlot), which writes to category_time_stats/{category}_{timeSlot} with FieldValue.increment(1).
 
 #### Implementation
-[Firestore collection category_time_stats. getCategoryTimeSlotStats() fetches all documents and returns a flat list of CategoryTimeSlotStat(category, timeSlot, count). Grouping and sorting are done in the UI layer.]
+Firestore collection category_time_stats. getCategoryTimeSlotStats() fetches all documents and returns a flat list of CategoryTimeSlotStat(category, timeSlot, count). Grouping and sorting are done in the UI layer.
 
 #### UI / where it is shown
-[AnalyticsScreen — "BQ3 — Categorías por franja horaria" card. Stats are grouped by time slot in chronological order (breakfast → night), with a horizontal bar per category inside each slot.]
+AnalyticsScreen — "BQ3 — Categorías por franja horaria" card. Stats are grouped by time slot in chronological order (breakfast → night), with a horizontal bar per category inside each slot.
 
 ---
 
 ### BQ4: What are the peak demand time slots for each type of food across the week?
 #### Type
-[Type 1 / Type 4]
+Type 1 / Type 4
 
 #### Tool
-[Firestore]
+Firestore
 
 #### Rationale
-[A single time slot average hides weekly patterns. Knowing that "Parrilla" peaks on Fridays at dinner is more actionable than knowing it peaks "at dinner" generically. This supports targeted weekly promotions and staffing decisions.]
+A single time slot average hides weekly patterns. Knowing that "Parrilla" peaks on Fridays at dinner is more actionable than knowing it peaks "at dinner" generically. This supports targeted weekly promotions and staffing decisions.
 
 #### Data source / pipeline
-[On RestaurantDetailScreen open, RestaurantDetailViewModel captures both getCurrentTimeSlot() and getCurrentDayOfWeek() and calls trackCategoryPeak(category, timeSlot, dayOfWeek), writing to category_peak_stats/{category}_{timeSlot}_{dayOfWeek} with FieldValue.increment(1) + SetOptions.merge(). Document IDs follow the pattern casero_lunch_friday.]
+On RestaurantDetailScreen open, RestaurantDetailViewModel captures both getCurrentTimeSlot() and getCurrentDayOfWeek() and calls trackCategoryPeak(category, timeSlot, dayOfWeek), writing to category_peak_stats/{category}_{timeSlot}_{dayOfWeek} with FieldValue.increment(1) + SetOptions.merge(). Document IDs follow the pattern casero_lunch_friday.
 
 #### Implementation
-[Firestore collection category_peak_stats. getCategoryPeakStats() fetches all documents, maps to CategoryPeakStat(category, timeSlot, dayOfWeek, count). In the UI, stats are grouped by category and sorted by count descending to identify the peak combination.]
+Firestore collection category_peak_stats. getCategoryPeakStats() fetches all documents, maps to CategoryPeakStat(category, timeSlot, dayOfWeek, count). In the UI, stats are grouped by category and sorted by count descending to identify the peak combination.
 
 #### UI / where it is shown
-[AnalyticsScreen — "BQ4 — Picos de demanda por tipo de comida" card. Per category: shows the peak day+slot in color, top 3 combinations with bars, and total visit count.]
+AnalyticsScreen — "BQ4 — Picos de demanda por tipo de comida" card. Per category: shows the peak day+slot in color, top 3 combinations with bars, and total visit count.
 
 ---
 
@@ -291,47 +291,47 @@ In this section we describe the eventual connectivity scenarios handled in Sprin
 
 ### Kotlin
 
-#### EC Scenario 1: [Feature / flow name]
+#### EC Scenario 1: Restaurant listing and detail
 | Category | Description |
 |---|---|
-| **Feature / flow** | [Write here] |
-| **Event description** | [Write here] |
-| **Connectivity issue** | [Write here] |
-| **System response** | [Write here] |
-| **Offline behavior** | [Write here] |
-| **Recovery behavior** | [Write here] |
-| **Possible antipatterns avoided** | [Write here] |
-| **Caching + retrieval strategy** | [Write here] |
-| **Storage type** | [Write here] |
-| **Stored data type** | [Write here] |
+| **Feature / flow** | Restaurant browsing and detail view |
+| **Event description** | User opens the app or navigates to Home/Map/Detail with no internet or intermittent connectivity |
+| **Connectivity issue** | Network unavailable, Firestore request times out |
+| **System response** | Repository catches the exception and falls back to Source.CACHE (Firestore disk cache), then to lastKnownRestaurants in memory |
+| **Offline behavior** | Previously fetched restaurants remain visible; restaurant detail shows cached data |
+| **Recovery behavior** | Next successful fetch updates cachedRestaurants and lastKnownRestaurants; TTL cache is invalidated after 5 minutes forcing a fresh fetch when connectivity returns |
+| **Possible antipatterns avoided** | No crash on network failure; no empty screen; no blocking UI thread on network wait |
+| **Caching + retrieval strategy** | Network-first with disk-cache fallback, then memory fallback |
+| **Storage type** | Firestore local persistence (disk) + in-memory list |
+| **Stored data type** | Firestore documents (restaurant objects) + List<Restaurant> in memory |
 
-#### EC Scenario 2: [Feature / flow name]
+#### EC Scenario 2: User profile and favorites
 | Category | Description |
 |---|---|
-| **Feature / flow** | [Write here] |
-| **Event description** | [Write here] |
-| **Connectivity issue** | [Write here] |
-| **System response** | [Write here] |
-| **Offline behavior** | [Write here] |
-| **Recovery behavior** | [Write here] |
-| **Possible antipatterns avoided** | [Write here] |
-| **Caching + retrieval strategy** | [Write here] |
-| **Storage type** | [Write here] |
-| **Stored data type** | [Write here] |
+| **Feature / flow** | Profile loading, adding/removing favorites |
+| **Event description** | User opens profile or toggles a favorite while connectivity is lost |
+| **Connectivity issue** | Firestore write or read fails due to no network |
+| **System response** | UserRepositoryImpl falls back to lastKnownUser for profile reads. Favorite writes are attempted and silently fail if offline (operation not queued) |
+| **Offline behavior** | Profile data remains visible using the last known user snapshot |
+| **Recovery behavior** | Next successful getCurrentUser() call refreshes the user state from Firestore |
+| **Possible antipatterns avoided** | No empty profile screen; no uncaught exception surfaced to user |
+| **Caching + retrieval strategy** | Memory-first fallback for reads; best-effort write for favorites |
+| **Storage type** | In-memory (MutableStateFlow<User?>) |
+| **Stored data type** | User object |
 
-#### EC Scenario 3: [Feature / flow name]
+#### EC Scenario 3: Reviews
 | Category | Description |
 |---|---|
-| **Feature / flow** | [Write here] |
-| **Event description** | [Write here] |
-| **Connectivity issue** | [Write here] |
-| **System response** | [Write here] |
-| **Offline behavior** | [Write here] |
-| **Recovery behavior** | [Write here] |
-| **Possible antipatterns avoided** | [Write here] |
-| **Caching + retrieval strategy** | [Write here] |
-| **Storage type** | [Write here] |
-| **Stored data type** | [Write here] |
+| **Feature / flow** | Reading and writing reviews |
+| **Event description** | User opens a restaurant's reviews screen or submits a review with no connectivity |
+| **Connectivity issue** | Firestore read/write fails due to no network |
+| **System response** | ReviewRepositoryImpl falls back to lastKnownReviewsByRestaurant for reads; write attempts return a failure result which the ViewModel surfaces as an error message |
+| **Offline behavior** | Previously loaded reviews remain visible |
+| **Recovery behavior** | Next successful fetch updates lastKnownReviewsByRestaurant |
+| **Possible antipatterns avoided** | No blank review list; write failure is reported to the user rather than silently lost |
+| **Caching + retrieval strategy** | Memory fallback for reads; optimistic UI not applied (write must succeed to confirm) |
+| **Storage type** | In-memory map Map<String, List<Review>> |
+| **Stored data type** | List<Review> per restaurantId |
 
 ---
 
@@ -361,21 +361,21 @@ In this section we describe the concurrency or multithreading strategies impleme
 
 ### Kotlin
 
-#### Strategy 1: [Coroutine / Dispatcher / nested coroutines / Task / etc.]
-- **Where it is used:** [Feature, service, repository, or screen]
-- **What problem it solves:** [Why this strategy was needed]
-- **Implementation summary:** [Short explanation of how it works]
-- **UI / main thread impact:** [How it keeps the UI responsive]
-- **Relevant files / classes:** [List files]
-- **Why this strategy is appropriate in Kotlin:** [Technical justification]
+#### Strategy 1:  Coroutines con viewModelScope.launch y Dispatchers.IO implícito vía await()
+- **Where it is used:** All repository calls from ViewModels: HomeViewModel, RestaurantDetailViewModel, FavoritesViewModel, AnalyticsViewModel
+- **What problem it solves:** Firestore network I/O cannot run on the main thread. Without this, the UI thread would block during any Firestore read/write and cause ANR.
+- **Implementation summary:** Each ViewModel launches coroutines with viewModelScope.launch { ... }. Inside, suspend functions call .await() on Firestore Task objects (provided by kotlinx-coroutines-play-services), which suspends the coroutine without blocking the thread.
+- **UI / main thread impact:** The UI thread is never blocked. _uiState is updated only after the coroutine resumes, which is safe to do from any thread because StateFlow is thread-safe.
+- **Relevant files / classes:** HomeViewModel.kt, RestaurantDetailViewModel.kt, FavoritesViewModel.kt, AnalyticsViewModel.kt, all *RepositoryImpl.kt
+- **Why this strategy is appropriate in Kotlin:** Kotlin coroutines are the idiomatic concurrency model for Android. viewModelScope ties the coroutine lifetime to the ViewModel, so all pending work is cancelled automatically when the screen is left.
 
-#### Strategy 2: [Coroutine / Dispatcher / nested coroutines / Task / etc.]
-- **Where it is used:** [Write here]
-- **What problem it solves:** [Write here]
-- **Implementation summary:** [Write here]
-- **UI / main thread impact:** [Write here]
-- **Relevant files / classes:** [Write here]
-- **Why this strategy is appropriate in Kotlin:** [Write here]
+#### Strategy 2: Parallel async queries con async / await en AnalyticsViewModel
+- **Where it is used:** AnalyticsViewModel.loadData()
+- **What problem it solves:** Loading BQ1, BQ2, BQ3, and BQ4 sequentially would take 4× the round-trip time. All four queries are independent, so they can run in parallel.
+- **Implementation summary:** viewModelScope.launch starts 4 async { } blocks simultaneously. Each async block starts a separate coroutine that calls a repository method. All four are then awaited with .await() before building the final AnalyticsUiState.
+- **UI / main thread impact:** Total load time is bounded by the slowest single query instead of the sum of all four. The loading spinner is shown until all four complete.
+- **Relevant files / classes:** AnalyticsViewModel.kt, RestaurantAnalyticsRepositoryImpl.kt
+- **Why this strategy is appropriate in Kotlin:** async/await inside a coroutineScope provides structured concurrency: if one query throws, the others are cancelled, avoiding partial state updates.
 
 ---
 

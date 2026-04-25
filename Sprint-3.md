@@ -343,7 +343,7 @@ In this section we describe the concurrency or multithreading strategies impleme
 #### Strategy 1:  Coroutines con viewModelScope.launch y Dispatchers.IO implícito vía await()
 - **Where it is used:** All repository calls from ViewModels: HomeViewModel, RestaurantDetailViewModel, FavoritesViewModel, AnalyticsViewModel
 - **What problem it solves:** Firestore network I/O cannot run on the main thread. Without this, the UI thread would block during any Firestore read/write and cause ANR.
-- **Implementation summary:** Each ViewModel launches coroutines with viewModelScope.launch { ... }. Inside, suspend functions call .await() on Firestore Task objects (provided by kotlinx-coroutines-play-services), which suspends the coroutine without blocking the thread.
+- **Implementation summary:** Each ViewModel launches coroutines with viewModelScope.launch. Inside, suspend functions call .await() on Firestore Task objects (provided by kotlinx-coroutines-play-services), which suspends the coroutine without blocking the thread.
 - **UI / main thread impact:** The UI thread is never blocked. _uiState is updated only after the coroutine resumes, which is safe to do from any thread because StateFlow is thread-safe.
 - **Relevant files / classes:** HomeViewModel.kt, RestaurantDetailViewModel.kt, FavoritesViewModel.kt, AnalyticsViewModel.kt, all *RepositoryImpl.kt
 - **Why this strategy is appropriate in Kotlin:** Kotlin coroutines are the idiomatic concurrency model for Android. viewModelScope ties the coroutine lifetime to the ViewModel, so all pending work is cancelled automatically when the screen is left.
@@ -351,7 +351,7 @@ In this section we describe the concurrency or multithreading strategies impleme
 #### Strategy 2: Parallel async queries con async / await en AnalyticsViewModel
 - **Where it is used:** AnalyticsViewModel.loadData()
 - **What problem it solves:** Loading BQ1, BQ2, BQ3, and BQ4 sequentially would take 4× the round-trip time. All four queries are independent, so they can run in parallel.
-- **Implementation summary:** viewModelScope.launch starts 4 async { } blocks simultaneously. Each async block starts a separate coroutine that calls a repository method. All four are then awaited with .await() before building the final AnalyticsUiState.
+- **Implementation summary:** viewModelScope.launch starts 4 async blocks simultaneously. Each async block starts a separate coroutine that calls a repository method. All four are then awaited with .await() before building the final AnalyticsUiState.
 - **UI / main thread impact:** Total load time is bounded by the slowest single query instead of the sum of all four. The loading spinner is shown until all four complete.
 - **Relevant files / classes:** AnalyticsViewModel.kt, RestaurantAnalyticsRepositoryImpl.kt
 - **Why this strategy is appropriate in Kotlin:** async/await inside a coroutineScope provides structured concurrency: if one query throws, the others are cancelled, avoiding partial state updates.

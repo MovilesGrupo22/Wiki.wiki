@@ -28,6 +28,8 @@ The data comes from the `compare_used` event logged in Firebase Analytics every 
 
 ## UI / where it is shown
 Displayed in the Looker Studio dashboard through a horizontal bar chart showing `restaurant_name` vs `times_compared` ordered descending, and a supporting table with the exact counts per restaurant.
+<img width="1018" height="645" alt="image" src="https://github.com/user-attachments/assets/1d4a089a-8a69-4d3a-8ae8-ca855d17e640" />
+
 
 ---
 

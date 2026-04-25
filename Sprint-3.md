@@ -1,5 +1,9 @@
 # Sprint 3 Deliverable
 
+# Ethics Video
+
+YouTube link: [Sprint 3 ethics video](https://www.youtube.com/watch?v=D5DFimvHmmU)
+
 ## Business Questions (Sprint 3)
 
 In this section we present the business questions implemented for Sprint 3.  

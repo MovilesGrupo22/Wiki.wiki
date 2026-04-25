@@ -165,30 +165,8 @@ This integration ensures that insights are not only visualized externally but ca
 
 ---
 
-### BQ3: [Write the question here]
-#### Type
-[Type]
-
-#### Tool
-[Tool]
-
-#### Rationale
-[Write rationale here]
-
-#### Data source / pipeline
-[Write data source and pipeline explanation here]
-
-#### Implementation
-[Write implementation here]
-
-#### UI / where it is shown
-[Write UI explanation here]
-
----
-
 ### Kotlin
 
-<!-- Repeat this block once per team member / BQ -->
 ### BQ1: How often is the compare two places feature used before a final restaurant selection?
 #### Type
 Type 1 / Type 3
@@ -457,20 +435,6 @@ In this section we describe the eventual connectivity scenarios handled in Sprin
 | Storage type | Local SDK-managed temporary storage |
 | Stored data type | Analytics events (restaurant_view with parameters) |
 
-#### EC Scenario 3: [Feature / flow name]
-| Category | Description |
-|---|---|
-| **Feature / flow** | [Write here] |
-| **Event description** | [Write here] |
-| **Connectivity issue** | [Write here] |
-| **System response** | [Write here] |
-| **Offline behavior** | [Write here] |
-| **Recovery behavior** | [Write here] |
-| **Possible antipatterns avoided** | [Write here] |
-| **Caching + retrieval strategy** | [Write here] |
-| **Storage type** | [Write here] |
-| **Stored data type** | [Write here] |
-
 ---
 
 ### Kotlin
@@ -524,14 +488,6 @@ In this section we describe the eventual connectivity scenarios handled in Sprin
 In this section we describe the concurrency or multithreading strategies implemented in Sprint 3.
 
 ### Flutter
-
-#### Strategy 1: [Future / async-await / handler / Stream / Isolate]
-- **Where it is used:** [Feature, service, repository, or screen]
-- **What problem it solves:** [Why this strategy was needed]
-- **Implementation summary:** [Short explanation of how it works]
-- **Main thread / UI impact:** [How it keeps the UI responsive]
-- **Relevant files / classes:** [List files]
-- **Why this strategy is appropriate in Flutter:** [Technical justification]
 
 #### Strategy 1: Stream + StreamSubscription
 
@@ -596,16 +552,6 @@ In this section we describe the concurrency or multithreading strategies impleme
 In this section we describe the local storage mechanisms used in Sprint 3.
 
 ### Flutter
-
-#### Storage mechanism 1: [SharedPreferences / Hive / files / Firestore persistence / other]
-- **What is stored:** [Profile snapshot / filters / pending actions / cached entities / etc.]
-- **Why this data is stored locally:** [Reason]
-- **Persistence scope:** [Session only / app restart / long-term]
-- **How it is read:** [Read flow]
-- **How it is updated:** [Write/update flow]
-- **Related features:** [Features that depend on it]
-- **Relevant files / classes:** [List files]
-
 #### Storage mechanism 1: SharedPreferences
 
 - **What is stored:** Active filter state — selected category (`String`), open-only flag (`bool`), top-rated flag (`bool`), and selected price range (`String`).
@@ -668,15 +614,6 @@ This mechanism complements SQLite and SharedPreferences by ensuring that analyti
 In this section we describe the caching strategies implemented in Sprint 3.
 
 ### Flutter
-
-#### Cache 1: [Image cache / in-memory cache / LRU / query cache / map tiles / etc.]
-- **Cached resource:** [What is cached]
-- **Why caching is needed:** [Reason]
-- **Cache type:** [Memory / disk / LRU / library-based / other]
-- **Eviction or invalidation rule:** [When the cache is cleared or refreshed]
-- **Offline role:** [How cache supports offline behavior]
-- **Relevant files / classes:** [List files]
-
 #### Cache 1: LRU In-memory Cache — Restaurant Objects
 
 - **Cached resource:** Individual `Restaurant` objects, keyed by restaurant ID.

@@ -74,24 +74,24 @@ In this section we present the business questions implemented for Sprint 3.
 ### Kotlin
 
 <!-- Repeat this block once per team member / BQ -->
-### BQ1: Which restaurants generate the most user interactions?
+### BQ1: How often is the compare two places feature used before a final restaurant selection?
 #### Type
-Type 1 / Type 4
+Type 1 / Type 3
 
 #### Tool
 Firestore
 
 #### Rationale
-Views alone do not measure engagement. An interaction score (views + favorites × 2) distinguishes restaurants users merely browse from those they actively engage with, giving a richer signal for operators.
+The comparison feature is one of the more complex interactions in the app. Understanding how frequently users engage with it before committing to a restaurant reveals whether it genuinely influences decision-making or goes largely unused. This justifies continued investment in the feature and informs whether the comparison flow needs to be simplified or made more prominent in the navigation.
 
 #### Data source / pipeline
-trackView() increments viewCount; trackFavorite() increments favoriteCount. Both write to the same restaurant_analytics/{restaurantId} document using merge semantics. The interactionScore = viewCount + favoriteCount * 2 is computed client-side at query time.
+The app records an event each time a user opens the comparison screen and each time a comparison between two restaurants is completed. Separately, restaurant detail views are already tracked as part of the analytics pipeline. By correlating comparison events with subsequent restaurant selections, the data reflects how often the feature is part of the user's decision process before landing on a specific restaurant.
 
 #### Implementation
-getTopInteractedRestaurants() fetches all documents from restaurant_analytics, maps them to RestaurantAnalytics, sorts by interactionScore descending, and takes the top 8.
+Comparison usage events are stored in Firestore, accumulating a count of how many times the feature has been used. This count is surfaced alongside the existing restaurant analytics to give context on feature adoption relative to overall restaurant exploration activity.
 
 #### UI / where it is shown
-AnalyticsScreen — "BQ2 — Most visited (interactions)" card with ranked bars.
+Shown in the Analytics screen as part of the feature usage section. Displays the total number of comparisons performed and contextualizes it against total restaurant detail views, giving a sense of what proportion of restaurant selections were preceded by a comparison.
 
 ---
 
@@ -103,16 +103,16 @@ Type 1 / Type 2
 Firestore
 
 #### Rationale
-Students at Uniandes eat and look for food at different hours. Knowing that "Bowls" is mostly explored at lunch and "Café" at breakfast lets restaurant operators adapt menus and promotions to actual student demand patterns.
+Students at Uniandes look for food at very different times of day depending on their schedule. Understanding that certain food types are mostly explored at breakfast and others at dinner reflects real demand patterns. This insight can drive UX improvements such as surfacing relevant categories at the right time of day in the app's home screen.
 
 #### Data source / pipeline
-On each RestaurantDetailScreen open, RestaurantDetailViewModel reads getCurrentTimeSlot() (maps HOUR_OF_DAY to breakfast/lunch/snack/dinner/night) and calls trackCategoryExplored(category, timeSlot), which writes to category_time_stats/{category}_{timeSlot} with FieldValue.increment(1).
+When a user opens a restaurant detail, the app captures the food category of that restaurant and determines the current time slot (breakfast, lunch, snack, dinner, or night) based on the device's local time. This combination — category and time slot — is recorded as an event in Firestore, incrementing a counter for that specific pair. Over time, the collection accumulates a frequency map of which categories are explored at each hour range.
 
 #### Implementation
-Firestore collection category_time_stats. getCategoryTimeSlotStats() fetches all documents and returns a flat list of CategoryTimeSlotStat(category, timeSlot, count). Grouping and sorting are done in the UI layer.
+A dedicated Firestore collection stores one document per category-and-time-slot combination. Each document holds the category name, the time slot label, and the exploration count. To answer the question, all documents are retrieved and grouped by time slot, then sorted by count within each group.
 
 #### UI / where it is shown
-AnalyticsScreen — "BQ3 — Categorías por franja horaria" card. Stats are grouped by time slot in chronological order (breakfast → night), with a horizontal bar per category inside each slot.
+Shown in the Analytics screen as a grouped card. Each time slot is displayed as a section with horizontal bars for each food category explored during that period, ordered from most to least explored.
 
 ---
 
@@ -124,16 +124,16 @@ Type 1 / Type 4
 Firestore
 
 #### Rationale
-A single time slot average hides weekly patterns. Knowing that "Parrilla" peaks on Fridays at dinner is more actionable than knowing it peaks "at dinner" generically. This supports targeted weekly promotions and staffing decisions.
+Knowing that a food category is popular at lunch is useful, but knowing it peaks specifically on Fridays at lunch is actionable. Weekly patterns reveal structural behaviors tied to the university schedule — for example, students may seek comfort food on Mondays or opt for lighter options mid-week. This cross-dimensional insight allows restaurants to make staffing, menu, and promotion decisions aligned with real weekly demand.
 
 #### Data source / pipeline
-On RestaurantDetailScreen open, RestaurantDetailViewModel captures both getCurrentTimeSlot() and getCurrentDayOfWeek() and calls trackCategoryPeak(category, timeSlot, dayOfWeek), writing to category_peak_stats/{category}_{timeSlot}_{dayOfWeek} with FieldValue.increment(1) + SetOptions.merge(). Document IDs follow the pattern casero_lunch_friday.
+Every time a user opens a restaurant detail, the app records three dimensions simultaneously: the food category, the current time slot, and the current day of the week. This three-part combination is stored as a counter in Firestore, building a demand frequency map across all category-slot-day combinations over time.
 
 #### Implementation
-Firestore collection category_peak_stats. getCategoryPeakStats() fetches all documents, maps to CategoryPeakStat(category, timeSlot, dayOfWeek, count). In the UI, stats are grouped by category and sorted by count descending to identify the peak combination.
+A dedicated Firestore collection stores one document per unique combination of food category, time slot, and day of the week. Each document accumulates a count of how many times users explored that category at that moment. To answer the question, all documents are grouped by category and the top combinations by count are identified, revealing the peak day and slot per food type.
 
 #### UI / where it is shown
-AnalyticsScreen — "BQ4 — Picos de demanda por tipo de comida" card. Per category: shows the peak day+slot in color, top 3 combinations with bars, and total visit count.
+Shown in the Analytics screen as the last card. For each food category, the card highlights the single peak combination (day + time slot) and shows the top three most frequent combinations with proportional bars and their counts, along with a total visits figure for the category.
 
 ---
 

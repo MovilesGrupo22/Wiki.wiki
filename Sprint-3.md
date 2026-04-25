@@ -150,27 +150,67 @@ In this section we list **all the features delivered in Sprint 3**, including pr
 
 ### Flutter
 
-#### Continued features included in Sprint 3
-- **[Feature name]**  
-  **Description:** [What the feature does]  
-  **Status in Sprint 3:** [Unchanged / Improved / Extended / Bug-fixed]  
-  **Screens / components involved:** [List screens or widgets]  
+- **Restaurant list with filters**
+  **Description:** Displays all restaurants fetched from Firestore. Supports filtering by category, price range, "open only", and top-rated toggle.
+  **Status in Sprint 3:** Extended — filters are now persisted across sessions via SharedPreferences and applied in a background isolate.
+  **Screens / components involved:** `HomeScreen`, `PreferencesService`, `RestaurantFilterIsolate`
 
-- **[Feature name]**  
-  **Description:** [What the feature does]  
-  **Status in Sprint 3:** [Unchanged / Improved / Extended / Bug-fixed]  
-  **Screens / components involved:** [List screens or widgets]  
+- **Trending restaurants carousel**
+  **Description:** Horizontal carousel showing the top-rated restaurants at the top of the home screen.
+  **Status in Sprint 3:** Unchanged — still fetches from Firestore; benefits from the new LRU cache layer.
+  **Screens / components involved:** `HomeScreen`, `RestaurantService`
+
+- **Restaurant detail view**
+  **Description:** Shows full restaurant information: name, address, category, rating, price range, tags, and a link to reviews.
+  **Status in Sprint 3:** Extended — now falls back to SQLite when Firestore is unreachable; shows an `OfflineProtectedNotice` when data is served from local storage.
+  **Screens / components involved:** `RestaurantDetailScreen`, `LocalDatabaseService`
+
+- **Add / remove favorites**
+  **Description:** User can mark or unmark a restaurant as a favorite using a heart toggle. State is persisted in Firestore.
+  **Status in Sprint 3:** Extended — every toggle is now mirrored to the local SQLite `user_favorites` table so favorites are available offline.
+  **Screens / components involved:** `FavoritesScreen`, `RestaurantDetailScreen`, `UserService`, `LocalDatabaseService`
+
+- **Favorites screen**
+  **Description:** Lists all restaurants the user has marked as favorites, pulled from Firestore.
+  **Status in Sprint 3:** Extended — reads from SQLite when offline; blocks write operations offline with a SnackBar notice.
+  **Screens / components involved:** `FavoritesScreen`, `LocalDatabaseService`, `ConnectivityService`
 
 #### New or extended Sprint 3 features
-- **[Feature name]**  
-  **Description:** [What was added or changed for Sprint 3]  
-  **Why it matters for Sprint 3:** [Explain relevance]  
-  **Screens / components involved:** [List screens or widgets]  
 
-- **[Feature name]**  
-  **Description:** [What was added or changed for Sprint 3]  
-  **Why it matters for Sprint 3:** [Explain relevance]  
-  **Screens / components involved:** [List screens or widgets]  
+- **Generic LRU in-memory cache**
+  **Description:** A pure-Dart `LruCache<K, V>` backed by `LinkedHashMap`, with configurable capacity. Used by `RestaurantService` (30 slots) and `UserService` (10 slots) to serve repeated reads without hitting Firestore.
+  **Why it matters for Sprint 3:** Implements the caching requirement; reduces Firestore reads on navigation by keeping recently accessed objects in O(1) memory.
+  **Screens / components involved:** `lib/data/services/lru_cache.dart`, `RestaurantService`, `UserService`
+
+- **Disk image cache**
+  **Description:** `CachedNetworkImage` widget downloads each restaurant image once, saves it to disk, and serves subsequent renders from the local cache — no repeated network requests.
+  **Why it matters for Sprint 3:** Implements the caching requirement for images; images remain visible even when the device goes offline after the first load.
+  **Screens / components involved:** `lib/shared/widgets/restaurant_card.dart`
+
+- **Filter state persistence (SharedPreferences)**
+  **Description:** `PreferencesService` singleton saves the user's active filters (category, open-only, top-rated, price range) as key-value pairs. They are restored on the next app launch before the first Firestore emission.
+  **Why it matters for Sprint 3:** Implements the local storage requirement; improves UX by not forcing the user to re-select their preferences every session.
+  **Screens / components involved:** `lib/data/services/preferences_service.dart`, `HomeScreen`
+
+- **SQLite local database**
+  **Description:** `LocalDatabaseService` singleton (sqflite) with two tables: `restaurants` (full catalog snapshot) and `user_favorites` (per-user favorite IDs). Written on every Firestore emission; read when offline.
+  **Why it matters for Sprint 3:** Implements both the local storage and eventual connectivity requirements; enables full offline browsing without Firestore.
+  **Screens / components involved:** `lib/data/services/local_database_service.dart`, `HomeScreen`, `FavoritesScreen`, `RestaurantDetailScreen`
+
+- **Reactive connectivity service**
+  **Description:** `ConnectivityService` singleton wraps `connectivity_plus` and exposes a `Stream<bool>` (true = online) and a one-shot `Future<bool>`. Each screen subscribes to the stream and switches its data source accordingly.
+  **Why it matters for Sprint 3:** Implements the eventual connectivity requirement; changes are detected in real time without polling.
+  **Screens / components involved:** `lib/data/services/connectivity_service.dart`, all protected screens
+
+- **Offline banner and offline notice widgets**
+  **Description:** `OfflineBanner` — full-width amber banner shown at the top of `HomeScreen` while offline. `OfflineProtectedNotice` — inline card shown inside `FavoritesScreen` and `RestaurantDetailScreen` only when data is served from SQLite.
+  **Why it matters for Sprint 3:** Fulfills the UX requirement of informing the user they are viewing cached data, without blocking navigation.
+  **Screens / components involved:** `lib/shared/widgets/offline_banner.dart`, `lib/shared/widgets/offline_protected_notice.dart`
+
+- **Background isolate for filter processing**
+  **Description:** `RestaurantFilterIsolate` uses `compute()` to run the filter logic (category, price, open, top-rated) on a separate Dart isolate, keeping the main thread free during every filter change and every Firestore emission.
+  **Why it matters for Sprint 3:** Implements the multi-threading requirement; prevents frame drops when filtering large restaurant lists.
+  **Screens / components involved:** `lib/data/services/restaurant_filter_isolate.dart`, `HomeScreen`
 
 ---
 

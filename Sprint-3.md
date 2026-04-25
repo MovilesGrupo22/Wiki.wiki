@@ -74,28 +74,7 @@ In this section we present the business questions implemented for Sprint 3.
 ### Kotlin
 
 <!-- Repeat this block once per team member / BQ -->
-### BQ1: Which restaurants are most viewed by users?
-#### Type
-Type 1
-
-#### Tool
-Firestore
-
-#### Rationale
-Knowing which restaurant pages users open most helps operators understand interest distribution and prioritize content updates for high-traffic restaurants.
-
-#### Data source / pipeline
-Each time a user opens RestaurantDetailScreen, RestaurantDetailViewModel calls trackView(), which atomically increments viewCount in restaurant_analytics/{restaurantId} using FieldValue.increment(1) + SetOptions.merge(). This is a write-only event pipeline: no server-side aggregation is needed because the counter is the aggregation.
-
-#### Implementation
-Firestore collection restaurant_analytics. getTopViewedRestaurants() queries orderBy("viewCount", DESCENDING).limit(8).
-
-#### UI / where it is shown
-AnalyticsScreen — "BQ1 — Most viewed pages" card with ranked horizontal bars per restaurant. Accessible from Profile → Ver Analytics.
-
----
-
-### BQ2: Which restaurants generate the most user interactions?
+### BQ1: Which restaurants generate the most user interactions?
 #### Type
 Type 1 / Type 4
 
@@ -116,7 +95,7 @@ AnalyticsScreen — "BQ2 — Most visited (interactions)" card with ranked bars.
 
 ---
 
-### BQ3: Which food categories are most explored during each time slot of the day?
+### BQ2: Which food categories are most explored during each time slot of the day?
 #### Type
 Type 1 / Type 2
 
@@ -137,7 +116,7 @@ AnalyticsScreen — "BQ3 — Categorías por franja horaria" card. Stats are gro
 
 ---
 
-### BQ4: What are the peak demand time slots for each type of food across the week?
+### BQ3: What are the peak demand time slots for each type of food across the week?
 #### Type
 Type 1 / Type 4
 

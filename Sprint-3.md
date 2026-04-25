@@ -48,24 +48,120 @@ Displayed in the Looker Studio dashboard through a horizontal bar chart showing 
 
 ---
 
-### BQ2: [Write the question here]
+### BQ2: What are the peak demand time slots for each type of food across the week?
+
 #### Type
-[Type]
+Type 4 (Data-driven analytics using events)
 
 #### Tool
-[Tool]
+Firebase Analytics + Firestore + BigQuery + Looker Studio
 
 #### Rationale
-[Write rationale here]
+This business question aims to identify patterns in user behavior related to restaurant browsing and demand over time. By understanding peak demand time slots for different food categories (e.g., fast food, coffee, healthy food), the application can optimize recommendations, improve user experience, and support better decision-making for both users and vendors.
+
+This insight is particularly useful for:
+- Highlighting trending food categories at specific times
+- Improving search and filtering relevance
+- Supporting future smart features such as time-based recommendations
 
 #### Data source / pipeline
-[Write data source and pipeline explanation here]
+The data pipeline follows a multi-stage architecture:
+
+1. **Event Generation (Flutter App)**
+   - Events such as `restaurant_view` are triggered when users interact with restaurant content.
+   - Each event includes metadata such as:
+     - category
+     - timestamp
+     - restaurant_id
+
+2. **Firebase Analytics**
+   - Collects raw user interaction events from the mobile app.
+   - Ensures real-time tracking of user behavior.
+
+3. **Firestore (Processed Layer)**
+   - Custom logic processes events and aggregates them into structured documents.
+   - Data is stored in collections such as:
+     - `food_demand_events`
+     - `food_demand_time_slots`
+   - Each document includes:
+     - category
+     - day_of_week
+     - time_slot
+     - total_demand_events
+
+4. **BigQuery**
+   - Firestore data is exported using the Firestore → BigQuery extension.
+   - Enables querying large-scale aggregated data.
+   - Used as the main analytical layer.
+
+5. **Looker Studio**
+   - Connects directly to BigQuery.
+   - Used to visualize demand patterns through dashboards.
 
 #### Implementation
-[Write implementation here]
+The implementation consists of three main components:
+
+1. **Event Logging in Flutter**
+   - When a user views a restaurant, an analytics event is triggered:
+     ```dart
+     analytics.logEvent(
+       name: 'restaurant_view',
+       parameters: {
+         'restaurant_id': restaurant.id,
+         'category': restaurant.category,
+       },
+     );
+     ```
+
+2. **Time Slot Classification**
+   - Based on the device timestamp, each event is categorized into time slots such as:
+     - Morning (06:00–12:00)
+     - Afternoon (12:00–18:00)
+     - Evening (18:00–22:00)
+     - Night (22:00–06:00)
+
+   - Additionally, the system extracts:
+     - Day of week
+     - Numeric weekday value
+
+3. **Firestore Aggregation**
+   - Events are processed and stored in documents like:
+     ```
+     friday_2200-0600_night_americana
+     ```
+   - Each document updates:
+     - total_demand_events (incremented per event)
+
+4. **BigQuery Integration**
+   - Firestore data is exported automatically via extension.
+   - Tables such as:
+     - `firestore_export.posts_raw_latest`
+   - These are queried to build analytical views.
+
+5. **Looker Dashboard**
+   - Visualizations include:
+     - Peak demand per category
+     - Demand by time slot
+     - Demand by weekday
 
 #### UI / where it is shown
-[Write UI explanation here]
+The results of this business question are presented in the analytics dashboard:
+
+- **Looker Studio Dashboard**
+  - Displays:
+    - Peak demand time slots per food category
+    - Weekly patterns of usage
+    - Comparative demand across categories
+
+- **Potential in-app usage (future work)**
+  - This data can be used to:
+    - Show "Trending now" sections
+    - Recommend restaurants based on current time
+    - Highlight popular categories dynamically
+
+<img width="1018" height="645" alt="image" src="https://github.com/user-attachments/assets/1d4a089a-8a69-4d3a-8ae8-ca855d17e640" />
+
+This integration ensures that insights are not only visualized externally but can also enhance the in-app user experience.
 
 ---
 

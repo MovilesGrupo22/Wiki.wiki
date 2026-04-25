@@ -12,20 +12,22 @@ In this section we present the business questions implemented for Sprint 3.
 #### Type
 [Type 1 / Type 2 / Type 3 / Type 4 / Type 5]
 
-#### Tool
-[Firebase Analytics / Firestore / BigQuery / Dashboard / Other]
+## Tool
+Firebase Analytics / BigQuery / Dashboard
 
-#### Rationale
-[Explain why this question is relevant for the product, users, stakeholders, or decision-making.]
+## Rationale
+Understanding which restaurants students compare most frequently helps identify which options generate the most interest and indecision among users. This information is valuable for product decisions such as improving the compare feature, highlighting popular restaurants, or adjusting the restaurant catalog based on actual user interest patterns.
 
-#### Data source / pipeline
-[Explain which data is used to answer the question and how it flows into the analytics pipeline.]
+## Data source / pipeline
+The data comes from the `compare_used` event logged in Firebase Analytics every time a user compares two restaurants. This event includes `primary_restaurant_id` and `secondary_restaurant_id` as parameters. Firebase exports these events daily to BigQuery, where a view (`view_most_compared_restaurants`) aggregates the total number of times each restaurant appears in a comparison — either as primary or secondary — and joins with `restaurant_view` events to retrieve the restaurant name.
 
-#### Implementation
-[Explain what events, collections, queries, aggregations, or metrics were implemented.]
+## Implementation
+- Event logged: `compare_used` with parameters `primary_restaurant_id` and `secondary_restaurant_id`
+- BigQuery view: `view_most_compared_restaurants` — uses a `UNION ALL` to count each restaurant's appearances as both primary and secondary in comparisons, then groups by `restaurant_id` and joins with `restaurant_view` events to retrieve `restaurant_name`
+- Metric: `times_compared` — total number of times a restaurant appeared in any comparison
 
-#### UI / where it is shown
-[Explain in which screen, dashboard, panel, or widget the answer is displayed.]
+## UI / where it is shown
+Displayed in the Looker Studio dashboard through a horizontal bar chart showing `restaurant_name` vs `times_compared` ordered descending, and a supporting table with the exact counts per restaurant.
 
 ---
 

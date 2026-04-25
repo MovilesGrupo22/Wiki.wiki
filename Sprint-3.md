@@ -271,7 +271,39 @@ In this section we describe the eventual connectivity scenarios handled in Sprin
 
 ### Flutter
 
-#### EC Scenario 1: [Feature / flow name]
+#### EC Scenario 1: Home — Restaurant List Browsing
+
+| Category | Description |
+|---|---|
+| **Feature / flow** | Home screen — restaurant list browsing |
+| **Event description** | User opens the app or is actively browsing the restaurant list when the network is lost |
+| **Connectivity issue** | No internet / network drops mid-session |
+| **System response** | `ConnectivityService.isOnlineStream` emits `false`; `HomeScreen` cancels the Firestore stream subscription and calls `_loadFromLocalIfOffline()` |
+| **Offline behavior** | Restaurant list is loaded from SQLite `restaurants` table; filters continue to work via the background isolate; `OfflineBanner` is shown |
+| **Recovery behavior** | When the stream emits `true` again, `HomeScreen` re-subscribes to `restaurantsStream()`; Firestore data resumes and SQLite is refreshed with the new batch |
+| **Possible antipatterns avoided** | Error screen that blocks navigation; empty list with no explanation; polling the network every N seconds |
+| **Caching + retrieval strategy** | Network-first falling back to cache (SQLite); on reconnection, network resumes as primary and cache is updated |
+| **Storage type** | SQLite (sqflite) |
+| **Stored data type** | JSON-mapped objects (`restaurants` table rows) |
+
+#### EC Scenario 2: Favorites — Viewing Saved Restaurants
+
+| Category | Description |
+|---|---|
+| **Feature / flow** | Favorites screen — viewing the user's saved restaurants |
+| **Event description** | User navigates to the Favorites tab while offline, or loses connection while already on the screen |
+| **Connectivity issue** | No internet |
+| **System response** | `_isOffline = true`; `_loadFavorites()` calls `_loadFavoritesFromLocal()` instead of the Firestore repository |
+| **Offline behavior** | Favorite IDs are read from SQLite `user_favorites`; full restaurant objects are read from SQLite `restaurants`; the list is shown with an `OfflineProtectedNotice`; the heart toggle is disabled with a SnackBar |
+| **Recovery behavior** | `ConnectivityService.isOnlineStream` fires `true`; `_loadFavorites()` switches back to the Firestore repository and refreshes the list |
+| **Possible antipatterns avoided** | Silent failure when toggling favorites offline; showing an empty screen with no message; crashing on a null Firestore response |
+| **Caching + retrieval strategy** | Cache-first (SQLite) when offline; network-first (Firestore) when online |
+| **Storage type** | SQLite (sqflite) — two tables: `restaurants` and `user_favorites` |
+| **Stored data type** | Objects (`restaurants`) and key pairs (`user_id`, `restaurant_id`) |
+
+
+
+#### EC Scenario 3: [Feature / flow name]
 | Category | Description |
 |---|---|
 | **Feature / flow** | [Authentication / Favorites / Reviews / Map / Search / etc.] |
@@ -375,13 +407,32 @@ In this section we describe the concurrency or multithreading strategies impleme
 - **Relevant files / classes:** [List files]
 - **Why this strategy is appropriate in Flutter:** [Technical justification]
 
-#### Strategy 2: [Future / async-await / handler / Stream / Isolate]
-- **Where it is used:** [Write here]
-- **What problem it solves:** [Write here]
-- **Implementation summary:** [Write here]
-- **Main thread / UI impact:** [Write here]
-- **Relevant files / classes:** [Write here]
-- **Why this strategy is appropriate in Flutter:** [Write here]
+#### Strategy 1: Stream + StreamSubscription
+
+- **Where it is used:** `HomeScreen` (Firestore restaurant stream), `ConnectivityService` (network state stream), `FavoritesScreen` (connectivity subscription)
+- **What problem it solves:** The app needs to react to two external event sources — Firestore data pushes and network state changes — without blocking the UI or polling at a fixed interval.
+- **Implementation summary:** `ConnectivityService` wraps `connectivity_plus` and exposes a `Stream<bool>` mapped from `onConnectivityChanged`. `HomeScreen` and `FavoritesScreen` subscribe via `StreamSubscription`; each emission triggers a `setState` that switches the data source (Firestore vs SQLite). Subscriptions are cancelled in `dispose()` to prevent memory leaks.
+- **Main thread / UI impact:** The Dart event loop delivers stream events between frames on the main thread, so no UI work is blocked. Heavy work triggered by an emission is handed off to an isolate (Strategy 2).
+- **Relevant files / classes:** `lib/data/services/connectivity_service.dart`, `lib/features/home/home_screen.dart`, `lib/features/favorites/favorites_screen.dart`, `RestaurantService.restaurantsStream()`
+- **Why this strategy is appropriate in Flutter:** Dart's `Stream` API integrates natively with `StreamBuilder` and `StreamSubscription`; it is the idiomatic mechanism for push-based reactive updates in Flutter, and it composites naturally with `async/await` in the same codebase.
+
+#### Strategy 2: Background Isolate (compute)
+
+- **Where it is used:** `RestaurantFilterIsolate` called from `HomeScreen._applyFiltersAsync()`
+- **What problem it solves:** Applying four simultaneous filters (category, price range, open-only, top-rated) over potentially hundreds of restaurant objects is a CPU-bound operation. Running it on the main isolate causes frame drops at 60 fps.
+- **Implementation summary:** A top-level function `_filterRestaurantsInIsolate(Map<String, dynamic> params)` receives the full restaurant list and all active filter values, applies `.where()` conditions, and returns the filtered list. It is invoked via `compute()`, which spawns a new Dart isolate for each call.
+- **Main thread / UI impact:** The main thread is completely free while the isolate runs. The UI remains responsive at 60 fps; the list updates only after the isolate returns the filtered result.
+- **Relevant files / classes:** `lib/data/services/restaurant_filter_isolate.dart`, `lib/features/home/home_screen.dart`
+- **Why this strategy is appropriate in Flutter:** `compute()` is Flutter's high-level API for one-shot CPU-intensive tasks; it abstracts `Isolate.spawn` and message-port boilerplate. It is the recommended approach for tasks that would otherwise jank the UI, such as JSON parsing or list processing.
+
+#### Strategy 3: Future + async/await + Future.wait (parallel I/O)
+
+- **Where it is used:** All services and screens — Firestore reads, SQLite queries, cache lookups, connectivity checks
+- **What problem it solves:** I/O operations (Firestore, SQLite, SharedPreferences) are inherently asynchronous. Blocking the main thread waiting for them would freeze the UI. Additionally, some screens need two independent reads that have no dependency on each other.
+- **Implementation summary:** All service methods are `async` and return `Future<T>`. Independent reads are combined with `Future.wait([...])` to execute them in parallel. Every `await` that precedes a `setState` or a `Navigator` call is guarded with `if (!mounted) return` to prevent calling `setState` on a disposed widget.
+- **Main thread / UI impact:** `async/await` yields control back to the event loop at each `await`, so the UI thread is never blocked. `Future.wait` halves the waiting time when two SQLite reads are needed simultaneously (e.g., offline favorites load).
+- **Relevant files / classes:** `lib/features/favorites/favorites_screen.dart` (`Future.wait` for offline load), `lib/features/restaurant/restaurant_detail_screen.dart`, `lib/data/services/local_database_service.dart`, `lib/data/services/restaurant_service.dart`
+- **Why this strategy is appropriate in Flutter:** `async/await` is the standard Dart concurrency model for I/O-bound work; it is non-blocking, readable, and composable. `Future.wait` is the idiomatic way to run multiple independent futures in parallel without introducing manual `Isolate` coordination.
 
 ---
 
@@ -420,14 +471,25 @@ In this section we describe the local storage mechanisms used in Sprint 3.
 - **Related features:** [Features that depend on it]
 - **Relevant files / classes:** [List files]
 
-#### Storage mechanism 2: [SharedPreferences / Hive / files / Firestore persistence / other]
-- **What is stored:** [Write here]
-- **Why this data is stored locally:** [Write here]
-- **Persistence scope:** [Write here]
-- **How it is read:** [Write here]
-- **How it is updated:** [Write here]
-- **Related features:** [Write here]
-- **Relevant files / classes:** [Write here]
+#### Storage mechanism 1: SharedPreferences
+
+- **What is stored:** Active filter state — selected category (`String`), open-only flag (`bool`), top-rated flag (`bool`), and selected price range (`String`).
+- **Why this data is stored locally:** Without persistence, every app restart resets the user's filters to their defaults, forcing them to re-select preferences every session. SharedPreferences provides instant key-value storage for lightweight primitive data.
+- **Persistence scope:** Long-term — survives app restarts and device reboots; cleared only on app uninstall.
+- **How it is read:** `_loadSavedPreferences()` is called inside `HomeScreen.initState()` before the first Firestore emission; all four values are read and applied immediately.
+- **How it is updated:** Each filter toggle calls the corresponding `PreferencesService.save*()` method in a fire-and-forget pattern (not `await`ed) so the UI is never delayed by the write.
+- **Related features:** Restaurant list filtering (HomeScreen), category chips, open-only toggle, top-rated toggle, price range selector.
+- **Relevant files / classes:** `lib/data/services/preferences_service.dart`, `lib/features/home/home_screen.dart`
+
+#### Storage mechanism 2: SQLite (sqflite)
+
+- **What is stored:** Full restaurant catalog (`restaurants` table — id, name, category, rating, price range, open status, image URL, address, tags, cached_at timestamp) and user favorite IDs (`user_favorites` table — user_id, restaurant_id composite key).
+- **Why this data is stored locally:** To guarantee offline browsing. Firestore requires an internet connection; SQLite provides a deterministic, always-available local copy of the data the user last saw online.
+- **Persistence scope:** Long-term — survives app restarts; `cached_at` timestamp is stored for a future expiration policy. Data is overwritten on each Firestore emission via `ConflictAlgorithm.replace`.
+- **How it is read:** `getRestaurants()` returns the full list (offline home and favorites). `getRestaurantById(id)` performs a `WHERE id = ?` primary-key lookup (O(1)) for the detail screen. `getFavoriteIds(userId)` returns favorite IDs for the offline favorites path.
+- **How it is updated:** `insertRestaurants(List<Restaurant>)` is called inside the Firestore stream listener on every emission, using `batch.commit(noResult: true)` for efficiency. `insertFavorite / removeFavorite` are called inside `UserService.toggleFavoriteRestaurant()` immediately after the Firestore write, wrapped in a `try/catch` to avoid interrupting the primary operation.
+- **Related features:** Offline home screen, offline favorites screen, offline restaurant detail, offline-aware favorite toggle.
+- **Relevant files / classes:** `lib/data/services/local_database_service.dart`, `lib/features/home/home_screen.dart`, `lib/features/favorites/favorites_screen.dart`, `lib/features/restaurant/restaurant_detail_screen.dart`, `lib/data/services/user_service.dart`
 
 ---
 
@@ -468,16 +530,41 @@ In this section we describe the caching strategies implemented in Sprint 3.
 - **Offline role:** [How cache supports offline behavior]
 - **Relevant files / classes:** [List files]
 
-#### Cache 2: [Image cache / in-memory cache / LRU / query cache / map tiles / etc.]
-- **Cached resource:** [Write here]
-- **Why caching is needed:** [Write here]
-- **Cache type:** [Write here]
-- **Eviction or invalidation rule:** [Write here]
-- **Offline role:** [Write here]
-- **Relevant files / classes:** [Write here]
+#### Cache 1: LRU In-memory Cache — Restaurant Objects
 
----
+- **Cached resource:** Individual `Restaurant` objects, keyed by restaurant ID.
+- **Why caching is needed:** Every time the user opens a `RestaurantDetailScreen`, the app would otherwise re-fetch the restaurant from Firestore. With an LRU cache, the second and subsequent opens of the same restaurant are served in O(1) from memory, with zero network cost.
+- **Cache type:** In-memory, LRU (Least Recently Used) eviction, implemented with `LinkedHashMap` (from `dart:collection`) to preserve access order. Capacity: 30 entries.
+- **Eviction or invalidation rule:** Capacity-based: when the cache reaches `maxSize = 30`, the least recently accessed entry is removed automatically. Explicit invalidation: `RestaurantService.invalidateCache()` is called when the user toggles a favorite.
+- **Offline role:** When a restaurant was accessed during an online session, it stays in the LRU for the rest of that session. If the connection drops, `_fetchRestaurant()` hits the LRU first and returns the object without touching the network or SQLite.
+- **Relevant files / classes:** `lib/data/services/lru_cache.dart`, `lib/data/services/restaurant_service.dart`
 
+#### Cache 2: LRU In-memory Cache — User Profiles
+
+- **Cached resource:** `UserProfile` objects, keyed by user UID.
+- **Why caching is needed:** `getCurrentUserProfile()` and `getFavoriteRestaurantIds()` were both reading from Firestore on every call. Since favorite IDs are a field of the `UserProfile` document, a single LRU hit bypasses both reads entirely.
+- **Cache type:** In-memory, LRU eviction, same `LruCache<K, V>` implementation. Capacity: 10 entries.
+- **Eviction or invalidation rule:** Capacity-based (10 profiles). Explicit invalidation: `_profileCache.remove(uid)` is called inside `toggleFavoriteRestaurant()` so the next profile read fetches the updated document from Firestore instead of serving stale favorite data.
+- **Offline role:** If the profile was read during an online session, it remains in the LRU and can be used to retrieve favorite IDs without Firestore during the same session.
+- **Relevant files / classes:** `lib/data/services/lru_cache.dart`, `lib/data/services/user_service.dart`
+
+#### Cache 3: 60-second List Cache — Full Restaurant List
+
+- **Cached resource:** The complete `List<Restaurant>` returned by the last Firestore query, held in `RestaurantService._cache`.
+- **Why caching is needed:** Multiple widgets can trigger `getRestaurants()` within a short window (e.g., on tab switches). A TTL-based in-memory cache prevents redundant Firestore reads when the data is unlikely to have changed.
+- **Cache type:** In-memory, TTL-based (Time-To-Live = 60 seconds). Implemented with a `DateTime _cacheTime` field; the cache is considered stale if `DateTime.now().difference(_cacheTime).inSeconds > 60`.
+- **Eviction or invalidation rule:** Time-based: expires after 60 seconds. Explicit invalidation: `invalidateCache()` sets `_cache = null` immediately (e.g., after a favorite toggle).
+- **Offline role:** Acts as the second fallback layer in the cascade (after LRU, before Firestore). If a list was fetched within the last 60 seconds and the connection drops, screens that call `getRestaurants()` can still receive data without touching SQLite.
+- **Relevant files / classes:** `lib/data/services/restaurant_service.dart`
+
+#### Cache 4: Disk Image Cache — CachedNetworkImage
+
+- **Cached resource:** Restaurant cover images fetched from their remote URL.
+- **Why caching is needed:** Loading the same image from the network on every `RestaurantCard` render causes visible latency and unnecessary data usage, especially when scrolling through the list repeatedly.
+- **Cache type:** Disk-based, managed by the `cached_network_image: ^3.4.1` library. Images are stored in the app's cache directory on first download and served from disk on all subsequent renders.
+- **Eviction or invalidation rule:** Managed automatically by the library (OS cache pressure eviction). No manual invalidation is implemented; if the image URL changes in Firestore, the new URL triggers a fresh download.
+- **Offline role:** Once an image has been downloaded during an online session, it is available from disk even without a network connection. `errorWidget` (image_not_supported icon) is shown if the image was never cached and the device is offline.
+- **Relevant files / classes:** `lib/shared/widgets/restaurant_card.dart`
 ### Kotlin
 
 #### Cache 1: Memory cache with TTL

@@ -10,7 +10,7 @@ In this section we present the business questions implemented for Sprint 3.
 ### BQ1: Which restaurants are most frequently compared by students?
 
 #### Type
-[Type 1 / Type 2 / Type 3 / Type 4 / Type 5]
+Type 3
 
 ## Tool
 Firebase Analytics / BigQuery / Dashboard

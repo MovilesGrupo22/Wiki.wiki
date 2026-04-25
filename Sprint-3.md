@@ -6,11 +6,14 @@
 - **Kotlin Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Kotlin-app.git)
 
 (All issues and milestones are at these repositories)
+
 ---
 
 # Ethics Video
 
 YouTube link: [Sprint 3 ethics video](https://www.youtube.com/watch?v=D5DFimvHmmU)
+
+---
 
 ## Business Questions (Sprint 3)
 

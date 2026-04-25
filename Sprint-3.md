@@ -114,6 +114,10 @@ A dedicated Firestore collection stores one document per category-and-time-slot 
 #### UI / where it is shown
 Shown in the Analytics screen as a grouped card. Each time slot is displayed as a section with horizontal bars for each food category explored during that period, ordered from most to least explored.
 
+<img width="246" height="263" alt="Captura de pantalla 2026-04-24 202618" src="https://github.com/user-attachments/assets/deb33ca0-360e-48a9-b088-e403e782d649" />
+<img width="997" height="539" alt="Captura de pantalla 2026-04-24 203128" src="https://github.com/user-attachments/assets/350699c1-3884-4e9e-af5c-cfdf6eb6ee5e" />
+
+
 ---
 
 ### BQ3: What are the peak demand time slots for each type of food across the week?
@@ -134,6 +138,9 @@ A dedicated Firestore collection stores one document per unique combination of f
 
 #### UI / where it is shown
 Shown in the Analytics screen as the last card. For each food category, the card highlights the single peak combination (day + time slot) and shows the top three most frequent combinations with proportional bars and their counts, along with a total visits figure for the category.
+
+<img width="251" height="243" alt="Captura de pantalla 2026-04-24 202642" src="https://github.com/user-attachments/assets/5fc63b22-13e2-4e9b-a86f-e14c33113f0e" />
+<img width="975" height="470" alt="Captura de pantalla 2026-04-24 203144" src="https://github.com/user-attachments/assets/d9f2e152-3887-4576-a91a-56f144268c84" />
 
 ---
 

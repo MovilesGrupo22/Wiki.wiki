@@ -27,21 +27,21 @@ In this section we present the business questions implemented for Sprint 3.
 #### Type
 Type 3
 
-## Tool
+#### Tool
 Firebase Analytics / BigQuery / Dashboard
 
-## Rationale
+#### Rationale
 Understanding which restaurants students compare most frequently helps identify which options generate the most interest and indecision among users. This information is valuable for product decisions such as improving the compare feature, highlighting popular restaurants, or adjusting the restaurant catalog based on actual user interest patterns.
 
-## Data source / pipeline
+#### Data source / pipeline
 The data comes from the `compare_used` event logged in Firebase Analytics every time a user compares two restaurants. This event includes `primary_restaurant_id` and `secondary_restaurant_id` as parameters. Firebase exports these events daily to BigQuery, where a view (`view_most_compared_restaurants`) aggregates the total number of times each restaurant appears in a comparison — either as primary or secondary — and joins with `restaurant_view` events to retrieve the restaurant name.
 
-## Implementation
+#### Implementation
 - Event logged: `compare_used` with parameters `primary_restaurant_id` and `secondary_restaurant_id`
 - BigQuery view: `view_most_compared_restaurants` — uses a `UNION ALL` to count each restaurant's appearances as both primary and secondary in comparisons, then groups by `restaurant_id` and joins with `restaurant_view` events to retrieve `restaurant_name`
 - Metric: `times_compared` — total number of times a restaurant appeared in any comparison
 
-## UI / where it is shown
+#### UI / where it is shown
 Displayed in the Looker Studio dashboard through a horizontal bar chart showing `restaurant_name` vs `times_compared` ordered descending, and a supporting table with the exact counts per restaurant.
 <img width="1018" height="645" alt="image" src="https://github.com/user-attachments/assets/1d4a089a-8a69-4d3a-8ae8-ca855d17e640" />
 
@@ -290,6 +290,11 @@ In this section we list **all the features delivered in Sprint 3**, including pr
   **Status in Sprint 3:** Extended — reads from SQLite when offline; blocks write operations offline with a SnackBar notice.
   **Screens / components involved:** `FavoritesScreen`, `LocalDatabaseService`, `ConnectivityService`
 
+- **Peak demand analytics (time-slot based)**
+**Description**: Tracks user interaction events (restaurant_view) and aggregates them by food category, day of the week, and time slot (morning, afternoon, evening, night) to identify peak demand patterns.  
+**Status in Sprint 3**: New — implemented a full analytics pipeline from Firebase Analytics to Firestore and BigQuery, enabling time-based demand analysis per category.  
+**Screens / components involved**: RestaurantDetailScreen, RestaurantService, analytics logging layer, Firestore collections (food_demand_events, food_demand_time_slots)
+
 #### New or extended Sprint 3 features
 
 - **Generic LRU in-memory cache**
@@ -326,6 +331,11 @@ In this section we list **all the features delivered in Sprint 3**, including pr
   **Description:** `RestaurantFilterIsolate` uses `compute()` to run the filter logic (category, price, open, top-rated) on a separate Dart isolate, keeping the main thread free during every filter change and every Firestore emission.
   **Why it matters for Sprint 3:** Implements the multi-threading requirement; prevents frame drops when filtering large restaurant lists.
   **Screens / components involved:** `lib/data/services/restaurant_filter_isolate.dart`, `HomeScreen`
+
+- **Food demand time-slot aggregation (analytics pipeline)**  
+**Description:** A data aggregation layer that processes raw analytics events into structured demand metrics grouped by category, weekday, and time slot. Each event updates a corresponding Firestore document (e.g., friday_2200-0600_night_americana) with an incremented demand counter.  
+**Why it matters for Sprint 3:** Implements a Type 2 Business Question using a real analytics pipeline, transforming raw events into meaningful insights for visualization and decision-making.  
+**Screens / components involved:** analytics event logging (restaurant_view), Firestore collections (food_demand_events, food_demand_time_slots), BigQuery export, Looker dashboard
 
 ---
 
@@ -432,19 +442,20 @@ In this section we describe the eventual connectivity scenarios handled in Sprin
 | **Storage type** | [SharedPreferences / Hive / files / memory / Firestore persistence / etc.] |
 | **Stored data type** | [Key-value / JSON / objects / queue / etc.] |
 
-#### EC Scenario 2: [Feature / flow name]
+#### EC Scenario 4: Offline-safe analytics event tracking
+
 | Category | Description |
-|---|---|
-| **Feature / flow** | [Write here] |
-| **Event description** | [Write here] |
-| **Connectivity issue** | [Write here] |
-| **System response** | [Write here] |
-| **Offline behavior** | [Write here] |
-| **Recovery behavior** | [Write here] |
-| **Possible antipatterns avoided** | [Write here] |
-| **Caching + retrieval strategy** | [Write here] |
-| **Storage type** | [Write here] |
-| **Stored data type** | [Write here] |
+|----------|------------|
+| Feature / flow | Restaurant interaction tracking (restaurant_view events) |
+| Event description | Each time a user opens a restaurant detail screen, an analytics event is logged with category and timestamp |
+| Connectivity issue | User may be offline when the event is triggered |
+| System response | Firebase Analytics queues events locally on the device |
+| Offline behavior | Events are stored temporarily and not lost |
+| Recovery behavior | Events are automatically sent to Firebase when connectivity is restored |
+| Possible antipatterns avoided | Avoids blocking UI or losing analytics data when offline |
+| Caching + retrieval strategy | Firebase internal event queue (managed by SDK) |
+| Storage type | Local SDK-managed temporary storage |
+| Stored data type | Analytics events (restaurant_view with parameters) |
 
 #### EC Scenario 3: [Feature / flow name]
 | Category | Description |
@@ -549,6 +560,15 @@ In this section we describe the concurrency or multithreading strategies impleme
 - **Relevant files / classes:** `lib/features/favorites/favorites_screen.dart` (`Future.wait` for offline load), `lib/features/restaurant/restaurant_detail_screen.dart`, `lib/data/services/local_database_service.dart`, `lib/data/services/restaurant_service.dart`
 - **Why this strategy is appropriate in Flutter:** `async/await` is the standard Dart concurrency model for I/O-bound work; it is non-blocking, readable, and composable. `Future.wait` is the idiomatic way to run multiple independent futures in parallel without introducing manual `Isolate` coordination.
 
+#### Strategy 4: Async event logging + Firestore aggregation
+
+- **Where it is used:** RestaurantDetailScreen (event trigger), analytics service, Firestore aggregation logic  
+- **What problem it solves:** Logging analytics events and updating demand metrics should not block the UI thread  
+- **Implementation summary:** Event logging is executed asynchronously using Firebase Analytics (non-blocking). Firestore updates (aggregation of time slots) are also handled asynchronously, ensuring UI responsiveness  
+- **Main thread / UI impact:** No blocking occurs; user interactions remain smooth even when events are being processed and sent  
+- **Relevant files / classes:** analytics service layer, RestaurantDetailScreen, Firestore integration logic  
+- **Why this strategy is appropriate in Flutter:** Flutter’s async/await model allows non-blocking I/O operations; Firebase SDK already operates asynchronously, making it ideal for background analytics processing
+
 ---
 
 ### Kotlin
@@ -605,6 +625,18 @@ In this section we describe the local storage mechanisms used in Sprint 3.
 - **How it is updated:** `insertRestaurants(List<Restaurant>)` is called inside the Firestore stream listener on every emission, using `batch.commit(noResult: true)` for efficiency. `insertFavorite / removeFavorite` are called inside `UserService.toggleFavoriteRestaurant()` immediately after the Firestore write, wrapped in a `try/catch` to avoid interrupting the primary operation.
 - **Related features:** Offline home screen, offline favorites screen, offline restaurant detail, offline-aware favorite toggle.
 - **Relevant files / classes:** `lib/data/services/local_database_service.dart`, `lib/features/home/home_screen.dart`, `lib/features/favorites/favorites_screen.dart`, `lib/features/restaurant/restaurant_detail_screen.dart`, `lib/data/services/user_service.dart`
+
+#### Storage mechanism 3: Analytics event buffering (Firebase SDK)
+
+- **What is stored:** Pending analytics events generated by user interactions  
+- **Why this data is stored locally:** To prevent data loss when the device is offline  
+- **Persistence scope:** Short-term — until events are successfully sent to Firebase servers  
+- **How it is read:** Managed internally by Firebase Analytics SDK (not directly accessed by the app)  
+- **How it is updated:** Each call to analytics.logEvent() adds a new event to the local queue  
+- **Related features:** Demand analysis (BQ2), user interaction tracking  
+- **Relevant files / classes:** analytics logging layer, RestaurantDetailScreen  
+
+This mechanism complements SQLite and SharedPreferences by ensuring that analytics data is reliable even under intermittent connectivity.
 
 ---
 
@@ -680,6 +712,18 @@ In this section we describe the caching strategies implemented in Sprint 3.
 - **Eviction or invalidation rule:** Managed automatically by the library (OS cache pressure eviction). No manual invalidation is implemented; if the image URL changes in Firestore, the new URL triggers a fresh download.
 - **Offline role:** Once an image has been downloaded during an online session, it is available from disk even without a network connection. `errorWidget` (image_not_supported icon) is shown if the image was never cached and the device is offline.
 - **Relevant files / classes:** `lib/shared/widgets/restaurant_card.dart`
+
+#### Cache 5: Aggregated analytics data (Firestore → BigQuery)
+
+- **Cached resource:** Pre-aggregated demand metrics per category, day, and time slot  
+- **Why caching is needed:** Instead of querying raw events repeatedly, aggregated data is stored once and reused for analytics dashboards  
+- **Cache type:** Persistent (Firestore documents + BigQuery tables)  
+- **Eviction or invalidation rule:** Incremental updates — values are updated on each new event rather than recomputed  
+- **Offline role:** Aggregation continues once events are synced; no dependency on real-time queries  
+- **Relevant files / classes:** Firestore collections (food_demand_time_slots), BigQuery export tables  
+
+This reduces computational overhead and enables efficient dashboard queries.
+
 ### Kotlin
 
 #### Cache 1: Memory cache with TTL

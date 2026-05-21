@@ -153,6 +153,8 @@ The main improvement is reduced UI-thread work during Home reload. Some jank rem
 
 - `lib/features/home/home_screen.dart`
 
+----------------------------------------------
+
 ## Feature Summary
 
 We implemented a new feature that keeps track of the restaurants recently opened by the user.

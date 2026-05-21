@@ -153,3 +153,53 @@ The main improvement is reduced UI-thread work during Home reload. Some jank rem
 
 - `lib/features/home/home_screen.dart`
 
+## Feature Summary
+
+We implemented a new feature that keeps track of the restaurants recently opened by the user.
+
+This helps users return quickly to restaurants they were exploring without searching again.
+
+## New View
+
+New screen:
+
+```text
+RecentlyViewedScreen
+Route: /recently-viewed
+```
+
+The screen shows the last restaurants opened by the user and allows opening the restaurant detail again. It also includes an option to clear the local history.
+
+## Local Storage Strategy
+
+The feature uses SQLite through `LocalDatabaseService`.
+
+A new table was added:
+
+```sql
+recently_viewed (
+  restaurant_id TEXT PRIMARY KEY,
+  viewed_at INTEGER NOT NULL
+)
+```
+
+When a restaurant detail is opened, the app stores it locally:
+
+```dart
+LocalDatabaseService.instance.recordRecentlyViewed(restaurant);
+```
+
+The app keeps the latest 20 recently viewed restaurants.
+
+## Eventual Connectivity
+
+The feature works with locally cached restaurant data. Once a restaurant has been opened and stored, it can appear in the Recently Viewed screen even if the device later has limited connectivity.
+
+## Files Changed
+
+- `lib/features/recently_viewed/recently_viewed_screen.dart`
+- `lib/data/services/local_database_service.dart`
+- `lib/features/restaurant/restaurant_detail_screen.dart`
+- `lib/features/home/home_screen.dart`
+- `lib/app/routes.dart`
+

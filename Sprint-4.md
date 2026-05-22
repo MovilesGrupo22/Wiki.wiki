@@ -64,13 +64,13 @@ This model is aligned with the app because the system already collects interacti
 
 ### Authentication
 
-- `<feature>`
+- `Firebase-based user authentication`
 
 **Explanation:**  
-`<explain how the authentication feature works in Kotlin. Mention if it uses Firebase Auth, Auth0, custom login, or another authentication provider.>`
+`The Kotlin app uses Firebase Authentication to support user registration, login, and logout. Users can create an account, sign in with their credentials, and access personalized information such as favorites, reviews, and profile content.`
 
 **Justification:**  
-`<explain why authentication is relevant for the app. Mention that it protects user-specific information and enables personalized flows.>`
+`Authentication is necessary because the app contains user-specific information and personalized flows. It protects private user actions and enables features such as favorites, reviews, analytics attribution, and profile access.`
 
 **Evidence:**  
 

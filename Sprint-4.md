@@ -624,6 +624,128 @@ Some protected flows use cached restaurant data or locally stored snapshots.
 Connectivity checks and remote calls are handled asynchronously to avoid blocking the UI.
 
 ---
+# Sprint 4 Feature: Smart Quick Picks
+
+## Feature Summary
+
+We implemented a new feature called **Smart Quick Picks**, which recommends the most suitable restaurants for the user at the current moment.
+
+Instead of showing only a static restaurant list, this feature ranks restaurants using contextual and quality-based factors such as open status, rating, review count, price range, favorite status, tags, and the current time of day.
+
+This helps users make faster food decisions, especially when they want a quick recommendation for breakfast, lunch, an afternoon break, or dinner.
+
+## New View
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/smart%20quick%20pick2.png?raw=true)  
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/smart%20quick%20pick2.png)
+
+New screen:
+
+```text
+QuickPicksScreen
+Route: /quick-picks
+````
+
+The screen displays a ranked list of restaurant recommendations. Each recommendation includes the restaurant card, a computed score, and explanation chips such as:
+
+```text
+Open now
+Highly rated
+Student-friendly price
+Good for lunch
+Good for breakfast
+Good for dinner
+Already in your favorites
+```
+
+## Multi-threading Strategy
+
+This feature uses a background Dart isolate through Flutter’s `compute()` API.
+
+The recommendation logic is executed outside the main UI isolate to avoid blocking the interface while the app scores and sorts the restaurant list.
+
+The isolate receives a list of restaurants and the current hour, then calculates a recommendation score for each restaurant.
+
+```dart
+final results = await QuickPicksIsolate.run(
+  restaurants: restaurants,
+  hour: DateTime.now().hour,
+);
+```
+
+The heavy computation is handled in:
+
+```dart
+compute(_calculateQuickPicksInIsolate, params)
+```
+
+This allows the app to process the restaurant ranking in the background while keeping the UI responsive.
+
+## Scoring Criteria
+
+Each restaurant receives a score based on the following criteria:
+
+* Open restaurants receive a strong bonus.
+* Higher-rated restaurants receive a higher score.
+* Restaurants with more reviews receive a reliability bonus.
+* Student-friendly prices receive a price bonus.
+* Tags and categories are matched with the current time of day.
+* Favorite restaurants receive a small personalization bonus.
+
+Example scoring factors:
+
+```text
+Open status
+Rating
+Review count
+Price range
+Favorite status
+Category
+Tags
+Current time of day
+```
+
+## Business Question Supported
+
+This feature supports the following Sprint 4 business question:
+
+```text
+Which restaurants are most suitable to recommend to students at a given moment based on contextual and quality factors?
+```
+
+The feature answers this question by calculating a context-aware ranking and showing the best restaurant options for the current moment.
+
+## UI / User Flow
+
+The user can access the feature from the Home screen using the Smart Quick Picks icon.
+
+Flow:
+
+```text
+HomeScreen
+→ Smart Quick Picks button
+→ QuickPicksScreen
+→ Background isolate calculates ranking
+→ Ranked restaurant recommendations are displayed
+→ User can open RestaurantDetailScreen
+```
+
+## Files Changed
+
+* `lib/data/services/quick_picks_isolate.dart`
+* `lib/features/quick_picks/quick_picks_screen.dart`
+* `lib/features/home/home_screen.dart`
+* `lib/app/routes.dart`
+
+## Why This Feature Matters
+
+This feature improves the user experience because users do not need to manually inspect all restaurants or apply several filters to decide where to eat.
+
+It provides explainable recommendations based on the current context and restaurant quality signals.
+
+From a technical perspective, it also demonstrates a real multi-threading strategy in Flutter by moving ranking computation to a background isolate.
+
+---
 
 # Implemented Features
 
@@ -641,6 +763,7 @@ Connectivity checks and remote calls are handled asynchronously to avoid blockin
 | Review drafts are preserved locally. | 3 | Flutter: draft review service stores unfinished content. Kotlin: no local review draft storage is currently implemented. | Flutter: local draft saves are asynchronous. Kotlin: review flows still use asynchronous coroutines and repository calls. | Flutter: local draft cache. Kotlin: read-side review fallback uses Firestore cache and in-memory repository state. | Prevents lost content when internet is unavailable. Kotlin: this exact draft-preservation strategy is not implemented for reviews. |
 | Recently viewed restaurants are stored and shown in a new screen. | 4 | Flutter: SQLite table `recently_viewed` stores restaurant id and timestamp. Kotlin: `DataStore` stores full local recently viewed restaurant snapshots in `LocalUserPreferences`, including metadata such as name, category, rating, image, open state, and timestamp. | Flutter: local database writes are asynchronous and do not block UI. Kotlin: writes are triggered asynchronously from the detail flow using coroutines, and the screen is powered by `StateFlow` and lifecycle-aware collection. | Flutter: local-first strategy using restaurant snapshots. Kotlin: the feature acts as a lightweight local snapshot cache for recently opened restaurants. | Previously opened restaurants remain available with limited connectivity. Kotlin: the recently viewed list remains available from device-local storage even without fresh network access. |
 | Home filtering is optimized with async/isolate processing. | 4 | Flutter: operates on local or already loaded restaurant data. Kotlin: filtering operates on already loaded restaurant data and reuses persisted Home filter preferences from `DataStore`. | Flutter: `RestaurantFilterIsolate.run(params)` and stale result protection with `_filterRunId`. Kotlin: Home uses coroutines, `StateFlow`, lifecycle-aware state collection, stable lazy-list keys, and cached image loading to reduce UI-thread work during reloads. | Flutter: avoids repeated remote calls by filtering current/local dataset. Kotlin: filtering reuses the current cached dataset and Home now benefits from cached image loading through `CachedAsyncImage`. | Filters work on available local data if offline. Kotlin: Home filters still operate over the available cached/local dataset when fresh remote data is not available. |
+| Smart Quick Picks recommends the best restaurants for the current moment. | 4 | Flutter: no new persistent local storage is required; it consumes already fetched restaurant data from Firestore/local repository state. | Flutter: `QuickPicksIsolate.run(...)` uses Flutter `compute()` to execute restaurant scoring in a background Dart isolate. The isolate ranks restaurants using open status, rating, review count, price range, favorite status, tags, and current time of day without blocking the UI thread. | Flutter: reuses existing restaurant caches and fetched restaurant list; the ranked result is held in UI state through a `FutureBuilder` during the screen session. | If restaurant data is already available locally or cached, the ranking can still be calculated from that available dataset. Network-dependent fresh reads are not required for the scoring process itself once restaurant data is loaded. |
 | Dark mode can be changed from the user profile and can react to low light. | 4 | Flutter: theme preference stored locally. Kotlin: no equivalent Kotlin Sprint 4 dark-mode preference is currently implemented. | Flutter: sensor/context reactions update UI without blocking. Kotlin: no equivalent dedicated asynchronous dark-mode feature is currently implemented. | Flutter: local preference reused across sessions. Kotlin: no equivalent dedicated caching/local preference flow is currently implemented for dark mode. | Does not require internet connection. Kotlin: no equivalent dedicated dark-mode feature is currently implemented. |
 | Connectivity indicator shows online/offline status. | 4 | No persistent storage required. Kotlin: no equivalent dedicated connectivity-indicator local storage is implemented. | Flutter: connectivity monitoring runs asynchronously. Kotlin: connectivity-sensitive reads still run asynchronously through coroutines, flows, and repository calls, even without a dedicated indicator. | No cache required directly. Kotlin: repository cache/fallback still exists independently of a dedicated indicator. | User can understand when cached/local fallback behavior may be used. Kotlin: there is no dedicated visual indicator, but offline-aware repository fallback still exists in core data flows. |
 | Protected offline views show notices when internet is required. | 4 | Flutter: local drafts or snapshots are used where available. Kotlin: local snapshots and device-side cached data are used where available, especially in restaurants, reviews, users, recently viewed, and meal-planner flows. | Flutter: connectivity checks and remote calls are asynchronous. Kotlin: remote calls, listeners, and fallback reads are handled asynchronously through coroutines, `await()`, `StateFlow`, and `callbackFlow` where applicable. | Flutter: cached restaurant data/local snapshots are used when possible. Kotlin: restaurant cache, Firestore cache, image cache, and `DataStore` snapshots are reused where applicable. | Network-only actions are blocked with feedback or replaced with local fallback when possible. Kotlin: key read flows degrade through cache fallback, although write-side eventual connectivity remains less robust. |
@@ -651,6 +774,104 @@ Connectivity checks and remote calls are handled asynchronously to avoid blockin
 ---
 
 # Views Delivered
+
+## Flutter Views
+
+### Recently Viewed Screen
+
+#### Explanation
+
+The RecentlyViewedScreen shows the restaurants that the user has opened recently. From this screen, the user can open a restaurant detail again or clear the local history.
+
+#### Justification
+
+This view is new in Sprint 4 and supports faster navigation by allowing users to return to restaurants they were previously exploring without searching again. It also demonstrates local persistence because recently viewed restaurants are stored locally and remain available after navigating away from the detail screen.
+
+#### Evidence
+
+<img width="350" alt="Recently Viewed Screen" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/recent%20restaurants%20feature.jpg?raw=true" />
+
+---
+
+### Smart Quick Picks Screen
+
+#### Explanation
+
+The QuickPicksScreen shows context-aware restaurant recommendations for the current moment. It ranks restaurants using open status, rating, review count, price range, favorite status, tags, and the current time of day. Each recommendation includes a restaurant card, a computed score, and explanation chips such as “Open now”, “Highly rated”, “Student-friendly price”, or “Good for lunch”.
+
+#### Justification
+
+This view is new in Sprint 4 and represents a smart recommendation feature in the Flutter implementation. It improves the restaurant discovery experience by helping users decide faster without manually inspecting the full restaurant list. The recommendation ranking is calculated in a background Dart isolate using Flutter’s `compute()` API, so the UI remains responsive while the app scores and sorts restaurants.
+
+#### Evidence
+
+<img width="350" alt="Smart Quick Picks Screen" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/smart%20quick%20pick2.png?raw=true" />
+
+---
+
+### Profile Theme Settings
+
+#### Explanation
+
+The profile view includes an option to change the app theme. The user can switch the visual mode from the profile, and the app can also react to low-light context by adapting the interface to a darker visual mode.
+
+#### Justification
+
+This view was extended in Sprint 4 to improve personalization and accessibility. It allows users to control the visual experience of the app according to preference or environmental conditions. Since the selected preference can be stored locally, the app can preserve the user’s theme choice across sessions.
+
+#### Evidence
+
+<img width="350" alt="Profile Theme Settings" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/dark%20view%201.jpg?raw=true" />
+
+---
+
+### Connectivity Indicator in Top Bar
+
+#### Explanation
+
+The app includes a visual connectivity indicator in the top section of the interface. The indicator changes depending on whether the device is online or offline, allowing users to understand the current connection state before performing network-dependent actions.
+
+#### Justification
+
+This view-level improvement supports the eventual connectivity strategy by making connectivity visible to the user. Instead of allowing actions to fail silently, the app communicates whether it is online or working with limited connectivity, improving transparency and user trust.
+
+#### Evidence
+
+<img width="350" alt="Connectivity Indicator" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/conectivity%201.jpg?raw=true" />
+
+---
+
+### Protected Offline Views
+
+#### Explanation
+
+Several Flutter views now include offline protection. When the device has no internet connection, the app shows a clear offline notice or fallback message instead of failing silently. These protected flows apply to screens or actions that depend on remote data, such as restaurant data loading, review submission, favorites, or other online-only features.
+
+#### Justification
+
+This is a cross-cutting Sprint 4 improvement that makes the eventual connectivity strategy visible in the user interface. It prevents broken flows by informing the user when data may be stale, cached, locally stored, or temporarily unavailable due to connectivity issues.
+
+#### Evidence
+
+<img width="350" alt="Protected Offline Views" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%201.jpg?raw=true" />
+
+---
+
+### Meal Planner and Saved Meal Plans Screen
+
+#### Explanation
+
+The Meal Planner view allows users to create and access saved meal plans based on selected restaurants or food options. Users can organize plans with tags, review previously saved plans, and access them again from the Profile section.
+
+#### Justification
+
+This view is new in Sprint 4 and extends the app from restaurant discovery to food planning. It improves usability by reducing repeated searches and giving users a persistent space where they can return to saved plans. It also supports local continuity because saved plans can remain available when connectivity is limited.
+
+#### Evidence
+
+<img width="350" alt="Meal Planner Screen" src="https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/meal%20plans%201.jpg?raw=true" />
+
+---
 
 ## Kotlin Views
 
@@ -769,15 +990,20 @@ This improves user feedback and supports eventual connectivity by making the net
 
 | Business Question | Type | Sprint |
 |---|---|---:|
-| `<Sprint 2 BQ>` | `<Type>` | 2 |
-| `<Sprint 2 BQ>` | `<Type>` | 2 |
-| `<Sprint 3 BQ>` | `<Type>` | 3 |
-| `<Sprint 3 BQ>` | `<Type>` | 3 |
+| What are the most viewed food place pages in the app? | Type 2 – User Experience | 2 |
+| What are the most visited food places according to app interactions? | Type 2 – User Experience | 2 |
+| Which filters (price, type of food, rating) are most frequently used by students when searching for a restaurant? | Type 2 – User Experience | 2 |
+| Which sections of the app (Home, Map, Search, Favorites) generate the highest user interaction? | Type 2 – User Experience | 2 |
+| What percentage of users who view a restaurant page end up saving it to Favorites? | Type 3 – Feature Analysis | 2 |
+| When deciding where to eat, do students prefer a map-based view or a filtered list of food places? | Type 3 – Feature Analysis | 2 |
+| Which restaurants are most frequently compared by students? | Type 3 – Feature Analysis | 3 |
+| What are the peak demand time slots for each type of food across the week? | Type 4 – Benefits from Data | 3 |
+| Which restaurants are most suitable to recommend to students at a given moment based on contextual and quality factors? | Type 2 – User Experience | 4 |
 | What are the most recently explored restaurants by users? | Type 4 – Benefits from Data | 4 |
 | Which restaurants are more frequently revisited by users? | Type 4 – Benefits from Data | 4 |
 | How fast does the Home screen load when users return to the restaurant list? | Type 1 – App Telemetry | 4 |
 | How many review drafts are created but not submitted because of offline usage? | Type 3 – Feature Analysis | 4 |
-| Which filters are most commonly applied by users when searching for restaurants? | Type 3 – Feature Analysis | 4 
+| Which filters are most commonly applied by users when searching for restaurants? | Type 3 – Feature Analysis | 4 |
 | How often do users attempt network-dependent actions while offline? | Type 2 – User Experience | 4 |
 | From which section can I access more restaurant details? (Kotlin) | Type 2 – User Experience | 4 |
 | What is the average rating per restaurant category? (Kotlin) | Type 4 – Benefits from Data | 4 |
@@ -867,6 +1093,35 @@ This question helps evaluate whether the review draft feature is useful and whet
 **Expected value:** The team can identify whether user activity is increasing, decreasing, or remaining stable during the evaluated period.
 <img width="983" height="377" alt="BQ2" src="https://github.com/user-attachments/assets/5fdd76cc-0d19-48b6-953b-f3f8b5f4b99b" />
 
+---
+## BQ7: Which restaurants are most suitable to recommend to students at a given moment based on contextual and quality factors?
+
+**Type:** Type 2 – User Experience
+
+**Justification:**  
+This question helps improve the restaurant discovery experience by providing students with context-aware recommendations instead of requiring them to manually inspect the full restaurant list. The feature considers multiple factors that influence user decision-making, such as whether the restaurant is currently open, its rating, review count, price range, favorite status, and relevance to the current time of day.
+
+This supports a faster and more personalized user experience because students often need quick food recommendations depending on the moment, such as breakfast, lunch, afternoon break, or dinner. By ranking restaurants according to these contextual and quality factors, the app can guide users toward better options with less effort.
+
+**Implementation:**  
+This BQ is answered through the **Smart Quick Picks** feature. The app fetches restaurant data from Firestore and sends the restaurant list to a background Dart isolate using Flutter’s `compute()` API. The isolate calculates a score for each restaurant and returns the best-ranked options to the UI.
+
+The scoring considers:
+- Open status
+- Restaurant rating
+- Review count
+- Price range
+- Favorite status
+- Tags and categories related to the current time of day
+
+**Where it is shown:**  
+The result is shown in the **Smart Quick Picks** screen, accessed from the Home screen. Each recommendation displays the restaurant card, a score, and explanation chips such as `Open now`, `Highly rated`, `Student-friendly price`, or `Good for lunch`.
+
+**Relevant files/classes:**
+- `lib/data/services/quick_picks_isolate.dart`
+- `lib/features/quick_picks/quick_picks_screen.dart`
+- `lib/features/home/home_screen.dart`
+- `lib/app/routes.dart`
 
 ---
 

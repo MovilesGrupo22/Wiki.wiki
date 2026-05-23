@@ -658,7 +658,25 @@ This question helps evaluate whether the review draft feature is useful and whet
 **Dashboard implementation:** A Looker Studio time series chart groups Firebase Analytics data by month and filters events where `Event name = first_open`.
 
 **Expected value:** This helps the team understand whether the app is gaining new users over time.
-<img width="1076" height="635" alt="BQ1" src="https://github.com/user-attachments/assets/8a3fcda6-7b70-47b5-92ba-11fda17f1479" />
+
+<img width="983" height="377" alt="BQ1" src="https://github.com/user-attachments/assets/0e36b164-76c4-41f8-8cf6-ea99eabb7621" />
+
+---
+## BQ 6: How many active users does the application have over time?
+
+**Data source:** Firebase Analytics, visualized in Looker Studio.
+
+**Type:** 1
+
+**Metric:** Active users.
+
+**Implementation:** Firebase Analytics automatically tracks user activity when users open and interact with the application. The data is consumed in Looker Studio through the Google Analytics connector.
+
+**Purpose:** This business question helps measure real usage of the application over time. While the `first_open` event shows new users, active users shows whether people continue using the app after installing it.
+
+**Expected value:** The team can identify whether user activity is increasing, decreasing, or remaining stable during the evaluated period.
+<img width="983" height="377" alt="BQ2" src="https://github.com/user-attachments/assets/5fdd76cc-0d19-48b6-953b-f3f8b5f4b99b" />
+
 
 ---
 

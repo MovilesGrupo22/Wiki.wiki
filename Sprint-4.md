@@ -1044,7 +1044,7 @@ This view is new in Sprint 4 and improves the restaurant detail experience by gi
 
 #### Evidence
 
-<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/e79409eb-6768-46ce-86aa-39fd8ebacf48" />
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/e79409eb-6768-46ce-86aa-39fd8ebacf48" />
 
 ---
 
@@ -1059,8 +1059,7 @@ The CommunityFeedScreen displays recent reviews from all users in real time. It 
 This view was extended in Sprint 4 with explicit eventual connectivity support. The offline banner is shown when there is no network, and the locally cached feed remains readable so users are not left with an empty screen.
 
 #### Evidence
-<img width="273" height="569" alt="Captura de pantalla 2026-05-22 234641" src="https://github.com/user-attachments/assets/89cef9e2-6dc3-42e1-b2e5-51f022f17afa" />
-
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/a7ec9c5a-3675-4ef9-a464-d8d0b4a14bf0" />
 ---
 
 ### Offline Banners (all major views)
@@ -1073,9 +1072,7 @@ HomeScreen, RestaurantDetailScreen, FavoritesScreen, and CommunityFeedScreen now
 
 This is a cross-cutting Sprint 4 improvement that makes the eventual connectivity strategy visible to the user across all critical flows. Without this indicator, users would not know why data might be stale or why certain actions are unavailable.
 
-#### Evidence
 
-<img width="350" alt="Offline Banner" src="<insert image link>" />
 ## Flutter Views
 
 ### Recently Viewed Screen

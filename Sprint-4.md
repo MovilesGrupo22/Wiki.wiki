@@ -29,6 +29,8 @@ The value proposition is supported by the implemented features, the implemented 
 
 # Micro-Optimization Strategies
 
+## Flutter — Micro-Optimization
+
 ## A. Profiling BEFORE Optimization
 
 ### Scenario
@@ -249,7 +251,143 @@ The main improvement is reduced UI-thread work during Home reload. Some jank rem
 
 ---
 
+## Kotlin — Micro-Optimization
+
+### Herramienta utilizada
+
+Android Studio Profiler — CPU Profiler (modo "Trace Java Methods") + Frame Rendering track en un dispositivo físico arm64 con Jetpack Compose.
+
+---
+
+### A. Profiling BEFORE Optimization
+
+#### Scenario
+
+We profiled the HomeScreen restaurant list during scrolling and when returning to Home after navigating to a detail screen.
+
+#### BEFORE Profiling Evidence
+
+<img width="700" alt="Kotlin CPU Profiler Before" src="<insert profiler screenshot before>" />
+
+#### Analysis Before Optimization
+
+The profiler showed that during scroll, Compose was recomposing restaurant cards that had not changed. This happened because the `LazyColumn` did not have stable keys, so Compose could not distinguish items by identity and recomposed the entire visible range on each list update.
+
+Additionally, the formatted rating string (`String.format("%.1f", rating)`) was being recalculated on every recomposition of the card, even when the rating had not changed.
+
+Finally, the category filter was recomputing the full filtered list on every recomposition of the Home state, even when the selected category was the same.
+
+| Metric | Baseline value |
+|---|---|
+| Frames dropped during 5s scroll | XX frames |
+| Average composition ms/frame | XX ms |
+| Unnecessary recompositions detected | XX |
+| Allocations per second | XX |
+
+---
+
+### B. Optimization Implementation
+
+#### 1. `key()` in LazyColumn
+
+Without a key, Compose assigns identity by position. When items are inserted or reordered, it recomposes everything. With a key, Compose tracks each item by its real ID and only recomposes the one that changed.
+
+**Before:**
+```kotlin
+LazyColumn {
+    items(restaurants) { restaurant ->
+        RestaurantCard(restaurant)
+    }
+}
+```
+
+**After:**
+```kotlin
+LazyColumn {
+    items(restaurants, key = { it.id }) { restaurant ->
+        RestaurantCard(restaurant)
+    }
+}
+```
+
+**Problem Solved:** Eliminates full-list recomposition when the dataset updates. Compose can now identify which card changed and only recompose that one.
+
+#### 2. `remember` for expensive calculations
+
+The rating format `String.format("%.1f", rating)` was executed on every recomposition of the card, even when the rating had not changed.
+
+**Before:**
+```kotlin
+Text(text = String.format("%.1f", restaurant.rating))
+```
+
+**After:**
+```kotlin
+val formattedRating = remember(restaurant.rating) {
+    String.format("%.1f", restaurant.rating)
+}
+Text(text = formattedRating)
+```
+
+**Problem Solved:** Avoids repeated string formatting. The value is cached per rating and only recalculated when the rating changes.
+
+#### 3. `derivedStateOf` for filtered lists
+
+The category filter recomputed the full filtered list on every recomposition of the Home state, even when the selected category had not changed.
+
+**Before:**
+```kotlin
+val filtered = uiState.restaurants.filter {
+    it.category == uiState.selectedCategory
+}
+```
+
+**After:**
+```kotlin
+val filtered by remember(uiState.restaurants, uiState.selectedCategory) {
+    derivedStateOf {
+        uiState.restaurants.filter { it.category == uiState.selectedCategory }
+    }
+}
+```
+
+**Problem Solved:** Prevents the filter from running on every frame. `derivedStateOf` memoizes the result and only recomputes when the inputs change.
+
+---
+
+### C. Profiling AFTER Optimization
+
+#### AFTER Profiling Evidence
+
+<img width="700" alt="Kotlin CPU Profiler After" src="<insert profiler screenshot after>" />
+
+#### Analysis After Optimization
+
+After applying the three optimizations, the profiler showed a significant reduction in recomposition count during scroll. The `key()` change had the largest impact: Compose no longer recomposes stable cards when the list is partially updated. The `remember` and `derivedStateOf` changes reduced CPU allocations per frame.
+
+| Metric | Baseline | Post-opt | Improvement |
+|---|---|---|---|
+| Frames dropped during 5s scroll | XX | XX | XX% |
+| Average composition ms/frame | XX ms | XX ms | XX% |
+| Unnecessary recompositions | XX | XX | XX% |
+| Allocations per second | XX | XX | XX% |
+
+---
+
+### D. Result
+
+The combination of `key()` + `remember` + `derivedStateOf` eliminated unnecessary recompositions in the restaurant list. The most impactful change was `key()`, which prevents Compose from discarding and recreating the state of visible items during scroll. `derivedStateOf` reduced filtering work by ensuring the calculation only happens when the input changes, not on every frame.
+
+### E. Files Changed
+
+- `ui/home/HomeScreen.kt`
+- `ui/home/components/RestaurantCard.kt`
+---
+
+
 # Multi-Threading / Concurrency Strategy
+
+## Flutter — Multi-Threading / Concurrency Strategy
 
 ## Home Filtering with Isolate / Async Filtering
 
@@ -404,6 +542,8 @@ override suspend fun getRestaurants(): Result<List<Restaurant>> {
 
 **Why this strategy is appropriate in Kotlin:** `withContext` is the standard way to perform dispatcher switching in Kotlin coroutines. It is lighter than `async/await` for single sequential operations and integrates naturally with `viewModelScope.launch`.
 ---
+
+# Flutter — Sprint 4 Features
 
 # Sprint 4 Feature: Recently Viewed Restaurants
 
@@ -940,15 +1080,15 @@ This is a cross-cutting Sprint 4 improvement that makes the eventual connectivit
 
 ### Recently Viewed Screen
 
-## Explanation
+#### Explanation
 
 The `RecentlyViewedScreen` shows the restaurants that the user has opened recently. From this screen, the user can open a restaurant detail again or clear the local history.
 
-## Justification
+#### Justification
 
 This view supports faster navigation and improves the comparison flow between restaurants. It also demonstrates local persistence because the data remains available after navigating away from the detail screen.
 
-## Evidence
+#### Evidence
 
 <img width="350" alt="Recently Viewed Screen Evidence" src="<insert image link>" />
 
@@ -956,15 +1096,15 @@ This view supports faster navigation and improves the comparison flow between re
 
 ### Profile Theme Settings
 
-## Explanation
+#### Explanation
 
 The profile view includes an option to change the app theme. The user can switch the visual mode from the profile, and the app can also react to low-light context.
 
-## Justification
+#### Justification
 
 This view improves personalization and accessibility by allowing users to control how the app looks depending on preference or environment.
 
-## Evidence
+#### Evidence
 
 <img width="350" alt="Profile Theme Settings Evidence" src="<insert image link>" />
 
@@ -972,15 +1112,15 @@ This view improves personalization and accessibility by allowing users to contro
 
 ### Connectivity Indicator in Top Bar
 
-## Explanation
+#### Explanation
 
 The app includes a visual indicator that shows whether the user is online or offline.
 
-## Justification
+#### Justification
 
 This improves user feedback and supports eventual connectivity by making the network state visible before the user performs network-dependent actions.
 
-## Evidence
+#### Evidence
 
 <img width="350" alt="Connectivity Indicator Evidence" src="<insert image link>" />
 
@@ -1010,7 +1150,7 @@ This improves user feedback and supports eventual connectivity by making the net
 | What time of day are the most reviews submitted? (Kotlin) | Type 4 – Benefits from Data | 4 |
 ---
 
-# Sprint 4 Business Questions Explanation
+## Flutter — Sprint 4 Business Questions
 
 ## BQ 1: What are the most recently explored restaurants by users?
 
@@ -1201,6 +1341,8 @@ firestore.collection("review_time_stats")
 ---
 
 # Eventual Connectivity Strategies
+
+## Flutter — Eventual Connectivity Strategy
 
 ## EC Scenario 1: Login / Register
 
@@ -1402,6 +1544,8 @@ if (uiState.isOffline) {
 
 # Local Storage Strategies
 
+## Flutter — Local Storage Strategy
+
 ## Recently Viewed Restaurants
 
 ### Explanation
@@ -1575,6 +1719,8 @@ Every time the user opens a restaurant detail screen, the restaurant is automati
 
 # Caching Strategies
 
+## Flutter — Caching Strategy
+
 ## Restaurant Data Cache
 
 ### Explanation
@@ -1655,24 +1801,6 @@ Memory cache / disk cache depending on the image loading implementation.
 
 ---
 
-# Performance Analysis: Before vs After Micro-Optimization Implementation
-
-## Before
-
-<img width="700" alt="Before Micro-Optimization" src="<insert image link>" />
-
-## After
-
-<img width="700" alt="After Micro-Optimization" src="<insert image link>" />
-
-The performance analysis images summarize the impact of the implemented micro-optimizations by comparing execution metrics before and after the changes. The profiling shows that the Home screen optimization reduced unnecessary UI-thread work by removing duplicated stream-based rebuilds, caching filter options, lazily rendering restaurant cards, ignoring stale filter results, and reducing repaint impact through `RepaintBoundary`.
-
-Although the total perceived FPS remained high, the internal distribution of work improved. The optimized implementation reduces build and layout pressure, avoids repeated filtering calculations, and makes the Home screen more scalable as the restaurant list grows. This confirms that multi-threading, caching, local storage, and eventual connectivity strategies are functioning together to improve responsiveness and reliability.
-
-
-
----
-
 ## Kotlin — Caching Strategy
 
 Three complementary cache levels are implemented:
@@ -1737,137 +1865,23 @@ Coil automatically caches images to disk. Restaurant photos that have been downl
 | Firestore SDK cache | Disk | Firestore documents | Permanent | Managed by SDK |
 ---
 
-## Kotlin — Micro-Optimization
 
-### Herramienta utilizada
+# Performance Analysis: Before vs After Micro-Optimization Implementation
 
-Android Studio Profiler — CPU Profiler (modo "Trace Java Methods") + Frame Rendering track en un dispositivo físico arm64 con Jetpack Compose.
+## Before
 
----
+<img width="700" alt="Before Micro-Optimization" src="<insert image link>" />
 
-### A. Profiling BEFORE Optimization
+## After
 
-#### Scenario
+<img width="700" alt="After Micro-Optimization" src="<insert image link>" />
 
-We profiled the HomeScreen restaurant list during scrolling and when returning to Home after navigating to a detail screen.
+The performance analysis images summarize the impact of the implemented micro-optimizations by comparing execution metrics before and after the changes. The profiling shows that the Home screen optimization reduced unnecessary UI-thread work by removing duplicated stream-based rebuilds, caching filter options, lazily rendering restaurant cards, ignoring stale filter results, and reducing repaint impact through `RepaintBoundary`.
 
-#### BEFORE Profiling Evidence
+Although the total perceived FPS remained high, the internal distribution of work improved. The optimized implementation reduces build and layout pressure, avoids repeated filtering calculations, and makes the Home screen more scalable as the restaurant list grows. This confirms that multi-threading, caching, local storage, and eventual connectivity strategies are functioning together to improve responsiveness and reliability.
 
-<img width="700" alt="Kotlin CPU Profiler Before" src="<insert profiler screenshot before>" />
 
-#### Analysis Before Optimization
 
-The profiler showed that during scroll, Compose was recomposing restaurant cards that had not changed. This happened because the `LazyColumn` did not have stable keys, so Compose could not distinguish items by identity and recomposed the entire visible range on each list update.
-
-Additionally, the formatted rating string (`String.format("%.1f", rating)`) was being recalculated on every recomposition of the card, even when the rating had not changed.
-
-Finally, the category filter was recomputing the full filtered list on every recomposition of the Home state, even when the selected category was the same.
-
-| Metric | Baseline value |
-|---|---|
-| Frames dropped during 5s scroll | XX frames |
-| Average composition ms/frame | XX ms |
-| Unnecessary recompositions detected | XX |
-| Allocations per second | XX |
-
----
-
-### B. Optimization Implementation
-
-#### 1. `key()` in LazyColumn
-
-Without a key, Compose assigns identity by position. When items are inserted or reordered, it recomposes everything. With a key, Compose tracks each item by its real ID and only recomposes the one that changed.
-
-**Before:**
-```kotlin
-LazyColumn {
-    items(restaurants) { restaurant ->
-        RestaurantCard(restaurant)
-    }
-}
-```
-
-**After:**
-```kotlin
-LazyColumn {
-    items(restaurants, key = { it.id }) { restaurant ->
-        RestaurantCard(restaurant)
-    }
-}
-```
-
-**Problem Solved:** Eliminates full-list recomposition when the dataset updates. Compose can now identify which card changed and only recompose that one.
-
-#### 2. `remember` for expensive calculations
-
-The rating format `String.format("%.1f", rating)` was executed on every recomposition of the card, even when the rating had not changed.
-
-**Before:**
-```kotlin
-Text(text = String.format("%.1f", restaurant.rating))
-```
-
-**After:**
-```kotlin
-val formattedRating = remember(restaurant.rating) {
-    String.format("%.1f", restaurant.rating)
-}
-Text(text = formattedRating)
-```
-
-**Problem Solved:** Avoids repeated string formatting. The value is cached per rating and only recalculated when the rating changes.
-
-#### 3. `derivedStateOf` for filtered lists
-
-The category filter recomputed the full filtered list on every recomposition of the Home state, even when the selected category had not changed.
-
-**Before:**
-```kotlin
-val filtered = uiState.restaurants.filter {
-    it.category == uiState.selectedCategory
-}
-```
-
-**After:**
-```kotlin
-val filtered by remember(uiState.restaurants, uiState.selectedCategory) {
-    derivedStateOf {
-        uiState.restaurants.filter { it.category == uiState.selectedCategory }
-    }
-}
-```
-
-**Problem Solved:** Prevents the filter from running on every frame. `derivedStateOf` memoizes the result and only recomputes when the inputs change.
-
----
-
-### C. Profiling AFTER Optimization
-
-#### AFTER Profiling Evidence
-
-<img width="700" alt="Kotlin CPU Profiler After" src="<insert profiler screenshot after>" />
-
-#### Analysis After Optimization
-
-After applying the three optimizations, the profiler showed a significant reduction in recomposition count during scroll. The `key()` change had the largest impact: Compose no longer recomposes stable cards when the list is partially updated. The `remember` and `derivedStateOf` changes reduced CPU allocations per frame.
-
-| Metric | Baseline | Post-opt | Improvement |
-|---|---|---|---|
-| Frames dropped during 5s scroll | XX | XX | XX% |
-| Average composition ms/frame | XX ms | XX ms | XX% |
-| Unnecessary recompositions | XX | XX | XX% |
-| Allocations per second | XX | XX | XX% |
-
----
-
-### D. Result
-
-The combination of `key()` + `remember` + `derivedStateOf` eliminated unnecessary recompositions in the restaurant list. The most impactful change was `key()`, which prevents Compose from discarding and recreating the state of visible items during scroll. `derivedStateOf` reduced filtering work by ensuring the calculation only happens when the input changes, not on every frame.
-
-### E. Files Changed
-
-- `ui/home/HomeScreen.kt`
-- `ui/home/components/RestaurantCard.kt`
 ---
 
 # Repositories

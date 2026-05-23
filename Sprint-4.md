@@ -4,8 +4,8 @@
 
 # Project Resources
 
-- **Flutter Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Flutter)
-- **Kotlin Repository:** [GitHub Repo](https://github.com/MovilesGrupo22/Kotlin-app.git)
+- [**Flutter Repository**](https://github.com/MovilesGrupo22/Flutter)
+- [**Kotlin Repository**](https://github.com/MovilesGrupo22/Kotlin-app.git)
 
 ---
 
@@ -66,8 +66,17 @@ We profiled the Home screen reload when returning to Home during normal navigati
 - Impeller renderer
 
 ### BEFORE Profiling Evidence
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/bef%201.jpeg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/bef%201.jpeg?raw=true)
 
-<img width="700" alt="Home Profiling Before Optimization" src="<insert image link>" />
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/bef%202.jpeg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/bef%202.jpeg?raw=true)
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/bef%203.jpeg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/bef%203.jpeg?raw=true)
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/bef%204.jpeg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/bef%204.jpeg?raw=true)
 
 ### Analysis Before Optimization
 
@@ -209,8 +218,14 @@ RepaintBoundary(
 
 ### AFTER Profiling Evidence
 
-<img width="700" alt="Home Profiling After Optimization" src="<insert image link>" />
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/aft%201.png?raw=true)
+[imge link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/aft%201.png?raw=true)
 
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/aft%202.png?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/aft%202.png?raw=true)
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/aft%203.png?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/aft%203.png?raw=true)
 ### Analysis After Optimization
 
 After implementing the changes, CPU Profiler showed much lower self-time values in the recorded sample.
@@ -269,8 +284,7 @@ This improves responsiveness because filtering restaurant data can become expens
 
 ### Evidence
 
-<img width="350" alt="Home Filtering Evidence" src="<insert image link>" />
-
+pending 
 ### Multi-threading / Concurrency
 
 The app uses asynchronous execution for restaurant filtering. A run id is used to ignore stale results when multiple filter operations happen close together.
@@ -306,8 +320,6 @@ Local database writes, such as saving recently viewed restaurants or storing res
 This prevents the UI from freezing when the app stores data locally after the user opens a restaurant detail or when restaurant data is refreshed.
 
 ### Evidence
-
-<img width="350" alt="Local Database Async Evidence" src="<insert image link>" />
 
 ### Code Evidence
 

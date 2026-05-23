@@ -425,8 +425,6 @@ We implemented a new feature that keeps track of the restaurants recently opened
 
 This helps users return quickly to restaurants they were exploring without searching again.
 
----
-
 ## New View
 
 New screen:
@@ -437,8 +435,6 @@ Route: /recently-viewed
 ```
 
 The screen shows the last restaurants opened by the user and allows opening the restaurant detail again. It also includes an option to clear the local history.
-
----
 
 ## Local Storage Strategy
 
@@ -461,25 +457,9 @@ LocalDatabaseService.instance.recordRecentlyViewed(restaurant);
 
 The app keeps the latest 20 recently viewed restaurants.
 
----
-
 ## Eventual Connectivity
 
 The feature works with locally cached restaurant data. Once a restaurant has been opened and stored, it can appear in the Recently Viewed screen even if the device later has limited connectivity.
-
----
-
-## Caching
-
-The feature benefits from locally available restaurant snapshots. If the restaurant was already loaded and stored, the app can reuse the available local information instead of requiring a full remote reload.
-
----
-
-## Multi-threading / Concurrency
-
-The database write is executed asynchronously, so storing the recently viewed restaurant does not block the UI when the user opens a restaurant detail.
-
----
 
 ## Files Changed
 

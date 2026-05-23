@@ -1058,8 +1058,7 @@ The CommunityFeedScreen displays recent reviews from all users in real time. It 
 This view was extended in Sprint 4 with explicit eventual connectivity support. The offline banner is shown when there is no network, and the locally cached feed remains readable so users are not left with an empty screen.
 
 #### Evidence
-
-<img width="350" alt="Community Feed Screen" src="<insert image link>" />
+<img width="273" height="569" alt="Captura de pantalla 2026-05-22 234641" src="https://github.com/user-attachments/assets/89cef9e2-6dc3-42e1-b2e5-51f022f17afa" />
 
 ---
 
@@ -1090,7 +1089,8 @@ This view supports faster navigation and improves the comparison flow between re
 
 #### Evidence
 
-<img width="350" alt="Recently Viewed Screen Evidence" src="<insert image link>" />
+<img width="267" height="574" alt="Captura de pantalla 2026-05-22 234720" src="https://github.com/user-attachments/assets/03a99311-a85b-4621-ab0d-c3ff4852dbe5" />
+
 
 ---
 
@@ -1338,6 +1338,8 @@ firestore.collection("review_time_stats")
 ```
 
 **Where results are shown:** Analytics screen — grouped card with time slot distribution (morning, afternoon, evening, night) showing total review submissions per slot.
+<img width="234" height="85" alt="Captura de pantalla 2026-05-22 234545" src="https://github.com/user-attachments/assets/ea5e0e43-a9e2-4701-983f-4a4d9759fe82" />
+
 ---
 
 # Eventual Connectivity Strategies

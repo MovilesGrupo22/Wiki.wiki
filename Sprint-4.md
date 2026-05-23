@@ -437,7 +437,7 @@ This helps users return quickly to restaurants they were exploring without searc
 
 ## New View
 
-<img width="1913" height="1396" alt="image (4)" src="https://github.com/user-attachments/assets/6dfaae1f-feda-4ccd-9fa6-757e0789c451" />
+https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/recent%20restaurants%20feature.jpg
 
 
 New screen:

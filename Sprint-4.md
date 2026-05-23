@@ -741,7 +741,7 @@ This improves reliability because users receive direct feedback when a network-d
 ![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%201.jpg?raw=true)
 [image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%201.jpg?raw=true)
 
-![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%202.jpg?raw=true
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%202.jpg?raw=true)
 [image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%202.jpg?raw=true)
 
 ![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%203.jpg?raw=true)

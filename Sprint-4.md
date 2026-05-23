@@ -1027,9 +1027,8 @@ This view is new in Sprint 4 and represents the main smart feature of the Kotlin
 
 #### Evidence
 
-<img width="350" alt="Recommendations Screen" src="<insert image link>" 
-<img width="1599" height="999" alt="image" src="https://github.com/user-attachments/assets/8ba977ac-56b8-4473-a51e-f9e9c654d4d5" />
-/>
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/7fb4d7b5-a9fe-4775-a279-46045eaa09c1" />
+
 
 ---
 
@@ -1045,7 +1044,7 @@ This view is new in Sprint 4 and improves the restaurant detail experience by gi
 
 #### Evidence
 
-<img width="350" alt="Gallery Screen" src="<insert image link>" />
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/e79409eb-6768-46ce-86aa-39fd8ebacf48" />
 
 ---
 

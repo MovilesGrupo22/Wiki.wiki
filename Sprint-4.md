@@ -742,9 +742,9 @@ This improves user feedback and supports eventual connectivity by making the net
 | Which filters are most commonly applied by users when searching for restaurants? | Type 3 – Feature Analysis | 4 |
 | How often do users attempt network-dependent actions while offline? | Type 2 – User Experience | 4 |
 
-| ¿Desde qué sección se abren más detalles de restaurante? (Kotlin) | Type 2 – User Experience | 4 |
-| ¿Cuál es el rating promedio por categoría de restaurante? (Kotlin) | Type 4 – Benefits from Data | 4 |
-| ¿A qué hora del día se envían más reseñas? (Kotlin) | Type 4 – Benefits from Data | 4 |
+| From which section can I access more restaurant details? (Kotlin) | Type 2 – User Experience | 4 |
+| What is the average rating per restaurant category? (Kotlin) | Type 4 – Benefits from Data | 4 |
+| What time of day are the most reviews submitted? (Kotlin) | Type 4 – Benefits from Data | 4 |
 ---
 
 # Sprint 4 Business Questions Explanation
@@ -835,7 +835,7 @@ This question helps evaluate whether the review draft feature is useful and whet
 
 ## Kotlin — Sprint 4 Business Questions
 
-### BQ-K1: ¿Desde qué sección se abren más detalles de restaurante?
+### BQ-1: From which section can I access more restaurant details?
 
 **Type:** Type 2 – Direct User Experience Improvement
 
@@ -857,7 +857,7 @@ analyticsService.logNavigationEvent(
 
 ---
 
-### BQ-K2: ¿Cuál es el rating promedio por categoría de restaurante?
+### BQ-2: What is the average rating per restaurant category?
 
 **Type:** Type 4 – Benefits from Data
 
@@ -881,7 +881,7 @@ suspend fun getCategoryRatingStats(): Map<String, Double> {
 
 ---
 
-### BQ-K3: ¿A qué hora del día se envían más reseñas?
+### BQ-3: What time of day are the most reviews submitted?
 
 **Type:** Type 4 – Benefits from Data
 

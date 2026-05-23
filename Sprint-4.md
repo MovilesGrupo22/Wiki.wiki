@@ -1,4 +1,4 @@
-# Sprint 4 Deliverable
+![alt](url)# Sprint 4 Deliverable
 
 ---
 
@@ -267,7 +267,7 @@ We profiled the HomeScreen restaurant list during scrolling and when returning t
 
 #### BEFORE Profiling Evidence
 
-<img width="700" alt="Kotlin CPU Profiler Before" src="<insert profiler screenshot before>" />
+<img width="1600" height="697" alt="1" src="https://github.com/user-attachments/assets/85fa04da-c41b-4447-8c1e-221fec40df23" />
 
 #### Analysis Before Optimization
 
@@ -279,10 +279,10 @@ Finally, the category filter was recomputing the full filtered list on every rec
 
 | Metric | Baseline value |
 |---|---|
-| Frames dropped during 5s scroll | XX frames |
-| Average composition ms/frame | XX ms |
-| Unnecessary recompositions detected | XX |
-| Allocations per second | XX |
+| Trace duration | 30.89 s |
+| Janky frames observed | Multiple visible jank markers across repeated Home return cycles |
+| Main thread spikes | Present during Home reload |
+| Visible jank during Home return | Yes |
 
 ---
 
@@ -359,7 +359,7 @@ val filtered by remember(uiState.restaurants, uiState.selectedCategory) {
 
 #### AFTER Profiling Evidence
 
-<img width="700" alt="Kotlin CPU Profiler After" src="<insert profiler screenshot after>" />
+<img width="1600" height="715" alt="2" src="https://github.com/user-attachments/assets/ad1f3c68-6e7a-4bff-b8a7-7a503f1ad231" />
 
 #### Analysis After Optimization
 
@@ -367,10 +367,10 @@ After applying the three optimizations, the profiler showed a significant reduct
 
 | Metric | Baseline | Post-opt | Improvement |
 |---|---|---|---|
-| Frames dropped during 5s scroll | XX | XX | XX% |
-| Average composition ms/frame | XX ms | XX ms | XX% |
-| Unnecessary recompositions | XX | XX | XX% |
-| Allocations per second | XX | XX | XX% |
+| Trace duration | 30.89 s | 8.36 s | 72.9% shorter trace |
+| Janky frames during repeated Home return | Multiple visible markers | Fewer visible markers | Qualitative improvement |
+| Main thread spike on Home reload | Present | Reduced | Qualitative improvement |
+| Visible jank when returning to Home | Yes | Less noticeable | Qualitative improvement |
 
 ---
 

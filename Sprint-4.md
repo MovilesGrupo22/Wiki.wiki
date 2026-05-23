@@ -644,6 +644,20 @@ This question helps evaluate whether the review draft feature is useful and whet
 <img width="350" alt="Review Draft BQ Evidence" src="<insert image link>" />
 
 ---
+## BQ 5:  How many new users start using the application per month?
+
+**Type:** Type 1 – App Telemetry
+
+**Metric:** Monthly count of the `first_open` event.
+
+**Rationale:** Firebase automatically records `first_open` when a user opens the app for the first time after installing or reinstalling it. This is used as a proxy for new app adoption.
+
+**Dashboard implementation:** A Looker Studio time series chart groups Firebase Analytics data by month and filters events where `Event name = first_open`.
+
+**Expected value:** This helps the team understand whether the app is gaining new users over time.
+<img width="1076" height="635" alt="BQ1" src="https://github.com/user-attachments/assets/8a3fcda6-7b70-47b5-92ba-11fda17f1479" />
+
+---
 
 # Eventual Connectivity Strategies
 

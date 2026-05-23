@@ -1073,38 +1073,21 @@ HomeScreen, RestaurantDetailScreen, FavoritesScreen, and CommunityFeedScreen now
 This is a cross-cutting Sprint 4 improvement that makes the eventual connectivity strategy visible to the user across all critical flows. Without this indicator, users would not know why data might be stale or why certain actions are unavailable.
 
 
-## Flutter Views
-
-### Recently Viewed Screen
-
-#### Explanation
-
-The `RecentlyViewedScreen` shows the restaurants that the user has opened recently. From this screen, the user can open a restaurant detail again or clear the local history.
-
-#### Justification
-
-This view supports faster navigation and improves the comparison flow between restaurants. It also demonstrates local persistence because the data remains available after navigating away from the detail screen.
-
-#### Evidence
-
-<img width="267" height="574" alt="Captura de pantalla 2026-05-22 234720" src="https://github.com/user-attachments/assets/03a99311-a85b-4621-ab0d-c3ff4852dbe5" />
-
-
 ---
 
-### Profile Theme Settings
+### Meal Planner Screen
 
 #### Explanation
 
-The profile view includes an option to change the app theme. The user can switch the visual mode from the profile, and the app can also react to low-light context.
+The app includes a `Meal Planner` screen that generates restaurant plans based on user goals, selected tags, budget filters, and open-state preferences. Users can generate a plan, save it locally, reopen previously saved plans, and reuse cached plans for the same selection.
 
 #### Justification
 
-This view improves personalization and accessibility by allowing users to control how the app looks depending on preference or environment.
+This view improves personalization and decision support by turning restaurant discovery into a more guided recommendation flow. Instead of only browsing or searching, users can receive structured meal suggestions adapted to their goals and constraints.
 
 #### Evidence
 
-<img width="350" alt="Profile Theme Settings Evidence" src="<insert image link>" />
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/5999ffe6-cb56-43b3-88a5-b47ed01616a8" />
 
 ---
 
@@ -1118,9 +1101,6 @@ The app includes a visual indicator that shows whether the user is online or off
 
 This improves user feedback and supports eventual connectivity by making the network state visible before the user performs network-dependent actions.
 
-#### Evidence
-
-<img width="350" alt="Connectivity Indicator Evidence" src="<insert image link>" />
 
 ---
 

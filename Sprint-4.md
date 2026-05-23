@@ -1027,7 +1027,9 @@ This view is new in Sprint 4 and represents the main smart feature of the Kotlin
 
 #### Evidence
 
-<img width="350" alt="Recommendations Screen" src="<insert image link>" />
+<img width="350" alt="Recommendations Screen" src="<insert image link>" 
+<img width="1599" height="999" alt="image" src="https://github.com/user-attachments/assets/8ba977ac-56b8-4473-a51e-f9e9c654d4d5" />
+/>
 
 ---
 

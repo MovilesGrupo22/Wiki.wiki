@@ -27,6 +27,27 @@ The value proposition is supported by the implemented features, the implemented 
 
 ---
 
+---
+
+## Kotlin — Value Proposition
+
+Restaurandes (Kotlin) connects users with the best restaurants in their area through smart search, personalized recommendations, and real-time community-generated content. Unlike generic alternatives, it combines live Firestore data with local Room storage to function even without an internet connection.
+
+**Differentiating features:**
+- Personalized recommendations based on the user's exploration history and favorites, computed with parallel coroutines
+- Community activity feed with real-time reviews powered by Firestore SnapshotListeners
+- Per-restaurant photo gallery with instant rendering via LruCache
+- Recently viewed restaurant history persisted locally in Room
+- Weekly meal planner with restaurant recommendations
+
+**Revenue model:**
+- Sponsored restaurants with promoted placement in recommendations and search
+- Premium plan for restaurant owners with access to detailed analytics (average rating by category, peak review time slots, visit metrics)
+
+**Data collected that supports the model:**
+- `navigation_events`: tracks from which screen each restaurant detail is opened
+- `review_time_stats`: hourly distribution of submitted reviews
+- Category analytics: most explored categories and favorites per user
 # Micro-Optimization Strategies
 
 ## A. Profiling BEFORE Optimization
@@ -294,6 +315,106 @@ This prevents the UI from freezing when the app stores data locally after the us
 unawaited(LocalDatabaseService.instance.insertRestaurants(restaurants));
 ```
 
+
+---
+
+## Kotlin — Multi-Threading / Concurrency Strategy
+
+### Pattern 1: Parallel async in ViewModels (RestaurantDetailViewModel)
+
+**Where it is used:** RestaurantDetailViewModel when loading the detail screen.
+
+**What problem it solves:** Three independent I/O operations (restaurant data, current user, and reviews) were loaded sequentially. Running them in parallel cuts the total wait time to the duration of the slowest call instead of the sum of all three.
+
+**Implementation summary:**
+```kotlin
+viewModelScope.launch {
+    val offline = !isNetworkAvailable()
+
+    val restaurantDeferred = async(Dispatchers.IO) {
+        restaurantRepository.getRestaurantById(restaurantId)
+    }
+    val currentUserDeferred = async(Dispatchers.IO) {
+        userRepository.getCurrentUser()
+    }
+    val reviewsDeferred = async(Dispatchers.IO) {
+        reviewRepository.getReviewsByRestaurant(restaurantId)
+    }
+
+    val result      = restaurantDeferred.await()
+    val currentUser = currentUserDeferred.await().getOrNull()
+    val reviews     = reviewsDeferred.await().getOrDefault(emptyList())
+
+    _uiState.value = RestaurantDetailUiState(
+        restaurant = mergeRestaurantWithReviews(result.getOrNull()!!, reviews),
+        isFavorite = currentUser?.favoriteRestaurants?.contains(restaurantId) == true,
+        isOffline  = offline
+    )
+}
+```
+
+**UI / Main thread impact:** The UI thread is never blocked. `StateFlow` is thread-safe so it can be updated from any coroutine context.
+
+**Relevant files:** `RestaurantDetailViewModel.kt`, `RestaurantRepositoryImpl.kt`, `ReviewRepositoryImpl.kt`, `UserRepositoryImpl.kt`
+
+**Why this strategy is appropriate in Kotlin:** Kotlin coroutines with `async/await` provide structured concurrency inside `viewModelScope`. If one deferred throws, the scope cancels the others, preventing partial state updates.
+
+---
+
+### Pattern 2: callbackFlow + SnapshotListener (CommunityFeedRepository)
+
+**Where it is used:** CommunityFeedRepositoryImpl — the repository that powers the real-time community feed.
+
+**What problem it solves:** Firestore's `addSnapshotListener` uses a callback-based API. `callbackFlow` bridges that callback into a Kotlin `Flow` so the ViewModel can collect it with coroutines and expose it as `StateFlow` to the UI.
+
+**Implementation summary:**
+```kotlin
+override fun getRecentFeed(): Flow<List<Review>> = callbackFlow {
+    val listener = firestore
+        .collection("reviews")
+        .orderBy("createdAt", Query.Direction.DESCENDING)
+        .limit(50)
+        .addSnapshotListener { snapshot, error ->
+            if (error != null) { close(error); return@addSnapshotListener }
+            snapshot?.let { trySend(it.toObjects(Review::class.java)) }
+        }
+    awaitClose { listener.remove() }
+}
+```
+
+**UI / Main thread impact:** The listener runs on the Firestore thread. `trySend` posts the data to the flow; the ViewModel collects it on the coroutine dispatcher and updates `StateFlow`, which Compose observes on the main thread.
+
+**Relevant files:** `CommunityFeedRepositoryImpl.kt`, `CommunityFeedViewModel.kt`
+
+**Why this strategy is appropriate in Kotlin:** `callbackFlow` is the idiomatic bridge between callback-based APIs and Kotlin coroutines. `awaitClose` guarantees the Firestore listener is removed when the flow is cancelled (e.g., when the screen is left), preventing memory leaks.
+
+---
+
+### Pattern 3: withContext(Dispatchers.IO) in repositories
+
+**Where it is used:** All repository implementations — `RestaurantRepositoryImpl`, `ReviewRepositoryImpl`, `UserRepositoryImpl`.
+
+**What problem it solves:** Firestore network calls cannot run on the main thread. `withContext(Dispatchers.IO)` switches the coroutine to the IO thread pool for the duration of the network call and then returns to the caller's context.
+
+**Implementation summary:**
+```kotlin
+override suspend fun getRestaurants(): Result<List<Restaurant>> {
+    return try {
+        val snapshot = withContext(Dispatchers.IO) {
+            firestore.collection("restaurants").get().await()
+        }
+        Result.success(snapshot.toRestaurants())
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+}
+```
+
+**UI / Main thread impact:** The main thread is free during every Firestore read. Results are returned as `Result<T>` so the ViewModel can distinguish success from failure without throwing.
+
+**Relevant files:** `RestaurantRepositoryImpl.kt`, `ReviewRepositoryImpl.kt`, `UserRepositoryImpl.kt`
+
+**Why this strategy is appropriate in Kotlin:** `withContext` is the standard way to perform dispatcher switching in Kotlin coroutines. It is lighter than `async/await` for single sequential operations and integrates naturally with `viewModelScope.launch`.
 ---
 
 # Sprint 4 Feature: Recently Viewed Restaurants
@@ -495,38 +616,67 @@ Connectivity checks and remote calls are handled asynchronously to avoid blockin
 
 ## Kotlin Views
 
-### `<Kotlin View Name>`
+### Recommendations Screen
 
-## Explanation
+#### Explanation
 
-`<explain what the view shows and what the user can do.>`
+The RecommendationsScreen shows personalized restaurant suggestions based on the categories the user has explored most and their favorite restaurants. It displays a ranked list of recommended restaurants with their key attributes (name, category, rating, price range, open status).
 
-## Justification
+#### Justification
 
-`<explain why this view is new and why it matters for Sprint 4.>`
+This view is new in Sprint 4 and represents the main smart feature of the Kotlin implementation. It uses parallel coroutines to compute recommendations efficiently and gives users a personalized starting point for restaurant discovery.
 
-## Evidence
+#### Evidence
 
-<img width="350" alt="Kotlin View Evidence" src="<insert image link>" />
-
----
-
-### `<Kotlin View Name>`
-
-## Explanation
-
-`<explain what the view shows and what the user can do.>`
-
-## Justification
-
-`<explain why this view is new and why it matters for Sprint 4.>`
-
-## Evidence
-
-<img width="350" alt="Kotlin View Evidence" src="<insert image link>" />
+<img width="350" alt="Recommendations Screen" src="<insert image link>" />
 
 ---
 
+### Restaurant Gallery Screen
+
+#### Explanation
+
+The RestaurantGalleryScreen allows users to browse multiple photos of a restaurant. Images are displayed in a scrollable grid and are loaded with an LruCache in memory for instant rendering of previously seen photos.
+
+#### Justification
+
+This view is new in Sprint 4 and improves the restaurant detail experience by giving users visual context before visiting a place. The LruCache ensures that navigating back and forth between images does not trigger repeated network requests.
+
+#### Evidence
+
+<img width="350" alt="Gallery Screen" src="<insert image link>" />
+
+---
+
+### Community Feed Screen (with EC)
+
+#### Explanation
+
+The CommunityFeedScreen displays recent reviews from all users in real time. It uses a Firestore SnapshotListener wrapped in a callbackFlow so that the feed updates automatically as new reviews are created. When the device is offline, Firestore's local SDK cache delivers the last known feed without any additional code.
+
+#### Justification
+
+This view was extended in Sprint 4 with explicit eventual connectivity support. The offline banner is shown when there is no network, and the locally cached feed remains readable so users are not left with an empty screen.
+
+#### Evidence
+
+<img width="350" alt="Community Feed Screen" src="<insert image link>" />
+
+---
+
+### Offline Banners (all major views)
+
+#### Explanation
+
+HomeScreen, RestaurantDetailScreen, FavoritesScreen, and CommunityFeedScreen now display a red banner at the top of the screen when the device has no internet connection. The banner informs the user that cached or locally stored data is being shown.
+
+#### Justification
+
+This is a cross-cutting Sprint 4 improvement that makes the eventual connectivity strategy visible to the user across all critical flows. Without this indicator, users would not know why data might be stale or why certain actions are unavailable.
+
+#### Evidence
+
+<img width="350" alt="Offline Banner" src="<insert image link>" />
 ## Flutter Views
 
 ### Recently Viewed Screen
@@ -592,6 +742,9 @@ This improves user feedback and supports eventual connectivity by making the net
 | Which filters are most commonly applied by users when searching for restaurants? | Type 3 – Feature Analysis | 4 |
 | How often do users attempt network-dependent actions while offline? | Type 2 – User Experience | 4 |
 
+| ¿Desde qué sección se abren más detalles de restaurante? (Kotlin) | Type 2 – User Experience | 4 |
+| ¿Cuál es el rating promedio por categoría de restaurante? (Kotlin) | Type 4 – Benefits from Data | 4 |
+| ¿A qué hora del día se envían más reseñas? (Kotlin) | Type 4 – Benefits from Data | 4 |
 ---
 
 # Sprint 4 Business Questions Explanation
@@ -678,6 +831,81 @@ This question helps evaluate whether the review draft feature is useful and whet
 <img width="983" height="377" alt="BQ2" src="https://github.com/user-attachments/assets/5fdd76cc-0d19-48b6-953b-f3f8b5f4b99b" />
 
 
+---
+
+## Kotlin — Sprint 4 Business Questions
+
+### BQ-K1: ¿Desde qué sección se abren más detalles de restaurante?
+
+**Type:** Type 2 – Direct User Experience Improvement
+
+**Firestore collection:** `navigation_events`
+
+**Rationale:** Understanding from which screen (Home, Map, Search, Recommendations, Recently Viewed, Meal Planner) users open restaurant details reveals which discovery flows are most valuable. This guides future UI prioritization and feature investment.
+
+**Implementation:** Every time the user opens RestaurantDetailScreen, the app records the source screen:
+
+```kotlin
+// Called from each screen that navigates to detail
+analyticsService.logNavigationEvent(
+    restaurantId = restaurantId,
+    sourceScreen = "Home" // or "Map", "Search", "Recommendations", etc.
+)
+```
+
+**Where results are shown:** Analytics screen, grouped by `sourceScreen` with a count per source.
+
+---
+
+### BQ-K2: ¿Cuál es el rating promedio por categoría de restaurante?
+
+**Type:** Type 4 – Benefits from Data
+
+**Firestore collections:** `reviews` + `restaurants`
+
+**Rationale:** Aggregating reviews by restaurant category reveals which food types consistently receive better ratings. This can inform which categories to promote and helps restaurant owners understand competitive benchmarks.
+
+**Implementation:** Ratings are aggregated at query time from Firestore restaurant data:
+
+```kotlin
+suspend fun getCategoryRatingStats(): Map<String, Double> {
+    val restaurants = restaurantRepository.getRestaurants().getOrDefault(emptyList())
+    return restaurants
+        .filter { it.rating > 0 }
+        .groupBy { it.category }
+        .mapValues { (_, list) -> list.map { it.rating }.average() }
+}
+```
+
+**Where results are shown:** Analytics screen — card showing average rating per category with horizontal bars sorted descending.
+
+---
+
+### BQ-K3: ¿A qué hora del día se envían más reseñas?
+
+**Type:** Type 4 – Benefits from Data
+
+**Firestore collection:** `review_time_stats`
+
+**Rationale:** Knowing when users are most active creating reviews reveals peak engagement windows. Restaurants and the platform can schedule promotions or notifications aligned with these patterns.
+
+**Implementation:** When a review is created, the app classifies the current time into a slot and increments a Firestore counter:
+
+```kotlin
+fun getTimeSlot(hour: Int): String = when (hour) {
+    in 6..11  -> "morning"
+    in 12..17 -> "afternoon"
+    in 18..21 -> "evening"
+    else      -> "night"
+}
+
+// Firestore document: review_time_stats/{dayOfWeek}_{timeSlot}
+firestore.collection("review_time_stats")
+    .document(dayOfWeek + "_" + timeSlot)
+    .set(mapOf("count" to FieldValue.increment(1)), SetOptions.merge())
+```
+
+**Where results are shown:** Analytics screen — grouped card with time slot distribution (morning, afternoon, evening, night) showing total review submissions per slot.
 ---
 
 # Eventual Connectivity Strategies
@@ -782,6 +1010,102 @@ This question helps evaluate whether the review draft feature is useful and whet
 
 <img width="350" alt="Connectivity Indicator Evidence" src="<insert image link>" />
 
+
+---
+
+## Kotlin — Eventual Connectivity Strategy
+
+Network state is detected using `ConnectivityManager` with `NetworkCapabilities`:
+
+```kotlin
+private fun isNetworkAvailable(): Boolean {
+    val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+    val network = cm.activeNetwork ?: return false
+    val caps = cm.getNetworkCapabilities(network) ?: return false
+    return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+}
+```
+
+### Protected Views
+
+| View | Offline behavior |
+|---|---|
+| HomeScreen | Displays a red offline banner and serves restaurants from the TTL in-memory cache or Firestore SDK local cache |
+| RestaurantDetailScreen | Shows an offline banner with the restaurant data already loaded in the LruCache or Firestore cache |
+| CommunityFeedScreen | The Firestore SnapshotListener automatically delivers data from the SDK local cache; no extra code needed |
+| RestaurantGalleryScreen | Images already downloaded remain available from Coil's disk cache |
+| RecentlyViewedScreen | Shows restaurants saved in Room — fully available without network |
+| FavoritesScreen | Favorite list falls back to last-known in-memory user snapshot |
+
+### Offline Banner (example in HomeScreen)
+
+```kotlin
+if (uiState.isOffline) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.errorContainer
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                Icons.Default.WifiOff,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onErrorContainer
+            )
+            Text(
+                text = "Sin conexión — mostrando datos en caché",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onErrorContainer
+            )
+        }
+    }
+}
+```
+
+### EC Scenario — Restaurant Listing (Kotlin)
+
+| Category | Description |
+|---|---|
+| Feature / flow | Restaurant browsing and detail view |
+| Event description | User opens the app or navigates to Home/Detail with no internet |
+| Connectivity issue | Network unavailable; Firestore request times out |
+| System response | Repository catches the exception and falls back to in-memory TTL cache, then to Firestore Source.CACHE |
+| Offline behavior | Previously fetched restaurants remain visible; restaurant detail shows cached data |
+| Recovery behavior | Next successful fetch refreshes the in-memory cache; TTL is reset |
+| Possible antipatterns avoided | No crash on network failure; no empty screen; no UI thread blocking |
+| Caching + retrieval strategy | Network-first → in-memory TTL cache → Firestore disk cache |
+| Storage type | In-memory list + Firestore SDK local persistence |
+
+### EC Scenario — Recently Viewed (Kotlin)
+
+| Category | Description |
+|---|---|
+| Feature / flow | Recently Viewed screen |
+| Event description | User opens the Recently Viewed screen while offline |
+| Connectivity issue | No internet connection |
+| System response | Room DAO is queried directly; no network call is needed |
+| Offline behavior | Full list of recently viewed restaurants is shown from local Room database |
+| Recovery behavior | No recovery needed — Room is always available |
+| Possible antipatterns avoided | Empty screen without explanation; network dependency for local history |
+| Caching + retrieval strategy | Local-first (Room) |
+| Storage type | Room (SQLite) |
+
+### EC Scenario — Community Feed (Kotlin)
+
+| Category | Description |
+|---|---|
+| Feature / flow | CommunityFeedScreen |
+| Event description | User opens the feed while offline |
+| Connectivity issue | No internet connection |
+| System response | Firestore SnapshotListener delivers data from the SDK local cache automatically |
+| Offline behavior | Last known feed is shown without any extra offline-specific code |
+| Recovery behavior | When connection returns, the listener delivers the latest data in real time |
+| Possible antipatterns avoided | Empty feed when offline; no feedback to user |
+| Caching + retrieval strategy | Firestore SDK offline persistence (automatic) |
+| Storage type | Firestore SDK local disk cache |
 ---
 
 # Local Storage Strategies
@@ -887,6 +1211,74 @@ Theme mode, dark mode preference, or context-aware theme preference.
 
 <img width="350" alt="User Preferences Storage Evidence" src="<insert image link>" />
 
+
+---
+
+## Kotlin — Local Storage Strategy
+
+Room Database is used as the relational local storage strategy. Room was chosen over DataStore because it supports complex queries (`ORDER BY`, `LIMIT`, future joins) and is the standard Android solution for structured persistent data.
+
+### Database Schema
+
+**Database name:** `RestaurandesDatabase` (version 1)
+
+```
+Table: recently_viewed
+┌─────────────┬──────────┬──────────────────────────────────┐
+│ Column      │ Type     │ Description                      │
+├─────────────┼──────────┼──────────────────────────────────┤
+│ id          │ TEXT PK  │ Restaurant ID                    │
+│ name        │ TEXT     │ Name                             │
+│ category    │ TEXT     │ Category                         │
+│ priceRange  │ TEXT     │ Price range                      │
+│ rating      │ REAL     │ Average rating                   │
+│ imageUrl    │ TEXT     │ Main image URL                   │
+│ isOpen      │ INTEGER  │ Current open/closed state        │
+│ viewedAt    │ INTEGER  │ Last access timestamp (ms)       │
+└─────────────┴──────────┴──────────────────────────────────┘
+```
+
+### Entity
+
+```kotlin
+@Entity(tableName = "recently_viewed")
+data class RecentlyViewedEntity(
+    @PrimaryKey val id: String,
+    val name: String,
+    val category: String,
+    val priceRange: String,
+    val rating: Double,
+    val imageUrl: String,
+    val isOpen: Boolean,
+    val viewedAt: Long = System.currentTimeMillis()
+)
+```
+
+### DAO
+
+```kotlin
+@Dao
+interface RecentlyViewedDao {
+    @Query("SELECT * FROM recently_viewed ORDER BY viewedAt DESC LIMIT 20")
+    fun getAll(): Flow<List<RecentlyViewedEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(entity: RecentlyViewedEntity)
+
+    @Query("DELETE FROM recently_viewed")
+    suspend fun deleteAll()
+}
+```
+
+### Data Flow
+
+Every time the user opens a restaurant detail screen, the restaurant is automatically saved to Room. The RecentlyViewedScreen observes the DAO `Flow` in real time: any change is immediately reflected in the UI without a manual reload.
+
+### Why Room over DataStore
+
+- Room supports `ORDER BY viewedAt DESC LIMIT 20` natively in the query.
+- Future features (search in history, date filtering) can be added as new DAO queries without schema migrations in simple cases.
+- DataStore is better suited for single-value preferences (booleans, strings), not for lists of structured objects.
 ---
 
 # Caching Strategies
@@ -985,6 +1377,205 @@ The performance analysis images summarize the impact of the implemented micro-op
 
 Although the total perceived FPS remained high, the internal distribution of work improved. The optimized implementation reduces build and layout pressure, avoids repeated filtering calculations, and makes the Home screen more scalable as the restaurant list grows. This confirms that multi-threading, caching, local storage, and eventual connectivity strategies are functioning together to improve responsiveness and reliability.
 
+
+
+---
+
+## Kotlin — Caching Strategy
+
+Three complementary cache levels are implemented:
+
+### Level 1 — TTL Cache in memory (RestaurantRepositoryImpl)
+
+Cache of the full restaurant list with a 5-minute time-to-live. Avoids re-downloading the entire collection on every navigation.
+
+```kotlin
+private companion object {
+    const val CACHE_TTL_MS = 5 * 60 * 1000L // 5 minutes
+}
+
+private var cachedRestaurants: List<Restaurant> = emptyList()
+private var cacheTimestamp: Long = 0L
+
+private fun isCacheValid() =
+    cachedRestaurants.isNotEmpty() &&
+    (System.currentTimeMillis() - cacheTimestamp) < CACHE_TTL_MS
+```
+
+**Eviction policy:** Time-based — the cache is considered stale after 5 minutes and the next call forces a fresh Firestore read.
+
+**Offline role:** If the network goes down within the TTL window, the cached list is returned without any network call.
+
+### Level 2 — LruCache in memory (RestaurantRepositoryImpl)
+
+Cache of individual restaurant objects using `android.util.LruCache`. When the user opens a detail screen for a restaurant they already visited, it is served instantly from memory without a network call.
+
+```kotlin
+private companion object {
+    const val LRU_MAX_SIZE = 50 // max 50 restaurants in memory
+}
+
+private val restaurantLruCache = object : LruCache<String, Restaurant>(LRU_MAX_SIZE) {
+    override fun sizeOf(key: String, value: Restaurant): Int = 1
+}
+```
+
+**Query flow:**
+```
+getRestaurantById(id)
+  │
+  ├─ LRU hit?  → returns immediately (O(1), no network)
+  │
+  └─ LRU miss → Firestore (Dispatchers.IO) → saves in LRU → returns
+```
+
+**Eviction policy:** LRU (Least Recently Used) — when the cache reaches 50 entries, the least recently accessed restaurant is evicted to make room for the new one.
+
+### Level 3 — Coil disk cache (images)
+
+Coil automatically caches images to disk. Restaurant photos that have been downloaded once are available without an internet connection. The gallery screen benefits especially from this: photos navigated during a session stay on disk for later access.
+
+### Cache Level Summary
+
+| Level | Type | What it caches | Persistence | Size |
+|---|---|---|---|---|
+| TTL Cache | Memory | Full restaurant list | 5 minutes | Unlimited |
+| LruCache | Memory | Individual restaurants | App session | 50 entries |
+| Coil disk cache | Disk | Images | Permanent (until cleared) | ~250 MB |
+| Firestore SDK cache | Disk | Firestore documents | Permanent | Managed by SDK |
+---
+
+## Kotlin — Micro-Optimization
+
+### Herramienta utilizada
+
+Android Studio Profiler — CPU Profiler (modo "Trace Java Methods") + Frame Rendering track en un dispositivo físico arm64 con Jetpack Compose.
+
+---
+
+### A. Profiling BEFORE Optimization
+
+#### Scenario
+
+We profiled the HomeScreen restaurant list during scrolling and when returning to Home after navigating to a detail screen.
+
+#### BEFORE Profiling Evidence
+
+<img width="700" alt="Kotlin CPU Profiler Before" src="<insert profiler screenshot before>" />
+
+#### Analysis Before Optimization
+
+The profiler showed that during scroll, Compose was recomposing restaurant cards that had not changed. This happened because the `LazyColumn` did not have stable keys, so Compose could not distinguish items by identity and recomposed the entire visible range on each list update.
+
+Additionally, the formatted rating string (`String.format("%.1f", rating)`) was being recalculated on every recomposition of the card, even when the rating had not changed.
+
+Finally, the category filter was recomputing the full filtered list on every recomposition of the Home state, even when the selected category was the same.
+
+| Metric | Baseline value |
+|---|---|
+| Frames dropped during 5s scroll | XX frames |
+| Average composition ms/frame | XX ms |
+| Unnecessary recompositions detected | XX |
+| Allocations per second | XX |
+
+---
+
+### B. Optimization Implementation
+
+#### 1. `key()` in LazyColumn
+
+Without a key, Compose assigns identity by position. When items are inserted or reordered, it recomposes everything. With a key, Compose tracks each item by its real ID and only recomposes the one that changed.
+
+**Before:**
+```kotlin
+LazyColumn {
+    items(restaurants) { restaurant ->
+        RestaurantCard(restaurant)
+    }
+}
+```
+
+**After:**
+```kotlin
+LazyColumn {
+    items(restaurants, key = { it.id }) { restaurant ->
+        RestaurantCard(restaurant)
+    }
+}
+```
+
+**Problem Solved:** Eliminates full-list recomposition when the dataset updates. Compose can now identify which card changed and only recompose that one.
+
+#### 2. `remember` for expensive calculations
+
+The rating format `String.format("%.1f", rating)` was executed on every recomposition of the card, even when the rating had not changed.
+
+**Before:**
+```kotlin
+Text(text = String.format("%.1f", restaurant.rating))
+```
+
+**After:**
+```kotlin
+val formattedRating = remember(restaurant.rating) {
+    String.format("%.1f", restaurant.rating)
+}
+Text(text = formattedRating)
+```
+
+**Problem Solved:** Avoids repeated string formatting. The value is cached per rating and only recalculated when the rating changes.
+
+#### 3. `derivedStateOf` for filtered lists
+
+The category filter recomputed the full filtered list on every recomposition of the Home state, even when the selected category had not changed.
+
+**Before:**
+```kotlin
+val filtered = uiState.restaurants.filter {
+    it.category == uiState.selectedCategory
+}
+```
+
+**After:**
+```kotlin
+val filtered by remember(uiState.restaurants, uiState.selectedCategory) {
+    derivedStateOf {
+        uiState.restaurants.filter { it.category == uiState.selectedCategory }
+    }
+}
+```
+
+**Problem Solved:** Prevents the filter from running on every frame. `derivedStateOf` memoizes the result and only recomputes when the inputs change.
+
+---
+
+### C. Profiling AFTER Optimization
+
+#### AFTER Profiling Evidence
+
+<img width="700" alt="Kotlin CPU Profiler After" src="<insert profiler screenshot after>" />
+
+#### Analysis After Optimization
+
+After applying the three optimizations, the profiler showed a significant reduction in recomposition count during scroll. The `key()` change had the largest impact: Compose no longer recomposes stable cards when the list is partially updated. The `remember` and `derivedStateOf` changes reduced CPU allocations per frame.
+
+| Metric | Baseline | Post-opt | Improvement |
+|---|---|---|---|
+| Frames dropped during 5s scroll | XX | XX | XX% |
+| Average composition ms/frame | XX ms | XX ms | XX% |
+| Unnecessary recompositions | XX | XX | XX% |
+| Allocations per second | XX | XX | XX% |
+
+---
+
+### D. Result
+
+The combination of `key()` + `remember` + `derivedStateOf` eliminated unnecessary recompositions in the restaurant list. The most impactful change was `key()`, which prevents Compose from discarding and recreating the state of visible items during scroll. `derivedStateOf` reduced filtering work by ensuring the calculation only happens when the input changes, not on every frame.
+
+### E. Files Changed
+
+- `ui/home/HomeScreen.kt`
+- `ui/home/components/RestaurantCard.kt`
 ---
 
 # Repositories

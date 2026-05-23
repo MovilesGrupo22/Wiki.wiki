@@ -280,9 +280,6 @@ The Home screen uses an asynchronous filtering flow to avoid blocking the UI whe
 
 This improves responsiveness because filtering restaurant data can become expensive as the list grows. By preventing stale results from updating the UI, the app avoids inconsistent states and unnecessary rebuilds.
 
-### Evidence
-
-pending 
 ### Multi-threading / Concurrency
 
 The app uses asynchronous execution for restaurant filtering. A run id is used to ignore stale results when multiple filter operations happen close together.
@@ -484,7 +481,54 @@ The feature works with locally cached restaurant data. Once a restaurant has bee
 - `lib/app/routes.dart`
 
 ---
+# Sprint 4 Feature: Meal Planner and Saved Meal Plans
 
+## Explanation
+
+The app now includes a Meal Planner feature that allows users to create and save meal plans based on selected restaurants or food options. Users can organize their plans with tags, review previously saved plans, and access them again from the Profile section.
+
+This feature supports users who want to plan meals ahead of time instead of searching for restaurants repeatedly. Saved plans make the experience more personalized and help users keep track of their preferred food choices.
+
+## Justification
+
+This feature adds value because it extends the app from simple restaurant discovery to actual food planning. Users are not only browsing restaurants, but also creating reusable meal plans that match their preferences, routines, or dietary interests.
+
+It improves usability by reducing repeated searches and giving users a persistent space where they can return to their saved plans. Adding access from the Profile also makes the feature easier to find, since saved content is connected to the user’s personal app experience.
+
+## Evidence
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/meal%20plans%201.jpg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/meal%20plans%201.jpg?raw=true)
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/meal%20plans%202.jpg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/meal%20plans%202.jpg?raw=true)
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/meal%20plans%203.jpg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/meal%20plans%203.jpg?raw=true)
+
+## Eventual Connectivity
+
+The Meal Planner supports eventual connectivity by keeping saved plans available locally when the device has limited or no internet connection. If the user has already created or saved a meal plan, the app can display it from local storage without depending on a remote request.
+
+When the app is offline, network-dependent actions are protected with a clear message. The user can still access locally stored meal plans, while actions that require synchronization can be retried when connectivity is restored.
+
+## Local Storage
+
+Saved meal plans are stored locally so users do not lose their plans after closing the app or losing connection. The local data may include the plan name, selected restaurants or meals, tags, creation date, and any additional metadata needed to display the saved plan.
+
+This local storage strategy improves continuity because the user can reopen the app and find the same saved plans from the Profile section.
+
+## Caching
+
+The feature can reuse locally available restaurant or meal information associated with each saved plan. If a restaurant or meal was already loaded before, the app can display the saved plan using cached or locally stored data instead of requesting all information again from the backend.
+
+This reduces repeated network calls and improves loading time when opening saved meal plans.
+
+## Multi-threading / Concurrency
+
+Meal plan creation, saving, loading, and synchronization are handled asynchronously to avoid blocking the UI. Local database operations and remote calls are executed outside the direct build flow, so the user can continue interacting with the app while the plan is saved or loaded.
+
+This keeps the Meal Planner responsive, especially when the saved plan includes several restaurants, tags, or related data.
+---
 # Sprint 4 Feature: Dark Mode and Context-Aware Brightness
 
 ## Explanation
@@ -497,7 +541,17 @@ This improves accessibility and comfort by adapting the interface to the user's 
 
 ## Evidence
 
-<img width="350" alt="Dark Mode Evidence" src="<insert image link>" />
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/dark%20view%201.jpg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/dark%20view%201.jpg?raw=true)
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/dark%20view%202.jpg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/dark%20view%202.jpg?raw=true)
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/dark%20view%203.jpg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/dark%20view%203.jpg?raw=true)
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/dark%20view%204.jpg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/dark%20view%204.jpg?raw=true)
 
 ## Local Storage
 
@@ -529,7 +583,9 @@ This improves transparency because users can understand whether the app is conne
 
 ## Evidence
 
-<img width="350" alt="Connectivity Indicator Evidence" src="<insert image link>" />
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/conectivity%201.jpg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/conectivity%201.jpg?raw=true)
+
 
 ## Eventual Connectivity
 
@@ -561,7 +617,14 @@ This improves reliability because users receive direct feedback when a network-d
 
 ## Evidence
 
-<img width="350" alt="Protected Offline Views Evidence" src="<insert image link>" />
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%201.jpg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%201.jpg?raw=true)
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%202.jpg?raw=true
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%202.jpg?raw=true)
+
+![alt](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%203.jpg?raw=true)
+[image link](https://github.com/MovilesGrupo22/Wiki/blob/main/imgs/offline%203.jpg?raw=true)
 
 ## Eventual Connectivity
 

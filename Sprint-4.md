@@ -27,8 +27,6 @@ The value proposition is supported by the implemented features, the implemented 
 
 ---
 
----
-
 ## Kotlin — Value Proposition
 
 Restaurandes (Kotlin) connects users with the best restaurants in their area through smart search, personalized recommendations, and real-time community-generated content. Unlike generic alternatives, it combines live Firestore data with local Room storage to function even without an internet connection.

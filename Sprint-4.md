@@ -13,7 +13,7 @@
 
 ## Ethics Component Video
 
-YouTube link: [`<Ethics video link>`](https://www.youtube.com/watch?v=grH8Ib0xmJE)
+YouTube link: [`<Ethics video link>`](https://youtu.be/MajBQohjeL4)
 
 ---
 

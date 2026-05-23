@@ -739,9 +739,8 @@ This improves user feedback and supports eventual connectivity by making the net
 | Which restaurants are more frequently revisited by users? | Type 4 – Benefits from Data | 4 |
 | How fast does the Home screen load when users return to the restaurant list? | Type 1 – App Telemetry | 4 |
 | How many review drafts are created but not submitted because of offline usage? | Type 3 – Feature Analysis | 4 |
-| Which filters are most commonly applied by users when searching for restaurants? | Type 3 – Feature Analysis | 4 |
+| Which filters are most commonly applied by users when searching for restaurants? | Type 3 – Feature Analysis | 4 
 | How often do users attempt network-dependent actions while offline? | Type 2 – User Experience | 4 |
-
 | From which section can I access more restaurant details? (Kotlin) | Type 2 – User Experience | 4 |
 | What is the average rating per restaurant category? (Kotlin) | Type 4 – Benefits from Data | 4 |
 | What time of day are the most reviews submitted? (Kotlin) | Type 4 – Benefits from Data | 4 |

@@ -1101,6 +1101,8 @@ The app includes a visual indicator that shows whether the user is online or off
 
 This improves user feedback and supports eventual connectivity by making the network state visible before the user performs network-dependent actions.
 
+#### Evidence
+<img width="240" height="58" alt="image" src="https://github.com/user-attachments/assets/7fc0e37d-a32e-4535-ae44-d7facfbb725c" />
 
 ---
 

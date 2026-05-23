@@ -1123,9 +1123,9 @@ This improves user feedback and supports eventual connectivity by making the net
 | How many review drafts are created but not submitted because of offline usage? | Type 3 – Feature Analysis | 4 |
 | Which filters are most commonly applied by users when searching for restaurants? | Type 3 – Feature Analysis | 4 |
 | How often do users attempt network-dependent actions while offline? | Type 2 – User Experience | 4 |
-| From which section can I access more restaurant details? (Kotlin) | Type 2 – User Experience | 4 |
-| What is the average rating per restaurant category? (Kotlin) | Type 4 – Benefits from Data | 4 |
-| What time of day are the most reviews submitted? (Kotlin) | Type 4 – Benefits from Data | 4 |
+| From which section can I access more restaurant details? | Type 2 – User Experience | 4 |
+| What is the average rating per restaurant category? | Type 4 – Benefits from Data | 4 |
+| What time of day are the most reviews submitted? | Type 4 – Benefits from Data | 4 |
 ---
 
 ## Flutter — Sprint 4 Business Questions
@@ -1479,7 +1479,7 @@ if (uiState.isOffline) {
 }
 ```
 
-### EC Scenario — Restaurant Listing (Kotlin)
+### EC Scenario — Restaurant Listing
 
 | Category | Description |
 |---|---|
@@ -1493,7 +1493,7 @@ if (uiState.isOffline) {
 | Caching + retrieval strategy | Network-first → in-memory TTL cache → Firestore disk cache |
 | Storage type | In-memory list + Firestore SDK local persistence |
 
-### EC Scenario — Recently Viewed (Kotlin)
+### EC Scenario — Recently Viewed
 
 | Category | Description |
 |---|---|
@@ -1507,7 +1507,7 @@ if (uiState.isOffline) {
 | Caching + retrieval strategy | Local-first (Room) |
 | Storage type | Room (SQLite) |
 
-### EC Scenario — Community Feed (Kotlin)
+### EC Scenario — Community Feed
 
 | Category | Description |
 |---|---|

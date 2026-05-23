@@ -27,25 +27,6 @@ The value proposition is supported by the implemented features, the implemented 
 
 ---
 
-## Kotlin — Value Proposition
-
-Restaurandes (Kotlin) connects users with the best restaurants in their area through smart search, personalized recommendations, and real-time community-generated content. Unlike generic alternatives, it combines live Firestore data with local Room storage to function even without an internet connection.
-
-**Differentiating features:**
-- Personalized recommendations based on the user's exploration history and favorites, computed with parallel coroutines
-- Community activity feed with real-time reviews powered by Firestore SnapshotListeners
-- Per-restaurant photo gallery with instant rendering via LruCache
-- Recently viewed restaurant history persisted locally in Room
-- Weekly meal planner with restaurant recommendations
-
-**Revenue model:**
-- Sponsored restaurants with promoted placement in recommendations and search
-- Premium plan for restaurant owners with access to detailed analytics (average rating by category, peak review time slots, visit metrics)
-
-**Data collected that supports the model:**
-- `navigation_events`: tracks from which screen each restaurant detail is opened
-- `review_time_stats`: hourly distribution of submitted reviews
-- Category analytics: most explored categories and favorites per user
 # Micro-Optimization Strategies
 
 ## A. Profiling BEFORE Optimization
